@@ -23,7 +23,7 @@ assets/vehicles/<asset>/
 ├── source/scripts/               build_<car>.py 入口 + lib/studio/materials/body/details/wheels/interior 等模块
 ├── renders/00_contact_sheet.jpg  四视图联系表 3200×1676
 ├── renders/01..04_*.png          4 张 96-sample 验证渲染 1600×1000
-├── renders/05_interior_driver_view.png  驾驶员视角渲染 1600×1000（机位见 assets/vehicles/interior_camera.json）
+├── renders/05_interior_driver_view.png  驾驶员视角渲染 1600×1000
 ├── docs/README_GAME_ASSET.md     引擎接入说明 + 材质表 + 导出脚本
 ├── docs/PARTS_MANIFEST.md / .csv 逐对象零件清单
 ├── exports/README.md            导出产物说明（FBX/GLB 可随时重生成）
@@ -32,7 +32,6 @@ assets/vehicles/<asset>/
 - 源文件：`Porsche_911_GT1.blend`、`Porsche_996_Turbo.blend`、`Ferrari_F40.blend`、`Tesla_Model_Y.blend`、`Volkswagen_Santana_2003.blend`。
 - 入口脚本：`build_gt1.py`、`build_996.py`、`build_f40.py`、`build_model_y.py`、`build_santana.py`；env 前缀分别为 `GT1_*`、`NFS996_*`、`F40_*`、`MY_*`、`SAN_*`（`*_STAGE=preview|full`、`*_RENDER=1`、`*_SAMPLES=96`）。
 - 导出名：`GT1_game.fbx/glb`、`996_game.*`、`F40_game.*`、`ModelY_game.*`、`Santana_game.*`（`<asset>_game` 约定，GT1/996/F40/ModelY 沿用早期命名）。
-- 驾驶员视角相机：五车推荐机位统一记录在 `assets/vehicles/interior_camera.json`（`eye`/`target`/`lens_mm`/FOV + 对焦点与方向盘轮毂参考，引擎可直接读取）；与各车 `renders/05_interior_driver_view.png` 一一对应。
 
 ### 1.3 场景与影棚（五车一致）
 - 每车一个根集合（`GT1_Porsche_911`、`Porsche_996_Turbo`、`Ferrari_F40`、`Tesla_Model_Y`、`Santana_2003`）+ 功能子集合。
