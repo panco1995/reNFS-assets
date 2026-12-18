@@ -1,6 +1,6 @@
 # reNFS-assets
 
-reNFS 系列游戏资源仓库：存放从零重建的可编辑 3D 游戏资源工程（Blender 源文件 + 脚本 + 文档 + 游戏导出产物）。当前包含四台车，目录约定按「可扩展为多车 + 地图」的方式组织。
+reNFS 系列游戏资源仓库：存放从零重建的可编辑 3D 游戏资源工程（Blender 源文件 + 脚本 + 文档 + 游戏导出产物）。当前包含五台车，目录约定按「可扩展为多车 + 地图」的方式组织。
 
 ## 目录结构
 
@@ -13,7 +13,8 @@ reNFS-assets/
 │   │   ├── 911_gt1/          #     保时捷 911 GT1（速度黄，无品牌标识）
 │   │   ├── 996_turbo/        #     保时捷 996 Turbo（青金石蓝，无品牌标识）
 │   │   ├── f40/              #     法拉利 F40（1987 红色，无品牌标识；无原模型参考套件）
-│   │   └── tesla_model_y/    #     特斯拉 Model Y（2020 冷光银，无品牌标识；无原模型参考套件）
+│   │   ├── tesla_model_y/    #     特斯拉 Model Y（2020 冷光银，无品牌标识；无原模型参考套件）
+│   │   └── santana_2003/     #     大众桑塔纳 2003（魔力黑，无品牌标识；无原模型参考套件）
 │   └── maps/                 #   地图（当前为空，规范见 assets/maps/README.md）
 └── shared/                   # 跨资产复用的脚本库、材质、贴图与约定
 ```
@@ -34,10 +35,10 @@ assets/<category>/<asset_name>/
 
 | 项目 | 约定 | 示例 |
 |---|---|---|
-| 资产目录 | 小写蛇形，车辆 `<厂商>_<型号>[_<版本>]`（单车型无版本可省略型号前缀），地图 `<地名>_<特征>` | `911_gt1`、`996_turbo`、`f40`、`tesla_model_y`、`alpine_pass` |
-| 源文件 | 保留可读名称 | `source/Porsche_911_GT1.blend`、`source/Porsche_996_Turbo.blend`、`source/Ferrari_F40.blend`、`source/Tesla_Model_Y.blend` |
-| 脚本 | 入口脚本 `build_*.py`，其余模块化 | `source/scripts/build_gt1.py`、`source/scripts/build_996.py`、`source/scripts/build_f40.py`、`source/scripts/build_model_y.py` |
-| 导出产物 | `<asset>_game.fbx` / `<asset>_game.glb` | `exports/GT1_game.fbx`、`exports/996_game.fbx`、`exports/F40_game.fbx`、`exports/ModelY_game.fbx` |
+| 资产目录 | 小写蛇形，车辆 `<厂商>_<型号>[_<版本>]`（单车型无版本可省略型号前缀），地图 `<地名>_<特征>` | `911_gt1`、`996_turbo`、`f40`、`tesla_model_y`、`santana_2003`、`alpine_pass` |
+| 源文件 | 保留可读名称 | `source/Porsche_911_GT1.blend`、`source/Porsche_996_Turbo.blend`、`source/Ferrari_F40.blend`、`source/Tesla_Model_Y.blend`、`source/Volkswagen_Santana_2003.blend` |
+| 脚本 | 入口脚本 `build_*.py`，其余模块化 | `source/scripts/build_gt1.py`、`source/scripts/build_996.py`、`source/scripts/build_f40.py`、`source/scripts/build_model_y.py`、`source/scripts/build_santana.py` |
+| 导出产物 | `<asset>_game.fbx` / `<asset>_game.glb` | `exports/GT1_game.fbx`、`exports/996_game.fbx`、`exports/F40_game.fbx`、`exports/ModelY_game.fbx`、`exports/Santana_game.fbx` |
 | 渲染图 | 两位序号 + 视角 | `renders/01_front_three_quarter.png` |
 | 对象/节点 | 英文语义前缀，轮组用 `Root` 空物体作枢轴 | `Wheel_FL_Root`、`Wheel_FL_Tire` |
 
@@ -49,6 +50,7 @@ assets/<category>/<asset_name>/
 | 996 Turbo（NFS5 宽体版 · 青金石蓝，无标识） | `assets/vehicles/996_turbo/` | 建模/材质/渲染/文档完成；游戏导出流程已实测 | 1.952 × 4.467 × 1.275 m，294 零件，273 Mesh + 21 Curve，150,622 三角面（转曲线后 161,730） |
 | 法拉利 F40（1987 红色，无标识） | `assets/vehicles/f40/` | 建模/材质/渲染/文档完成；游戏导出流程已实测（按公开尺寸校准，无原模型参考套件） | 1.978 × 4.440 × 1.122 m（公开 1.972 × 4.358 × 1.124），297 零件，268 Mesh + 29 Curve，145,842 三角面（转曲线后 165,110） |
 | 特斯拉 Model Y（2020 冷光银，无标识） | `assets/vehicles/tesla_model_y/` | 建模/材质/渲染/文档完成；游戏导出流程已实测（按公开尺寸校准，无原模型参考套件） | 2.078 × 4.778 × 1.628 m（公开 1.921 × 4.750 × 1.624，宽不含后视镜），220 零件，198 Mesh + 22 Curve，128,404 三角面（转曲线后 140,180） |
+| 大众桑塔纳 2003（普桑 · 魔力黑，无标识） | `assets/vehicles/santana_2003/` | 建模/材质/渲染/文档完成；游戏导出流程已实测（按公开尺寸校准，无原模型参考套件） | 2.014 × 4.564 × 1.792 m（公开 1.710 × 4.546 × 1.427，宽不含后视镜、高含车顶天线），259 零件，237 Mesh + 22 Curve，127,882 三角面（转曲线后 141,330） |
 
 ## 新增一个资源（标准流程）
 
@@ -69,6 +71,6 @@ assets/<category>/<asset_name>/
 ## 工作约定
 
 - **不自动执行 git commit / git add**：改完留在工作区，由审阅后手动提交。
-- 成品不直接导入任何参考 OBJ/MTL/贴图；参考数据仅用于 LOD1 非 damaged 网格的轮廓/尺寸/部件位置测量；无原模型参考套件的新车型（如 F40、Model Y）仅按公开尺寸数据校准比例，程序化从零建模。
+- 成品不直接导入任何参考 OBJ/MTL/贴图；参考数据仅用于 LOD1 非 damaged 网格的轮廓/尺寸/部件位置测量；无原模型参考套件的新车型（如 F40、Model Y、桑塔纳 2003）仅按公开尺寸数据校准比例，程序化从零建模。
 - `reference/` 原始参考数据（原 41 MB / 424 文件，GT1 与 996 的 NFS5 参考套件）已于 2026-12-18 移出仓库：所有资产的重建脚本与成品均不依赖它，需要查阅时可从提交 `c00cfec` 取回。
 - 运行环境：Blender 5.3.1（`/Applications/Blender.app/Contents/MacOS/Blender`），Cycles Metal GPU。
