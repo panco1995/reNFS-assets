@@ -142,9 +142,10 @@ def build_steering_wheel(M):
     R = 0.185
     asm(make_torus("Interior_SteeringWheel_Rim", R, 0.021, F, col, M["Leather_Black"]))
 
+    # frame local +Y is down, so the bottom spoke uses +0.100 (6 o'clock)
     for tag, off, size in (("L", (0.098, 0.0), (0.140, 0.032, 0.020)),
                            ("R", (-0.098, 0.0), (0.140, 0.032, 0.020)),
-                           ("Bottom", (0.0, -0.100), (0.032, 0.130, 0.020))):
+                           ("Bottom", (0.0, 0.100), (0.032, 0.130, 0.020))):
         sp = make_box(f"Interior_SteeringWheel_Spoke_{tag}", size, (0, 0, 0), col,
                       M["Interior_Plastic"], bevel=0.008, segs=2)
         sp.matrix_world = F @ Matrix.Translation((off[0], off[1], -0.004))
