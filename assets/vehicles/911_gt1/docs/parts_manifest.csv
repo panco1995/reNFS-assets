@@ -120,7 +120,7 @@
 07_Wheels,Wheel_FL,Wheel_FL_SidewallBead_I,MESH,Wheel_FL_Root,Tire_Rubber,960,1920,0.0044,0.5796,0.5796
 07_Wheels,Wheel_FL,Wheel_FL_SidewallBead_O,MESH,Wheel_FL_Root,Tire_Rubber,960,1920,0.0044,0.5796,0.5796
 07_Wheels,Wheel_FL,Wheel_FL_Spokes,MESH,Wheel_FL_Root,Rim_Silver,420,900,0.0495,0.4714,0.4496
-07_Wheels,Wheel_FL,Wheel_FL_Tire,MESH,Wheel_FL_Root,Tire_Rubber,1440,2880,0.2750,0.6640,0.6640
+07_Wheels,Wheel_FL,Wheel_FL_Tire,MESH,Wheel_FL_Root,Tire_Rubber,1440,2880,0.2750,0.6620,0.6620
 07_Wheels,Wheel_FR,Wheel_FR_BrakeCaliper,MESH,Wheel_FR_Root,Brake_Caliper_Red,150,300,0.0564,0.1205,0.1205
 07_Wheels,Wheel_FR,Wheel_FR_BrakeDisc,MESH,Wheel_FR_Root,Brake_Disc_Steel,320,640,0.0275,0.4120,0.4120
 07_Wheels,Wheel_FR,Wheel_FR_BrakeDisc_Drilled,MESH,Wheel_FR_Root,Intake_Dark,580,1624,0.0016,0.3903,0.3943
@@ -134,7 +134,7 @@
 07_Wheels,Wheel_FR,Wheel_FR_SidewallBead_I,MESH,Wheel_FR_Root,Tire_Rubber,960,1920,0.0044,0.5796,0.5796
 07_Wheels,Wheel_FR,Wheel_FR_SidewallBead_O,MESH,Wheel_FR_Root,Tire_Rubber,960,1920,0.0044,0.5796,0.5796
 07_Wheels,Wheel_FR,Wheel_FR_Spokes,MESH,Wheel_FR_Root,Rim_Silver,420,900,0.0495,0.4714,0.4496
-07_Wheels,Wheel_FR,Wheel_FR_Tire,MESH,Wheel_FR_Root,Tire_Rubber,1440,2880,0.2750,0.6640,0.6640
+07_Wheels,Wheel_FR,Wheel_FR_Tire,MESH,Wheel_FR_Root,Tire_Rubber,1440,2880,0.2750,0.6620,0.6620
 07_Wheels,Wheel_RL,Wheel_RL_BrakeCaliper,MESH,Wheel_RL_Root,Brake_Caliper_Red,150,300,0.0646,0.1205,0.1205
 07_Wheels,Wheel_RL,Wheel_RL_BrakeDisc,MESH,Wheel_RL_Root,Brake_Disc_Steel,320,640,0.0315,0.4280,0.4280
 07_Wheels,Wheel_RL,Wheel_RL_BrakeDisc_Drilled,MESH,Wheel_RL_Root,Intake_Dark,580,1624,0.0016,0.3903,0.3943
@@ -148,7 +148,7 @@
 07_Wheels,Wheel_RL,Wheel_RL_SidewallBead_I,MESH,Wheel_RL_Root,Tire_Rubber,960,1920,0.0044,0.5976,0.5976
 07_Wheels,Wheel_RL,Wheel_RL_SidewallBead_O,MESH,Wheel_RL_Root,Tire_Rubber,960,1920,0.0044,0.5976,0.5976
 07_Wheels,Wheel_RL,Wheel_RL_Spokes,MESH,Wheel_RL_Root,Rim_Silver,420,900,0.0567,0.4886,0.4658
-07_Wheels,Wheel_RL,Wheel_RL_Tire,MESH,Wheel_RL_Root,Tire_Rubber,1440,2880,0.3150,0.6820,0.6820
+07_Wheels,Wheel_RL,Wheel_RL_Tire,MESH,Wheel_RL_Root,Tire_Rubber,1440,2880,0.3150,0.6800,0.6800
 07_Wheels,Wheel_RR,Wheel_RR_BrakeCaliper,MESH,Wheel_RR_Root,Brake_Caliper_Red,150,300,0.0646,0.1205,0.1205
 07_Wheels,Wheel_RR,Wheel_RR_BrakeDisc,MESH,Wheel_RR_Root,Brake_Disc_Steel,320,640,0.0315,0.4280,0.4280
 07_Wheels,Wheel_RR,Wheel_RR_BrakeDisc_Drilled,MESH,Wheel_RR_Root,Intake_Dark,580,1624,0.0016,0.3903,0.3943
@@ -162,7 +162,7 @@
 07_Wheels,Wheel_RR,Wheel_RR_SidewallBead_I,MESH,Wheel_RR_Root,Tire_Rubber,960,1920,0.0044,0.5976,0.5976
 07_Wheels,Wheel_RR,Wheel_RR_SidewallBead_O,MESH,Wheel_RR_Root,Tire_Rubber,960,1920,0.0044,0.5976,0.5976
 07_Wheels,Wheel_RR,Wheel_RR_Spokes,MESH,Wheel_RR_Root,Rim_Silver,420,900,0.0567,0.4886,0.4658
-07_Wheels,Wheel_RR,Wheel_RR_Tire,MESH,Wheel_RR_Root,Tire_Rubber,1440,2880,0.3150,0.6820,0.6820
+07_Wheels,Wheel_RR,Wheel_RR_Tire,MESH,Wheel_RR_Root,Tire_Rubber,1440,2880,0.3150,0.6800,0.6800
 08_Interior,08_Interior,Interior_CenterConsole,MESH,,Carbon_Matte,54,108,0.1600,0.8200,0.2200
 08_Interior,08_Interior,Interior_Dash_Cowl,MESH,,Interior_Alcantara_Charcoal,640,1200,1.2000,0.4000,0.1160
 08_Interior,08_Interior,Interior_Dashboard,MESH,,Interior_Alcantara_Charcoal,98,188,1.2200,0.3800,0.1350
@@ -224,10 +224,10 @@
 09_Chassis_And_Undertray,09_Chassis_And_Undertray,Chassis_SideRail_L,MESH,,Carbon_Matte,54,108,0.0550,2.6500,0.0750
 09_Chassis_And_Undertray,09_Chassis_And_Undertray,Chassis_SideRail_R,MESH,,Carbon_Matte,54,108,0.0550,2.6500,0.0750
 09_Chassis_And_Undertray,09_Chassis_And_Undertray,Chassis_Undertray,MESH,,Carbon_Matte,54,108,1.7000,4.0500,0.0140
-09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_FL,MESH,,Intake_Dark,88,88,0.0000,0.7356,0.5177
-09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_FR,MESH,,Intake_Dark,88,88,0.0000,0.7356,0.5177
-09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_RL,MESH,,Intake_Dark,88,88,0.0000,0.7636,0.5374
-09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_RR,MESH,,Intake_Dark,88,88,0.0000,0.7636,0.5374
+09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_FL,MESH,,Intake_Dark,44,44,0.0000,0.7356,0.5177
+09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_FR,MESH,,Intake_Dark,44,44,0.0000,0.7356,0.5177
+09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_RL,MESH,,Intake_Dark,44,44,0.0000,0.7636,0.5374
+09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_RR,MESH,,Intake_Dark,44,44,0.0000,0.7636,0.5374
 09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Liner_FL,MESH,,Intake_Dark,178,356,0.4435,0.7556,0.5317
 09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Liner_FR,MESH,,Intake_Dark,178,356,0.4435,0.7556,0.5317
 09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Liner_RL,MESH,,Intake_Dark,178,356,0.4675,0.7836,0.5514

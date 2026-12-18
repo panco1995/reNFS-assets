@@ -29,15 +29,15 @@
 |---|---|
 | 单位 | 1 Blender unit = 1 米（场景已设 Metric / Scale 1.0） |
 | 朝向 | **+X = 车右，−Y = 车头，+Z = 上**（Blender 标准正面朝 −Y） |
-| 总尺寸（宽 × 长 × 高） | **2.071 × 4.883 × 1.075 m**（含后视镜/天线；车体本身宽约 2.06 m） |
-| 包围盒 | X −1.0355 … +1.0355；Y −2.4410 … +2.4415；Z −0.0010 … +1.0740 |
+| 总尺寸（宽 × 长 × 高） | **2.071 × 4.883 × 1.074 m**（含后视镜/天线；车体本身宽约 2.06 m；参考包围盒 2.071 × 4.883 × 1.075 m，高度差 1 mm） |
+| 包围盒 | X −1.0355 … +1.0355；Y −2.4410 … +2.4415；Z 0.0000 … +1.0740 |
 | 原点 | 世界 (0, 0, 0)，位于车长中部、**地面 Z = 0**；四轮已落地 |
 | 轴距 | 2.625 m（前轴 Y = −1.280，后轴 Y = +1.345） |
 | 轮心坐标（世界系） | `Wheel_FL_Root (−0.845, −1.280, 0.331)`、`Wheel_FR_Root (0.845, −1.280, 0.331)`、`Wheel_RL_Root (−0.848, +1.345, 0.340)`、`Wheel_RR_Root (0.848, +1.345, 0.340)` |
 | 轮胎 | 前：R 0.331 m，宽 0.275 m；后：R 0.340 m，宽 0.315 m（光头赛胎） |
 | 轮距 | 轮心距 前 1.690 / 后 1.696 m；胎壁外缘 前 1.965 / 后 2.011 m |
-| 网格对象 | 270 个 MESH（72,490 顶点 / 66,989 面 / **136,904 三角面**） |
-| 曲线对象 | 16 个 CURVE（饰条、门缝、灯圈、防滚架等），转网格后合计约 **146,396 三角面** |
+| 网格对象 | 270 个 MESH（72,490 顶点 / 66,813 面 / **136,728 三角面**） |
+| 曲线对象 | 16 个 CURVE（饰条、门缝、灯圈、防滚架等），转网格后合计 **146,396 三角面** |
 | 空物体 | 4 个（`Wheel_xx_Root`，轮组枢轴） |
 | 材质 | 35 个模型材质（全部 Principled BSDF，无外部贴图/无图片依赖；另 1 个 `Studio_Cyclorama` 属于影棚） |
 | 修改器 | 0（布尔/倒角均已应用，导出无需再应用修改器） |
@@ -114,7 +114,7 @@ Interior_Gauge_1/2_Bezel, Interior_RollBar_MainHoop,
 Interior_RollBar_HarnessBar, Interior_RollBar_Brace_L/R
 ```
 
-转换后全车约 **146,396 三角面**（已实测）。
+转换后全车 **146,396 三角面**（已实测：286 个网格，与 GLB 三角化后一致）。
 
 ### 5.3 应用旋转与缩放
 模型有 **93 个对象**带非单位旋转或缩放（车灯组、车顶进气罩叶片等），另有 `RoofScoop_Vane_1 / _2` 带极小非 1 缩放（(0.01, 0.056, 0.01)）。导出前对全部对象执行 `Apply ▸ Rotation & Scale`（**不要 Apply Location**，轮组 Root 的位置就是轮心）。附录脚本已处理，实测后无残留。
@@ -175,14 +175,18 @@ Blender 的 Base Color 为**线性 RGB**。本表覆盖 21 个主要外观材质
 
 ## 7. 导出步骤（已实测）
 
-环境：Blender 5.3.1 / macOS Apple M4。实测 FBX 4.2 MB（脚本用 `FBX_SCALE_ALL`，入引擎后若尺寸差 100 倍改用 `FBX_SCALE_UNITS`）、GLB 4.7 MB，全程约 1.3 s。
+环境：Blender 5.3.1 / macOS Apple M4。实测 FBX 4.22 MB（脚本用 `FBX_SCALE_ALL`，入引擎后若尺寸差 100 倍改用 `FBX_SCALE_UNITS`）、GLB 4.68 MB，全程约 1.2 s。
+
+导出后实测统计：286 个网格、**146,396 三角面**（Blender 侧与 GLB 三角化后一致）、35 个材质、290 个 GLB 节点、4 个 `Wheel_xx_Root` 层级保留、4 个 BLEND 透明材质（`Indicator_Amber`、`Headlight_ClearLens`、`Glass_Tinted_Auto`、`Glass_Windscreen`），glTF 导出 0 警告。
+
+> 轮舱背板 `WheelWell_Back_*` 为单面三角扇（材质默认双面渲染 `use_backface_culling = False`），不再生成反向重复三角形——重复面曾导致 glTF 导出报 "Mesh WheelWell_Back_* is not valid"（每轮多 44 个三角面，四轮共 176 个）。
 
 ### 7.1 手动导出要点
 1. 打开 `Porsche_911_GT1.blend`，另存副本（脚本会改动数据，别覆盖源文件）。
 2. 删除 `STUDIO` 集合全部对象；把 16 个 Curve 转 Mesh；全选模型对象 `Ctrl+A ▸ Rotation & Scale`。
 3. 需要贴图则先展 UV（5.4）；处理程序化材质（5.5）。
 4. 导出 FBX：`Selected Objects`，Forward `−Z`、Up `Y`，`Apply Scalings: FBX Units Scale`，`Object Types: Empty + Mesh`，`Path Mode: Auto`。这样 Blender 的 **−Y 车头**对应 FBX 的 +Z（Unity 前向），到引擎里核对一次朝向即可。若引擎导入后尺寸差 100 倍或朝向不对，改 `Apply Scalings` 为 `FBX All` / 检查导入器的单位换算与轴向设置。
-5. 导出 glTF：`Format: glTF Binary (.glb)`，勾选 `+Y Up`，材质 `Export`。GLB 下透明材质自动为 BLEND，四个 `Wheel_xx_Root` 层级保留（已实测 290 节点 / 146,396 三角面 / 35 材质）。
+5. 导出 glTF：`Format: glTF Binary (.glb)`，勾选 `+Y Up`，材质 `Export`。GLB 下透明材质自动为 BLEND，四个 `Wheel_xx_Root` 层级保留（已实测 290 节点 / 286 网格 / 146,396 三角面 / 35 材质 / 0 警告）。
 
 ### 7.2 可直接复用的脚本（写入 `scripts/export_game_asset.py` 后运行）
 

@@ -4,10 +4,10 @@ Built from scratch in Blender from procedural meshes and procedural PBR material
 
 ## Overall check
 
-- Overall bounding box (model only, including mirrors and antenna): **2.071 m (W) × 4.883 m (L) × 1.075 m (H)** (target 2.07 × 4.86 × 1.07 m)
-- X range: -1.0355 … 1.0355 m; Y range: -2.4410 … 2.4415 m (front = −Y); Z range: -0.0010 … 1.0740 m (tyres on Z = 0)
+- Overall bounding box (model only, including mirrors and antenna): **2.071 m (W) × 4.883 m (L) × 1.074 m (H)** (target 2.07 × 4.86 × 1.07 m)
+- X range: -1.0355 … 1.0355 m; Y range: -2.4410 … 2.4415 m (front = −Y); Z range: 0.0000 … 1.0740 m (tyres on Z = 0)
 - Wheelbase: 2.625 m (front axle Y = −1.280 m, rear axle Y = +1.345 m); front tyre R = 0.331 m / 275 mm wide, rear tyre R = 0.340 m / 315 mm wide; outer sidewall track: front 1.965 m, rear 2.011 m.
-- Object totals in `GT1_Porsche_911`: **286 parts** (16 CURVE, 4 EMPTY, 270 MESH), **136,904 triangles** after modifiers.
+- Object totals in `GT1_Porsche_911`: **286 parts** (16 CURVE, 4 EMPTY, 270 MESH), **136,728 triangles** after modifiers.
 
 ## Collections
 
@@ -21,12 +21,12 @@ Built from scratch in Blender from procedural meshes and procedural PBR material
 | 06_Mirrors | 8 | 8 | 0 | 0 | 0 | 4,956 |
 | 07_Wheels | 60 | 56 | 0 | 0 | 4 | 65,360 |
 | 08_Interior | 58 | 52 | 6 | 0 | 0 | 9,976 |
-| 09_Chassis_And_Undertray | 11 | 11 | 0 | 0 | 0 | 2,100 |
+| 09_Chassis_And_Undertray | 11 | 11 | 0 | 0 | 0 | 1,924 |
 | 10_Exhaust | 10 | 10 | 0 | 0 | 0 | 2,816 |
 | 11_Rear_Wing | 15 | 15 | 0 | 0 | 0 | 2,196 |
 | 12_Front_Splitter_And_Intakes | 19 | 19 | 0 | 0 | 0 | 2,960 |
 | 13_Rear_Diffuser | 13 | 13 | 0 | 0 | 0 | 1,208 |
-| **Total** | **290** | **270** | **16** | **0** | **4** | **136,904** |
+| **Total** | **290** | **270** | **16** | **0** | **4** | **136,728** |
 
 ### Wheel assemblies (independent, parented to `Wheel_xx_Root` empties)
 
@@ -189,7 +189,7 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Wheel_FL / Wheel_FL_SidewallBead_I` | Mesh | Wheel_FL_Root | Tire_Rubber | 960 | 0.004×0.580×0.580 |
 | `Wheel_FL / Wheel_FL_SidewallBead_O` | Mesh | Wheel_FL_Root | Tire_Rubber | 960 | 0.004×0.580×0.580 |
 | `Wheel_FL / Wheel_FL_Spokes` | Mesh | Wheel_FL_Root | Rim_Silver | 420 | 0.049×0.471×0.450 |
-| `Wheel_FL / Wheel_FL_Tire` | Mesh | Wheel_FL_Root | Tire_Rubber | 1440 | 0.275×0.664×0.664 |
+| `Wheel_FL / Wheel_FL_Tire` | Mesh | Wheel_FL_Root | Tire_Rubber | 1440 | 0.275×0.662×0.662 |
 | `Wheel_FR / Wheel_FR_BrakeCaliper` | Mesh | Wheel_FR_Root | Brake_Caliper_Red | 150 | 0.056×0.120×0.120 |
 | `Wheel_FR / Wheel_FR_BrakeDisc` | Mesh | Wheel_FR_Root | Brake_Disc_Steel | 320 | 0.028×0.412×0.412 |
 | `Wheel_FR / Wheel_FR_BrakeDisc_Drilled` | Mesh | Wheel_FR_Root | Intake_Dark | 580 | 0.002×0.390×0.394 |
@@ -203,7 +203,7 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Wheel_FR / Wheel_FR_SidewallBead_I` | Mesh | Wheel_FR_Root | Tire_Rubber | 960 | 0.004×0.580×0.580 |
 | `Wheel_FR / Wheel_FR_SidewallBead_O` | Mesh | Wheel_FR_Root | Tire_Rubber | 960 | 0.004×0.580×0.580 |
 | `Wheel_FR / Wheel_FR_Spokes` | Mesh | Wheel_FR_Root | Rim_Silver | 420 | 0.049×0.471×0.450 |
-| `Wheel_FR / Wheel_FR_Tire` | Mesh | Wheel_FR_Root | Tire_Rubber | 1440 | 0.275×0.664×0.664 |
+| `Wheel_FR / Wheel_FR_Tire` | Mesh | Wheel_FR_Root | Tire_Rubber | 1440 | 0.275×0.662×0.662 |
 | `Wheel_RL / Wheel_RL_BrakeCaliper` | Mesh | Wheel_RL_Root | Brake_Caliper_Red | 150 | 0.065×0.120×0.120 |
 | `Wheel_RL / Wheel_RL_BrakeDisc` | Mesh | Wheel_RL_Root | Brake_Disc_Steel | 320 | 0.031×0.428×0.428 |
 | `Wheel_RL / Wheel_RL_BrakeDisc_Drilled` | Mesh | Wheel_RL_Root | Intake_Dark | 580 | 0.002×0.390×0.394 |
@@ -217,7 +217,7 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Wheel_RL / Wheel_RL_SidewallBead_I` | Mesh | Wheel_RL_Root | Tire_Rubber | 960 | 0.004×0.598×0.598 |
 | `Wheel_RL / Wheel_RL_SidewallBead_O` | Mesh | Wheel_RL_Root | Tire_Rubber | 960 | 0.004×0.598×0.598 |
 | `Wheel_RL / Wheel_RL_Spokes` | Mesh | Wheel_RL_Root | Rim_Silver | 420 | 0.057×0.489×0.466 |
-| `Wheel_RL / Wheel_RL_Tire` | Mesh | Wheel_RL_Root | Tire_Rubber | 1440 | 0.315×0.682×0.682 |
+| `Wheel_RL / Wheel_RL_Tire` | Mesh | Wheel_RL_Root | Tire_Rubber | 1440 | 0.315×0.680×0.680 |
 | `Wheel_RR / Wheel_RR_BrakeCaliper` | Mesh | Wheel_RR_Root | Brake_Caliper_Red | 150 | 0.065×0.120×0.120 |
 | `Wheel_RR / Wheel_RR_BrakeDisc` | Mesh | Wheel_RR_Root | Brake_Disc_Steel | 320 | 0.031×0.428×0.428 |
 | `Wheel_RR / Wheel_RR_BrakeDisc_Drilled` | Mesh | Wheel_RR_Root | Intake_Dark | 580 | 0.002×0.390×0.394 |
@@ -231,7 +231,7 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Wheel_RR / Wheel_RR_SidewallBead_I` | Mesh | Wheel_RR_Root | Tire_Rubber | 960 | 0.004×0.598×0.598 |
 | `Wheel_RR / Wheel_RR_SidewallBead_O` | Mesh | Wheel_RR_Root | Tire_Rubber | 960 | 0.004×0.598×0.598 |
 | `Wheel_RR / Wheel_RR_Spokes` | Mesh | Wheel_RR_Root | Rim_Silver | 420 | 0.057×0.489×0.466 |
-| `Wheel_RR / Wheel_RR_Tire` | Mesh | Wheel_RR_Root | Tire_Rubber | 1440 | 0.315×0.682×0.682 |
+| `Wheel_RR / Wheel_RR_Tire` | Mesh | Wheel_RR_Root | Tire_Rubber | 1440 | 0.315×0.680×0.680 |
 
 ### 08_Interior
 
@@ -303,10 +303,10 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Chassis_SideRail_L` | Mesh | — | Carbon_Matte | 54 | 0.055×2.650×0.075 |
 | `Chassis_SideRail_R` | Mesh | — | Carbon_Matte | 54 | 0.055×2.650×0.075 |
 | `Chassis_Undertray` | Mesh | — | Carbon_Matte | 54 | 1.700×4.050×0.014 |
-| `WheelWell_Back_FL` | Mesh | — | Intake_Dark | 88 | 0.000×0.736×0.518 |
-| `WheelWell_Back_FR` | Mesh | — | Intake_Dark | 88 | 0.000×0.736×0.518 |
-| `WheelWell_Back_RL` | Mesh | — | Intake_Dark | 88 | 0.000×0.764×0.537 |
-| `WheelWell_Back_RR` | Mesh | — | Intake_Dark | 88 | 0.000×0.764×0.537 |
+| `WheelWell_Back_FL` | Mesh | — | Intake_Dark | 44 | 0.000×0.736×0.518 |
+| `WheelWell_Back_FR` | Mesh | — | Intake_Dark | 44 | 0.000×0.736×0.518 |
+| `WheelWell_Back_RL` | Mesh | — | Intake_Dark | 44 | 0.000×0.764×0.537 |
+| `WheelWell_Back_RR` | Mesh | — | Intake_Dark | 44 | 0.000×0.764×0.537 |
 | `WheelWell_Liner_FL` | Mesh | — | Intake_Dark | 178 | 0.443×0.756×0.532 |
 | `WheelWell_Liner_FR` | Mesh | — | Intake_Dark | 178 | 0.443×0.756×0.532 |
 | `WheelWell_Liner_RL` | Mesh | — | Intake_Dark | 178 | 0.467×0.784×0.551 |

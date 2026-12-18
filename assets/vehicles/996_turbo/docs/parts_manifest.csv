@@ -252,10 +252,10 @@
 09_Chassis_And_Undertray,09_Chassis_And_Undertray,Chassis_SideRail_L,MESH,,Underbody_Plastic_Dark,54,108,0.0550,2.6000,0.0700
 09_Chassis_And_Undertray,09_Chassis_And_Undertray,Chassis_SideRail_R,MESH,,Underbody_Plastic_Dark,54,108,0.0550,2.6000,0.0700
 09_Chassis_And_Undertray,09_Chassis_And_Undertray,Chassis_Undertray,MESH,,Underbody_Plastic_Dark,54,108,1.7200,3.8800,0.0160
-09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_FL,MESH,,Intake_Dark,88,88,0.0000,0.6636,0.4670
-09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_FR,MESH,,Intake_Dark,88,88,0.0000,0.6636,0.4670
-09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_RL,MESH,,Intake_Dark,88,88,0.0000,0.6676,0.4699
-09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_RR,MESH,,Intake_Dark,88,88,0.0000,0.6676,0.4699
+09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_FL,MESH,,Intake_Dark,44,44,0.0000,0.6636,0.4670
+09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_FR,MESH,,Intake_Dark,44,44,0.0000,0.6636,0.4670
+09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_RL,MESH,,Intake_Dark,44,44,0.0000,0.6676,0.4699
+09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Back_RR,MESH,,Intake_Dark,44,44,0.0000,0.6676,0.4699
 09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Liner_FL,MESH,,Intake_Dark,178,356,0.3655,0.6836,0.4811
 09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Liner_FR,MESH,,Intake_Dark,178,356,0.3655,0.6836,0.4811
 09_Chassis_And_Undertray,09_Chassis_And_Undertray,WheelWell_Liner_RL,MESH,,Intake_Dark,178,356,0.4505,0.6876,0.4839

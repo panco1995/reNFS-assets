@@ -7,7 +7,7 @@ Built from scratch in Blender from procedural meshes and procedural PBR material
 - Overall bounding box (model only, including mirrors and wing): **1.952 m (W) × 4.467 m (L) × 1.275 m (H)** (reference Turbo bbox 1.951 × 4.436 × 1.276 m)
 - X range: -0.9760 … 0.9760 m; Y range: -2.2400 … 2.2270 m (front = −Y); Z range: 0.0000 … 1.2750 m (tyres on Z = 0)
 - Wheelbase: 2.360 m (front axle Y = −1.187 m, rear axle Y = +1.173 m); tyre R = 0.315 m; front 235 mm / rear 305 mm wide; wheel centres X = ±0.7420 m (front, track 1.484 m) and ±0.7500 m (rear, track 1.500 m).
-- Object totals in `Porsche_996_Turbo`: **294 parts** (21 CURVE, 4 EMPTY, 273 MESH), **150,622 triangles** after modifiers.
+- Object totals in `Porsche_996_Turbo`: **294 parts** (21 CURVE, 4 EMPTY, 273 MESH), **150,446 triangles** after modifiers.
 
 ## Collections
 
@@ -21,12 +21,12 @@ Built from scratch in Blender from procedural meshes and procedural PBR material
 | 06_Mirrors | 10 | 10 | 0 | 0 | 0 | 5,264 |
 | 07_Wheels | 60 | 56 | 0 | 0 | 4 | 80,768 |
 | 08_Interior | 98 | 93 | 5 | 0 | 0 | 17,956 |
-| 09_Chassis_And_Undertray | 11 | 11 | 0 | 0 | 0 | 2,100 |
+| 09_Chassis_And_Undertray | 11 | 11 | 0 | 0 | 0 | 1,924 |
 | 10_Exhaust | 8 | 8 | 0 | 0 | 0 | 1,376 |
 | 11_Rear_Wing | 7 | 7 | 0 | 0 | 0 | 788 |
 | 12_Front_Bumper_And_Lip | 13 | 13 | 0 | 0 | 0 | 2,648 |
 | 13_Rear_Diffuser | 9 | 9 | 0 | 0 | 0 | 904 |
-| **Total** | **298** | **273** | **21** | **0** | **4** | **150,622** |
+| **Total** | **298** | **273** | **21** | **0** | **4** | **150,446** |
 
 ### Wheel assemblies (independent, parented to `Wheel_xx_Root` empties)
 
@@ -331,10 +331,10 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Chassis_SideRail_L` | Mesh | — | Underbody_Plastic_Dark | 54 | 0.055×2.600×0.070 |
 | `Chassis_SideRail_R` | Mesh | — | Underbody_Plastic_Dark | 54 | 0.055×2.600×0.070 |
 | `Chassis_Undertray` | Mesh | — | Underbody_Plastic_Dark | 54 | 1.720×3.880×0.016 |
-| `WheelWell_Back_FL` | Mesh | — | Intake_Dark | 88 | 0.000×0.664×0.467 |
-| `WheelWell_Back_FR` | Mesh | — | Intake_Dark | 88 | 0.000×0.664×0.467 |
-| `WheelWell_Back_RL` | Mesh | — | Intake_Dark | 88 | 0.000×0.668×0.470 |
-| `WheelWell_Back_RR` | Mesh | — | Intake_Dark | 88 | 0.000×0.668×0.470 |
+| `WheelWell_Back_FL` | Mesh | — | Intake_Dark | 44 | 0.000×0.664×0.467 |
+| `WheelWell_Back_FR` | Mesh | — | Intake_Dark | 44 | 0.000×0.664×0.467 |
+| `WheelWell_Back_RL` | Mesh | — | Intake_Dark | 44 | 0.000×0.668×0.470 |
+| `WheelWell_Back_RR` | Mesh | — | Intake_Dark | 44 | 0.000×0.668×0.470 |
 | `WheelWell_Liner_FL` | Mesh | — | Intake_Dark | 178 | 0.366×0.684×0.481 |
 | `WheelWell_Liner_FR` | Mesh | — | Intake_Dark | 178 | 0.366×0.684×0.481 |
 | `WheelWell_Liner_RL` | Mesh | — | Intake_Dark | 178 | 0.450×0.688×0.484 |

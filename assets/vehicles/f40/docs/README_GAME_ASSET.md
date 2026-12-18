@@ -36,8 +36,8 @@
 | 轮心坐标（世界系） | `Wheel_FL_Root (−0.7955, −1.230, 0.322)`、`Wheel_FR_Root (0.7955, −1.230, 0.322)`、`Wheel_RL_Root (−0.8030, +1.220, 0.333)`、`Wheel_RR_Root (0.8030, +1.220, 0.333)` |
 | 轮胎 | 前 R 0.322 m / 后 R 0.333 m；前宽 0.235 m、后宽 0.335 m（公路胎，带 4 条纵向沟槽与胎壁环）；轮辋 R 前 0.216 / 后 0.220 m |
 | 轮距 | 轮心距 前 1.591 / 后 1.606 m；胎壁外缘 前 1.826 / 后 1.941 m |
-| 网格对象 | 268 个 MESH（80,246 顶点 / 70,778 面 / **145,842 三角面**） |
-| 曲线对象 | 29 个 CURVE（门缝、油箱盖缝、机盖缝、大灯胶条/镀铬圈、窗框饰条、雨刷臂/片、仪表圈），转网格后全车约 **165,110 三角面** |
+| 网格对象 | 268 个 MESH（80,246 顶点 / 70,602 面 / **145,666 三角面**） |
+| 曲线对象 | 29 个 CURVE（门缝、油箱盖缝、机盖缝、大灯胶条/镀铬圈、窗框饰条、雨刷臂/片、仪表圈），转网格后全车 **164,934 三角面** |
 | 空物体 | 4 个（`Wheel_xx_Root`，轮组枢轴） |
 | 材质 | 32 个模型材质（全部被模型使用，全部 Principled BSDF，无外部贴图/无图片依赖；另 1 个 `Studio_Cyclorama` 属于影棚） |
 | 修改器 | 0（布尔/倒角均已应用，导出无需再应用修改器） |
@@ -125,7 +125,7 @@ RearWindow_Trim, SideWindow_L_Trim, SideWindow_R_Trim, Windshield_Trim,
 Wiper_L_Arm, Wiper_L_Blade, Wiper_R_Arm, Wiper_R_Blade
 ```
 
-转换后全车约 **165,110 三角面**（已实测：297 个网格）。
+转换后全车 **164,934 三角面**（已实测：297 个网格，与 GLB 三角化后一致）。
 
 ### 5.3 应用旋转与缩放
 模型有 **62 个对象**带非单位旋转或缩放（大灯灯泡组、后视镜、座椅、方向盘、中控表、排气、雨刷等），导出前对全部对象执行 `Apply ▸ Rotation & Scale`（**不要 Apply Location**，轮组 Root 的位置就是轮心）。附录脚本已处理，实测后无残留。
@@ -199,9 +199,11 @@ Blender 的 Base Color 为**线性 RGB**。32 个模型材质全部为 Principle
 
 ## 7. 导出步骤（已实测）
 
-环境：Blender 5.3.1 / macOS Apple M4。实测 FBX **4.72 MB**（脚本用 `FBX_SCALE_ALL`，入引擎后若尺寸差 100 倍改用 `FBX_SCALE_UNITS`）、GLB **5.34 MB**，全程约 **1.3 s**。
+环境：Blender 5.3.1 / macOS Apple M4。实测 FBX **4.72 MB**（脚本用 `FBX_SCALE_ALL`，入引擎后若尺寸差 100 倍改用 `FBX_SCALE_UNITS`）、GLB **5.34 MB**，全程约 **1.9 s**。
 
-导出后实测统计：297 个网格、**165,110 三角面**（Blender 侧；GLB 三角化后 164,934）、32 个材质、301 个 GLB 节点、4 个 `Wheel_xx_Root` 层级保留、4 个 BLEND 透明材质。
+导出后实测统计：297 个网格、**164,934 三角面**（Blender 侧与 GLB 三角化后一致）、32 个材质、301 个 GLB 节点、4 个 `Wheel_xx_Root` 层级保留、4 个 BLEND 透明材质（`Headlight_ClearLens`、`Glass_Tinted_Auto`、`Indicator_Amber`、`Glass_Windscreen`），glTF 导出 0 警告。
+
+> 轮舱背板 `WheelWell_Back_*` 为单面三角扇（材质默认双面渲染 `use_backface_culling = False`），不再生成反向重复三角形——重复面曾导致 glTF 导出报 "Mesh WheelWell_Back_* is not valid"（每轮多 44 个三角面，四轮共 176 个）。
 
 ### 7.1 手动导出要点
 1. 打开 `Ferrari_F40.blend`，另存副本（脚本会改动数据，别覆盖源文件）。

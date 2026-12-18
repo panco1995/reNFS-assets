@@ -185,8 +185,9 @@ def _arch_back(name, sx, cx, cy, cz, r, u, col, mat, a0=-24.0, a1=204.0, n=44):
         verts.append((sx * (cx + u), cy + r * math.cos(a), cz + r * math.sin(a)))
     faces = []
     for i in range(n):
+        # single-sided is enough: materials render double sided (avoids glTF
+        # "mesh not valid" warnings from duplicated opposite-winding tris)
         faces.append((0, 1 + i, 2 + i))
-        faces.append((0, 2 + i, 1 + i))
     return new_mesh(name, verts, faces, col, mat, smooth=True, recalc=False)
 
 
