@@ -322,10 +322,10 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Interior_SteeringWheel_Spoke_R` | Mesh | — | Interior_Plastic_Dark | 54 | 0.125×0.030×0.018 |
 | `Interior_Steering_Column` | Mesh | — | Interior_Plastic_Dark | 22 | 0.052×0.052×0.240 |
 | `Interior_Transmission_Tunnel` | Mesh | — | Interior_Carpet | 54 | 0.220×1.300×0.150 |
-| `Interior_Vent_L_Frame` | Mesh | — | Trim_Black_Plastic | 26 | 0.100×0.016×0.044 |
+| `Interior_Vent_L_Frame` | Mesh | — | Trim_Black_Plastic | 26 | 0.100×0.016×0.030 |
 | `Interior_Vent_L_Slat_1` | Mesh | — | Interior_Trim_Silver | 26 | 0.084×0.010×0.006 |
 | `Interior_Vent_L_Slat_2` | Mesh | — | Interior_Trim_Silver | 26 | 0.084×0.010×0.006 |
-| `Interior_Vent_R_Frame` | Mesh | — | Trim_Black_Plastic | 26 | 0.100×0.016×0.044 |
+| `Interior_Vent_R_Frame` | Mesh | — | Trim_Black_Plastic | 26 | 0.100×0.016×0.030 |
 | `Interior_Vent_R_Slat_1` | Mesh | — | Interior_Trim_Silver | 26 | 0.084×0.010×0.006 |
 | `Interior_Vent_R_Slat_2` | Mesh | — | Interior_Trim_Silver | 26 | 0.084×0.010×0.006 |
 

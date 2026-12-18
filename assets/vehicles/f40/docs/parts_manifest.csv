@@ -248,10 +248,10 @@
 08_Interior,08_Interior,Interior_SteeringWheel_Spoke_R,MESH,,Interior_Plastic_Dark,54,108,0.1250,0.0300,0.0180
 08_Interior,08_Interior,Interior_Steering_Column,MESH,,Interior_Plastic_Dark,22,76,0.0520,0.0520,0.2400
 08_Interior,08_Interior,Interior_Transmission_Tunnel,MESH,,Interior_Carpet,54,108,0.2200,1.3000,0.1500
-08_Interior,08_Interior,Interior_Vent_L_Frame,MESH,,Trim_Black_Plastic,26,44,0.1000,0.0160,0.0440
+08_Interior,08_Interior,Interior_Vent_L_Frame,MESH,,Trim_Black_Plastic,26,44,0.1000,0.0160,0.0300
 08_Interior,08_Interior,Interior_Vent_L_Slat_1,MESH,,Interior_Trim_Silver,26,44,0.0840,0.0100,0.0060
 08_Interior,08_Interior,Interior_Vent_L_Slat_2,MESH,,Interior_Trim_Silver,26,44,0.0840,0.0100,0.0060
-08_Interior,08_Interior,Interior_Vent_R_Frame,MESH,,Trim_Black_Plastic,26,44,0.1000,0.0160,0.0440
+08_Interior,08_Interior,Interior_Vent_R_Frame,MESH,,Trim_Black_Plastic,26,44,0.1000,0.0160,0.0300
 08_Interior,08_Interior,Interior_Vent_R_Slat_1,MESH,,Interior_Trim_Silver,26,44,0.0840,0.0100,0.0060
 08_Interior,08_Interior,Interior_Vent_R_Slat_2,MESH,,Interior_Trim_Silver,26,44,0.0840,0.0100,0.0060
 09_Chassis_And_Undertray,09_Chassis_And_Undertray,Chassis_SideRail_L,MESH,,Underbody_Plastic_Dark,54,108,0.0550,2.6600,0.0700
