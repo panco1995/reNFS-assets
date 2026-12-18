@@ -8,9 +8,6 @@ reNFS 系列游戏资源仓库：存放从零重建的可编辑 3D 游戏资源�
 reNFS-assets/
 ├── README.md                 # 本文件：仓库总览与目录规范
 ├── .gitignore
-├── reference/                # 原始参考数据（只读，不修改、不导入成品）
-│   ├── gt1/                  #   911 GT1 参考（LOD1 轮廓/尺寸测量用）
-│   └── 996/                  #   996 参考（LOD1 非 damaged Turbo 宽体轮廓/尺寸测量用）
 ├── assets/                   # 所有可交付的游戏资源工程
 │   ├── vehicles/             #   车辆
 │   │   ├── 911_gt1/          #     保时捷 911 GT1（速度黄，无品牌标识）
@@ -43,7 +40,6 @@ assets/<category>/<asset_name>/
 | 导出产物 | `<asset>_game.fbx` / `<asset>_game.glb` | `exports/GT1_game.fbx`、`exports/996_game.fbx`、`exports/F40_game.fbx`、`exports/ModelY_game.fbx` |
 | 渲染图 | 两位序号 + 视角 | `renders/01_front_three_quarter.png` |
 | 对象/节点 | 英文语义前缀，轮组用 `Root` 空物体作枢轴 | `Wheel_FL_Root`、`Wheel_FL_Tire` |
-| 参考数据 | 原始目录名置于 `reference/` 下，保持只读 | `reference/gt1/geometry.obj` |
 
 ## 当前资产
 
@@ -56,7 +52,7 @@ assets/<category>/<asset_name>/
 
 ## 新增一个资源（标准流程）
 
-1. 参考素材放 `reference/<source>/`，只读、不直接进成品。
+1. 参考素材只用于建模阶段的轮廓/尺寸测量，放本机目录即可、不提交进仓库，也不直接导入成品。
 2. 用统一骨架创建 `assets/<category>/<asset_name>/`，把源 `.blend` 与脚本放 `source/`。
 3. 入口脚本内路径相对脚本自身解析（`ASSET_DIR = 上两级`），产物分别写入 `source/`、`renders/`、`docs/`、`exports/`、`preview/`。
 4. 文档至少包含：`README.md`（索引）、`docs/README_GAME_ASSET.md`（引擎接入说明）、零件清单 `PARTS_MANIFEST.md` + `parts_manifest.csv`。
@@ -73,6 +69,6 @@ assets/<category>/<asset_name>/
 ## 工作约定
 
 - **不自动执行 git commit / git add**：改完留在工作区，由审阅后手动提交。
-- 不读取未明确指定的参考目录；每个资产只使用本任务指定的 `reference/<source>/`（如 911 GT1 只读 `reference/gt1`，996 Turbo 只读 `reference/996`）。
-- 参考目录只用于 LOD1 非 damaged 网格的轮廓/尺寸/部件位置测量，不直接导入原 OBJ/MTL/贴图作为成品；无原模型参考套件的新车型（如 F40、Model Y）仅按公开尺寸数据校准比例，程序化从零建模。
+- 成品不直接导入任何参考 OBJ/MTL/贴图；参考数据仅用于 LOD1 非 damaged 网格的轮廓/尺寸/部件位置测量；无原模型参考套件的新车型（如 F40、Model Y）仅按公开尺寸数据校准比例，程序化从零建模。
+- `reference/` 原始参考数据（原 41 MB / 424 文件，GT1 与 996 的 NFS5 参考套件）已于 2026-12-18 移出仓库：所有资产的重建脚本与成品均不依赖它，需要查阅时可从提交 `c00cfec` 取回。
 - 运行环境：Blender 5.3.1（`/Applications/Blender.app/Contents/MacOS/Blender`），Cycles Metal GPU。

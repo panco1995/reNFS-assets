@@ -331,4 +331,4 @@ GT1_STAGE=full GT1_RENDER=1 GT1_SAMPLES=96 \
 
 产物落点：`.blend` → `source/`；渲染 → `renders/`；清单 → `docs/`；调试预览 → `preview/`（不进仓库）。只用 `GT1_STAGE=full`（不设 `GT1_RENDER=1`）可在约 1 s 内只重建 `.blend` 与清单。
 
-参考使用边界：`reference/gt1` 仅用于 LOD1 非 damaged 网格的轮廓/比例/轮心尺寸测量，未导入参考 OBJ/MTL/贴图；未读取 `reference/996`。`.blend` 无外部链接依赖，可直接拷贝到其他机器打开。
+参考使用边界：建模阶段曾用 `reference/gt1` 做 LOD1 非 damaged 网格的轮廓/比例/轮心尺寸测量，未导入参考 OBJ/MTL/贴图；未读取 `reference/996`。参考数据已移出仓库（重建不依赖它），`.blend` 无外部链接依赖，可直接拷贝到其他机器打开。

@@ -70,7 +70,7 @@
 
 默认场景状态：活动相机 `CAM_01_Front34`，1600×1000，Cycles GPU/Metal，96 samples，AgX Medium High Contrast，曝光 −0.05。
 
-关键建模数值（参考 `reference/996` LOD1 非 damaged Turbo 宽体测量后微调）：
+关键建模数值（建模阶段参考 `reference/996` LOD1 非 damaged Turbo 宽体测量后微调；参考数据已移出仓库）：
 
 - Turbo 宽体部件：`Body2`（±0.932）、`SkirtF1`（前保险杠）、`SkirtR1`（后保险杠）、`SpoilerW`（固定低尾翼：参考包围盒 X ±0.511，Y 1.675…2.188，Z ≤0.899）；Carrera 的升降尾翼 `SpoilerW1` 未采用。
 - 大灯轮廓参考 `Light1a`：X 0.38…0.75，Y −2.00…−1.627，Z 0.557…0.769；尾灯参考 `Light2a`/`Light3a`；排气参考 `Exhaust1`：X ±0.625，Z 0.217…0.283。
@@ -349,4 +349,4 @@ NFS996_STAGE=full NFS996_RENDER=1 NFS996_SAMPLES=96 \
 
 产物落点：`.blend` → `source/`；渲染 → `renders/`；清单 → `docs/`；调试预览 → `preview/`（不进仓库）。只用 `NFS996_STAGE=full`（不设 `NFS996_RENDER=1`）可在约 1.4 s 内只重建 `.blend` 与清单。
 
-参考使用边界：`reference/996` 仅用于 LOD1 非 damaged 网格的 Turbo 宽体轮廓/比例/轮心/关键部件位置测量，未导入参考 OBJ/MTL/贴图。`.blend` 无外部链接依赖，可直接拷贝到其他机器打开。
+参考使用边界：建模阶段曾用 `reference/996` 做 LOD1 非 damaged 网格的 Turbo 宽体轮廓/比例/轮心/关键部件位置测量，未导入参考 OBJ/MTL/贴图；参考数据已移出仓库（重建不依赖它）。`.blend` 无外部链接依赖，可直接拷贝到其他机器打开。
