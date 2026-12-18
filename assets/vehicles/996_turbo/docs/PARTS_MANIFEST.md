@@ -111,7 +111,7 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Headlight_L_Housing` | Mesh | — | Headlight_Housing_Dark | 14 | 0.320×0.344×0.157 |
 | `Headlight_L_Indicator` | Mesh | — | Indicator_Amber | 56 | 0.144×0.052×0.049 |
 | `Headlight_L_Lens` | Mesh | — | Headlight_ClearLens | 42 | 0.340×0.366×0.170 |
-| `Headlight_L_Low_Bezel` | Mesh | — | Headlight_Reflector_Chrome | 144 | 0.131×0.121×0.073 |
+| `Headlight_L_Low_Bezel` | Mesh | — | Headlight_Reflector_Chrome | 144 | 0.131×0.122×0.071 |
 | `Headlight_L_Low_Emitter` | Mesh | — | Headlight_Projector | 288 | 0.040×0.040×0.029 |
 | `Headlight_L_Low_Reflector` | Mesh | — | Headlight_Reflector_Chrome | 392 | 0.082×0.082×0.042 |
 | `Headlight_R_Gasket` | Mesh | — | Rubber_Trim | 14 | 0.372×0.400×0.182 |
@@ -121,7 +121,7 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Headlight_R_Housing` | Mesh | — | Headlight_Housing_Dark | 14 | 0.320×0.344×0.157 |
 | `Headlight_R_Indicator` | Mesh | — | Indicator_Amber | 56 | 0.144×0.052×0.049 |
 | `Headlight_R_Lens` | Mesh | — | Headlight_ClearLens | 42 | 0.340×0.366×0.170 |
-| `Headlight_R_Low_Bezel` | Mesh | — | Headlight_Reflector_Chrome | 144 | 0.131×0.122×0.071 |
+| `Headlight_R_Low_Bezel` | Mesh | — | Headlight_Reflector_Chrome | 144 | 0.131×0.121×0.073 |
 | `Headlight_R_Low_Emitter` | Mesh | — | Headlight_Projector | 288 | 0.040×0.040×0.029 |
 | `Headlight_R_Low_Reflector` | Mesh | — | Headlight_Reflector_Chrome | 392 | 0.082×0.082×0.042 |
 | `SideMarker_L_Frame` | Mesh | — | Trim_Black_Plastic | 48 | 0.008×0.160×0.052 |
@@ -374,11 +374,11 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Front_Intake_Center_Slat_1` | Mesh | — | Trim_Black_Plastic | 72 | 0.570×0.000×0.018 |
 | `Front_Intake_Center_Slat_2` | Mesh | — | Trim_Black_Plastic | 72 | 0.570×0.000×0.018 |
 | `Front_Intake_L_Frame` | Mesh | — | Trim_Black_Plastic | 128 | 0.260×0.048×0.160 |
-| `Front_Intake_L_Mesh` | Mesh | — | Intake_Dark | 112 | 0.224×0.039×0.124 |
+| `Front_Intake_L_Mesh` | Mesh | — | Intake_Dark | 112 | 0.224×0.038×0.124 |
 | `Front_Intake_L_Slat_1` | Mesh | — | Trim_Black_Plastic | 56 | 0.190×0.030×0.016 |
 | `Front_Intake_L_Slat_2` | Mesh | — | Trim_Black_Plastic | 56 | 0.190×0.026×0.016 |
 | `Front_Intake_R_Frame` | Mesh | — | Trim_Black_Plastic | 128 | 0.260×0.048×0.160 |
-| `Front_Intake_R_Mesh` | Mesh | — | Intake_Dark | 112 | 0.224×0.038×0.124 |
+| `Front_Intake_R_Mesh` | Mesh | — | Intake_Dark | 112 | 0.224×0.039×0.124 |
 | `Front_Intake_R_Slat_1` | Mesh | — | Trim_Black_Plastic | 56 | 0.190×0.030×0.016 |
 | `Front_Intake_R_Slat_2` | Mesh | — | Trim_Black_Plastic | 56 | 0.190×0.026×0.016 |
 | `Front_Lip_Spoiler` | Mesh | — | Trim_Black_Plastic | 161 | 1.668×0.307×0.024 |

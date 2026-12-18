@@ -114,7 +114,7 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Headlight_L_High_Reflector` | Mesh | — | Headlight_Reflector_Chrome | 224 | 0.120×0.264×0.110 |
 | `Headlight_L_High_Ring` | Curve | — | Chrome_Polished | — | — |
 | `Headlight_L_Housing` | Mesh | — | Headlight_Housing_Dark | 396 | 0.348×0.368×0.169 |
-| `Headlight_L_Lens` | Mesh | — | Headlight_ClearLens | 572 | 0.344×0.364×0.168 |
+| `Headlight_L_Lens` | Mesh | — | Headlight_ClearLens | 572 | 0.344×0.364×0.167 |
 | `Headlight_L_Low_Emitter` | Mesh | — | Headlight_Projector | 120 | 0.058×0.134×0.059 |
 | `Headlight_L_Low_Reflector` | Mesh | — | Headlight_Reflector_Chrome | 224 | 0.132×0.280×0.118 |
 | `Headlight_L_Low_Ring` | Curve | — | Chrome_Polished | — | — |
@@ -124,7 +124,7 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Headlight_R_High_Reflector` | Mesh | — | Headlight_Reflector_Chrome | 224 | 0.120×0.264×0.110 |
 | `Headlight_R_High_Ring` | Curve | — | Chrome_Polished | — | — |
 | `Headlight_R_Housing` | Mesh | — | Headlight_Housing_Dark | 396 | 0.348×0.368×0.169 |
-| `Headlight_R_Lens` | Mesh | — | Headlight_ClearLens | 572 | 0.344×0.364×0.167 |
+| `Headlight_R_Lens` | Mesh | — | Headlight_ClearLens | 572 | 0.344×0.364×0.168 |
 | `Headlight_R_Low_Emitter` | Mesh | — | Headlight_Projector | 120 | 0.058×0.134×0.059 |
 | `Headlight_R_Low_Reflector` | Mesh | — | Headlight_Reflector_Chrome | 224 | 0.132×0.280×0.118 |
 | `Headlight_R_Low_Ring` | Curve | — | Chrome_Polished | — | — |

@@ -13,7 +13,7 @@ from lib import (COL, deg, clamp, lerp, hermite, catmull_chain, new_mesh,
                  grid_mesh, polyline_curve, frame_matrix, extrude_polygon, make_box)
 
 # ----------------------------------------------------------------------------
-# Published Santana 2003 dimensions (metres, X right, Y length front = -Y, Z up)
+# Published Santana 2003 dimensions (metres, +X left (L) / -X right (R), Y length front = -Y, Z up)
 # 4.546 x 1.710 x 1.427 m; wheelbase 2.548 m; tracks 1.414 / 1.422 m
 # 195/60 R14 tyres: R 0.295 m, rim R 0.178 m, width 0.195 m
 # ----------------------------------------------------------------------------
@@ -157,7 +157,7 @@ def build_body_shell(M):
 
     # dark wheel-well liners (upper partial arch shells) + inner backs
     for axle, col_name, tag in ((FRONT_AXLE, "front", "F"), (REAR_AXLE, "rear", "R")):
-        for sx, side in ((1, "R"), (-1, "L")):
+        for sx, side in ((1, "L"), (-1, "R")):
             cx = axle["cx"]
             u_in = -0.200
             u_out = axle["W"] * 0.5 + 0.008
@@ -394,7 +394,7 @@ def build_canopy(M):
     rear["assembly"] = "glass"
 
     # side windows (front + rear door per side)
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         sw_f = grid_mesh(f"SideWindow_Front_{side}_Glass",
                          lambda u, v, sx=sx: side_front_win_point(sx, u, v, 0.006),
                          26, 14, col_glass, M["Glass_Tinted"],
@@ -435,7 +435,7 @@ def build_canopy(M):
     polyline_curve("RearWindow_Trim", gpts, 0.010, col_trim, M["Rubber_Trim"], cyclic=True)
 
     # side window surrounds (front + rear)
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         fpts = []
         fpts += edge_line(lambda u: side_front_win_point(sx, u, 0.0, 0.008))
         fpts += edge_line(lambda u: side_front_win_point(sx, 1.0, u, 0.008))

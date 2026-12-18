@@ -231,7 +231,7 @@ def add_readme_datablock():
     txt = bpy.data.texts.new("README_996.txt")
     txt.write("""PORSCHE 996 TURBO (NFS5 widebody, Lapis Blue) - from-scratch procedural rebuild
 ===========================================================================
-Units: metres. Axes: +X = car right, -Y = front, +Z = up. Ground plane Z = 0.
+Units: metres. Axes: +X = car left (L), -X = car right (R), -Y = front, +Z = up. Ground plane Z = 0.
 Wheelbase 2.360 m; tyres on Z = 0; overall ~1.95 x 4.44 x 1.28 m.
 
 Source policy
@@ -304,11 +304,11 @@ def main():
 
     # metadata stored inside the .blend
     scene["nfs996_title"] = "Porsche 996 Turbo (NFS5 widebody, Lapis Blue) - from-scratch rebuild"
-    scene["nfs996_units"] = "metres; +X right, -Y front, +Z up; tyres on Z=0"
+    scene["nfs996_units"] = "metres; +X left (L), -Y front, +Z up; tyres on Z=0"
     scene["nfs996_reference_policy"] = "reference/996 LOD1 non-damaged measurements only; no OBJ/textures imported"
     scene["nfs996_brand_marks"] = "none: no crest, badge, lettering, plate text or wheel cap logo"
     root["reference_used"] = "reference/996 LOD1 non-damaged Turbo widebody measurements only"
-    root["axis_convention"] = "+X right, -Y front, +Z up, metres"
+    root["axis_convention"] = "+X left (L), -X right (R), -Y front, +Z up, metres"
     root["brand_marks"] = "none (logo-free rebuild convention)"
     add_readme_datablock()
 

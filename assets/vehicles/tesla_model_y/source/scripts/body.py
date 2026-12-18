@@ -8,7 +8,7 @@ from lib import (COL, deg, clamp, lerp, hermite, catmull_chain, new_mesh,
                  grid_mesh, polyline_curve, frame_matrix, extrude_polygon, make_box)
 
 # ----------------------------------------------------------------------------
-# Published Model Y dimensions (metres, X right, Y length front = -Y, Z up)
+# Published Model Y dimensions (metres, +X left (L) / -X right (R), Y length front = -Y, Z up)
 # 4.750 x 1.921 x 1.624 m; wheelbase 2.890 m; tracks 1.636 / 1.634 m
 # 255/45 R19 tires: R 0.356 m, rim R 0.242 m, width 0.255 m
 # ----------------------------------------------------------------------------
@@ -149,7 +149,7 @@ def build_body_shell(M):
 
     # dark wheel-well liners (upper partial arch shells) + inner backs
     for axle, col_name, tag in ((FRONT_AXLE, "front", "F"), (REAR_AXLE, "rear", "R")):
-        for sx, side in ((1, "R"), (-1, "L")):
+        for sx, side in ((1, "L"), (-1, "R")):
             cx = axle["cx"]
             u_in = -0.250
             u_out = axle["W"] * 0.5 + 0.008
@@ -370,7 +370,7 @@ def build_canopy(M):
     roofg["assembly"] = "glass"
 
     # side windows
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         def sw_fn(u, v, sx=sx):
             return side_win_point(sx, u, v, 0.006)
         sw = grid_mesh(f"SideWindow_{side}_Glass", sw_fn, 40, 14, col_glass,
@@ -425,7 +425,7 @@ def build_canopy(M):
     polyline_curve("RearWindow_Trim", gpts, 0.010, col_trim, M["Rubber_Trim"], cyclic=True)
 
     # side window surrounds
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         spts = []
         spts += edge_line(lambda u: side_win_point(sx, u, 0.0, 0.010))
         spts += edge_line(lambda u: side_win_point(sx, 1.0, u, 0.010))

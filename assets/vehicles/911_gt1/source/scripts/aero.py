@@ -113,7 +113,7 @@ def build_splitter(M, bvh):
     plate["assembly"] = "front_aero"
     fence_poly = [(2.33, 0.068), (1.95, 0.068), (1.95, 0.195), (2.05, 0.214),
                   (2.26, 0.170), (2.34, 0.108)]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         f = extrude_polygon(f"Front_Splitter_Endplate_{side}",
                             [(-y, z) for (y, z) in fence_poly], -0.007, 0.007,
                             yz_frame(sx * 0.982), col, M["Carbon_Weave"], bevel=0.004, segs=2)
@@ -142,7 +142,7 @@ def build_splitter(M, bvh):
     for k, zz in enumerate((0.237, 0.287)):
         front_patch(bvh, f"Front_Intake_Center_Vane_{k + 1}", 0.0, zz, 0.300, 0.0100, 0.016,
                     M["Carbon_Matte"], col, nu=18, nv=4)
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         front_patch(bvh, f"Front_Intake_{side}_Frame", sx * 0.585, 0.252, 0.150, 0.066, 0.006,
                     M["Carbon_Weave"], col, nu=14, nv=7)
         front_patch(bvh, f"Front_Intake_{side}_Mesh", sx * 0.585, 0.252, 0.132, 0.050, 0.011,
@@ -165,13 +165,13 @@ def build_hood_and_side_details(M, bvh):
         top_patch(bvh, f"Hood_Vent_Slat_{k + 1}", 0.0, yy, 0.188, 0.0105, 0.011,
                   M["Carbon_Matte"], col_aero, nu=16, nv=3, fallback_z=0.53)
     # fender louvres
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         for k in range(4):
             yy = -1.995 + k * 0.058
             top_patch(bvh, f"Fender_Louver_{side}_{k + 1}", sx * 0.715, yy, 0.083, 0.0135, 0.007,
                       M["Carbon_Matte"], col_aero, nu=10, nv=3, fallback_z=0.62)
     # side intakes (front-wheel-aft + rear quarter, both like the reference car)
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         # front wheel aft
         side_patch(bvh, f"SideIntake_Front_{side}_Frame", sx, -0.735, 0.415, 0.158, 0.130, 0.007,
                    M["Carbon_Weave"], col_aero, nu=14, nv=12)
@@ -217,7 +217,7 @@ def build_hood_and_side_details(M, bvh):
 # ----------------------------------------------------------------------------
 def build_mirrors(M):
     col = COL["mirrors"]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         hc = Vector((sx * 0.950, -1.125, 0.805))
         # white teardrop shell
         mtx = Matrix.Translation(hc) @ Matrix.Rotation(deg(-sx * 7.0), 4, "Z") @ \
@@ -317,7 +317,7 @@ def build_rear_wing(M):
     # endplates
     ep = [(2.030, 0.875), (2.075, 0.848), (2.398, 0.862), (2.432, 0.908),
           (2.430, 0.966), (2.385, 0.992), (2.095, 0.992), (2.042, 0.966)]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         e = extrude_polygon(f"RearWing_Endplate_{side}", ep, -0.008, 0.008,
                             yz_frame(sx * 1.018), col, M["Carbon_Weave"], bevel=0.005, segs=2)
         e["assembly"] = "rear_wing"
@@ -331,7 +331,7 @@ def build_rear_wing(M):
     # two swan-neck uprights
     strut = [(1.975, 0.700), (2.095, 0.700), (2.345, 0.925), (2.312, 0.957),
              (2.180, 0.917), (2.045, 0.775)]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         st = extrude_polygon(f"RearWing_Strut_{side}", strut, -0.020, 0.020,
                              yz_frame(sx * 0.46), col, M["Carbon_Weave"], bevel=0.008, segs=2)
         st["assembly"] = "rear_wing"
@@ -376,14 +376,14 @@ def build_rear_lower(M, bvh):
                               yz_frame(xx), col_d, M["Carbon_Matte"], bevel=0.004, segs=1)
         fin["assembly"] = "rear_diffuser"
     # two small rear tow-hook / tie-down loops under the valance
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         rod_between(f"Rear_TieDown_{side}", (sx * 0.55, 2.30, 0.205), (sx * 0.55, 2.39, 0.24),
                     0.010, col_d, M["Aluminum_Satin"], segments=14)
 
     # twin exhaust tips
     prof = [(-0.090, 0.038), (-0.090, 0.045), (0.050, 0.045), (0.070, 0.047),
             (0.073, 0.0445), (0.073, 0.039), (0.058, 0.0365), (-0.090, 0.0365)]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         origin = (sx * 0.212, 2.362, 0.318)
         tip = lathe(f"Exhaust_Tip_{side}", prof, 48, origin, (0, 1, 0), (1, 0, 0), (0, 0, 1),
                     col_e, M["Chrome"], closed_profile=True, smooth=True, recalc=True)

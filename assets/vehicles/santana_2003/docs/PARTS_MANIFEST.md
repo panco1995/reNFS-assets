@@ -124,13 +124,13 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `TailLight_L_Indicator` | Mesh | — | TailLight_Amber | 80 | 0.076×0.000×0.128 |
 | `TailLight_L_Lens` | Mesh | — | TailLight_Red | 160 | 0.356×0.000×0.148 |
 | `TailLight_L_Reverse` | Mesh | — | TailLight_Clear | 96 | 0.100×0.000×0.128 |
-| `TailLight_L_WrapFrame` | Mesh | — | Trim_Black_Plastic | 112 | 0.048×0.112×0.156 |
+| `TailLight_L_WrapFrame` | Mesh | — | Trim_Black_Plastic | 112 | 0.049×0.112×0.156 |
 | `TailLight_L_WrapLens` | Mesh | — | TailLight_Red | 112 | 0.039×0.092×0.136 |
 | `TailLight_R_Frame` | Mesh | — | Trim_Black_Plastic | 160 | 0.380×0.000×0.172 |
 | `TailLight_R_Indicator` | Mesh | — | TailLight_Amber | 80 | 0.076×0.000×0.128 |
 | `TailLight_R_Lens` | Mesh | — | TailLight_Red | 160 | 0.356×0.000×0.148 |
 | `TailLight_R_Reverse` | Mesh | — | TailLight_Clear | 96 | 0.100×0.000×0.128 |
-| `TailLight_R_WrapFrame` | Mesh | — | Trim_Black_Plastic | 112 | 0.049×0.112×0.156 |
+| `TailLight_R_WrapFrame` | Mesh | — | Trim_Black_Plastic | 112 | 0.048×0.112×0.156 |
 | `TailLight_R_WrapLens` | Mesh | — | TailLight_Red | 112 | 0.039×0.092×0.136 |
 
 ### 06_Mirrors

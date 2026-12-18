@@ -108,7 +108,7 @@ def _mirror_band(outer_half, inner_half):
 # ----------------------------------------------------------------------------
 def build_headlights(M, bvh):
     col = COL["lights"]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         def asm(o):
             o["assembly"] = "lights"
             return o
@@ -192,7 +192,7 @@ def build_side_details(M, bvh):
     col_trim = COL["trim"]
     import body as body_mod
 
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         def asm_t(o):
             o["assembly"] = "trim"
             return o
@@ -283,7 +283,7 @@ def build_side_details(M, bvh):
 # ----------------------------------------------------------------------------
 def build_mirrors(M):
     col = COL["mirrors"]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         def asm(o):
             o["assembly"] = "mirrors"
             return o
@@ -314,7 +314,7 @@ def build_rear(M, bvh):
     col_l = COL["lights"]
     col_d = COL["diffuser"]
 
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         def asm_l(o):
             o["assembly"] = "lights"
             return o
@@ -346,7 +346,7 @@ def build_rear(M, bvh):
                            bevel=0.012, segs=2)
     band["assembly"] = "rear_diffuser"
 
-    # single exhaust with polished tailpipe (right-hand side)
+    # single exhaust with polished tailpipe (left-hand side)
     pipe = make_cylinder("Exhaust_Pipe", 0.024, 0.72, (0.420, 1.800, 0.235), col_d,
                          M["Aluminum_Satin"], axis="Y", segments=20)
     pipe["assembly"] = "rear_diffuser"
@@ -367,7 +367,7 @@ def build_chassis(M):
 
     asm(make_box("Chassis_Undertray", (1.58, 4.04, 0.018), (0.0, 0.00, 0.190),
                  col, M["Underbody"], bevel=0.008, segs=2))
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         asm(make_box(f"Chassis_SideRail_{side}", (0.055, 2.36, 0.072),
                      (sx * 0.610, 0.00, 0.218), col, M["Underbody"], bevel=0.010, segs=2))
 
@@ -376,13 +376,13 @@ def build_hood_seam(M, bvh):
     """Panel shut line around the blank bonnet."""
     col = COL["trim"]
     pts = []
-    # left side, cowl -> front
+    # right side, cowl -> front
     for i in range(12):
         y = lerp(-0.705, -1.920, i / 11)
         loc, _ = top_hit(bvh, -0.675, y)
         z = (loc.z if loc is not None else 0.90) + 0.003
         pts.append((-0.675, y, z))
-    # diagonal to inboard of the left headlamp
+    # diagonal to inboard of the right headlamp
     for i in range(6):
         t = i / 5
         x = lerp(-0.675, -0.500, t)
@@ -390,7 +390,7 @@ def build_hood_seam(M, bvh):
         loc, _ = top_hit(bvh, x, y)
         z = (loc.z if loc is not None else 0.80) + 0.003
         pts.append((x, y, z))
-    # nose arc (left -> right)
+    # nose arc (right -> left)
     for i in range(9):
         th = lerp(math.pi, 0.0, i / 8)
         x = 0.500 * math.cos(th)
@@ -398,7 +398,7 @@ def build_hood_seam(M, bvh):
         loc, _ = top_hit(bvh, x, y)
         z = (loc.z if loc is not None else 0.76) + 0.003
         pts.append((x, y, z))
-    # right side, front -> cowl
+    # left side, front -> cowl
     for i in range(1, 6):
         t = i / 5
         x = lerp(0.500, 0.675, t)

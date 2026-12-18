@@ -233,7 +233,7 @@ def add_readme_datablock():
     txt = bpy.data.texts.new("README_F40.txt")
     txt.write("""FERRARI F40 (1987, logo-free) - from-scratch procedural rebuild
 ===========================================================================
-Units: metres. Axes: +X = car right, -Y = front, +Z = up. Ground plane Z = 0.
+Units: metres. Axes: +X = car left (L), -X = car right (R), -Y = front, +Z = up. Ground plane Z = 0.
 Wheelbase 2.450 m; tyres on Z = 0; overall ~1.97 x 4.36 x 1.12 m
 (published F40: 1.972 x 4.358 x 1.124 m; tracks 1.591 / 1.606 m).
 
@@ -308,11 +308,11 @@ def main():
 
     # metadata stored inside the .blend
     scene["f40_title"] = "Ferrari F40 (1987, logo-free) - from-scratch rebuild"
-    scene["f40_units"] = "metres; +X right, -Y front, +Z up; tyres on Z=0"
+    scene["f40_units"] = "metres; +X left (L), -Y front, +Z up; tyres on Z=0"
     scene["f40_reference_policy"] = "public F40 dimensions (4.358x1.972x1.124 m, wheelbase 2.450 m) only; no OBJ/textures imported"
     scene["f40_brand_marks"] = "none: no crest, badge, lettering, plate text or wheel cap logo"
     root["reference_used"] = "public published F40 dimensions and wheelbase/track figures only"
-    root["axis_convention"] = "+X right, -Y front, +Z up, metres"
+    root["axis_convention"] = "+X left (L), -X right (R), -Y front, +Z up, metres"
     root["brand_marks"] = "none (logo-free rebuild convention)"
     add_readme_datablock()
 

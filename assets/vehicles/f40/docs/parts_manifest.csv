@@ -54,9 +54,9 @@
 05_Lighting,05_Lighting,Headlight_L_High_Emitter,MESH,,Headlight_Projector,120,240,0.0528,0.1267,0.0542
 05_Lighting,05_Lighting,Headlight_L_High_Reflector,MESH,,Headlight_Reflector_Chrome,224,448,0.1200,0.2640,0.1101
 05_Lighting,05_Lighting,Headlight_L_High_Ring,CURVE,,Chrome_Polished,0,0,,,
-05_Lighting,05_Lighting,Headlight_L_Housing,MESH,,Headlight_Housing_Dark,396,792,0.3480,0.3680,0.1693
-05_Lighting,05_Lighting,Headlight_L_Lens,MESH,,Headlight_ClearLens,572,1144,0.3440,0.3640,0.1678
-05_Lighting,05_Lighting,Headlight_L_Low_Emitter,MESH,,Headlight_Projector,120,240,0.0581,0.1344,0.0590
+05_Lighting,05_Lighting,Headlight_L_Housing,MESH,,Headlight_Housing_Dark,396,792,0.3480,0.3680,0.1689
+05_Lighting,05_Lighting,Headlight_L_Lens,MESH,,Headlight_ClearLens,572,1144,0.3440,0.3640,0.1674
+05_Lighting,05_Lighting,Headlight_L_Low_Emitter,MESH,,Headlight_Projector,120,240,0.0581,0.1344,0.0591
 05_Lighting,05_Lighting,Headlight_L_Low_Reflector,MESH,,Headlight_Reflector_Chrome,224,448,0.1320,0.2800,0.1178
 05_Lighting,05_Lighting,Headlight_L_Low_Ring,CURVE,,Chrome_Polished,0,0,,,
 05_Lighting,05_Lighting,Headlight_R_Bezel,CURVE,,Interior_Trim_Silver,0,0,,,
@@ -64,9 +64,9 @@
 05_Lighting,05_Lighting,Headlight_R_High_Emitter,MESH,,Headlight_Projector,120,240,0.0528,0.1267,0.0542
 05_Lighting,05_Lighting,Headlight_R_High_Reflector,MESH,,Headlight_Reflector_Chrome,224,448,0.1200,0.2640,0.1101
 05_Lighting,05_Lighting,Headlight_R_High_Ring,CURVE,,Chrome_Polished,0,0,,,
-05_Lighting,05_Lighting,Headlight_R_Housing,MESH,,Headlight_Housing_Dark,396,792,0.3480,0.3680,0.1689
-05_Lighting,05_Lighting,Headlight_R_Lens,MESH,,Headlight_ClearLens,572,1144,0.3440,0.3640,0.1674
-05_Lighting,05_Lighting,Headlight_R_Low_Emitter,MESH,,Headlight_Projector,120,240,0.0581,0.1344,0.0591
+05_Lighting,05_Lighting,Headlight_R_Housing,MESH,,Headlight_Housing_Dark,396,792,0.3480,0.3680,0.1693
+05_Lighting,05_Lighting,Headlight_R_Lens,MESH,,Headlight_ClearLens,572,1144,0.3440,0.3640,0.1678
+05_Lighting,05_Lighting,Headlight_R_Low_Emitter,MESH,,Headlight_Projector,120,240,0.0581,0.1344,0.0590
 05_Lighting,05_Lighting,Headlight_R_Low_Reflector,MESH,,Headlight_Reflector_Chrome,224,448,0.1320,0.2800,0.1178
 05_Lighting,05_Lighting,Headlight_R_Low_Ring,CURVE,,Chrome_Polished,0,0,,,
 05_Lighting,05_Lighting,Rear_TailPanel_Mesh,MESH,,Intake_Dark,144,288,0.6000,0.0000,0.1200

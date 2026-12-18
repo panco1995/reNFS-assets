@@ -356,10 +356,10 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Front_Intake_Center_Vane_1` | Mesh | — | Carbon_Matte | 72 | 0.600×0.000×0.020 |
 | `Front_Intake_Center_Vane_2` | Mesh | — | Carbon_Matte | 72 | 0.600×0.000×0.020 |
 | `Front_Intake_L_Frame` | Mesh | — | Carbon_Weave | 98 | 0.300×0.125×0.132 |
-| `Front_Intake_L_Mesh` | Mesh | — | Intake_Dark | 84 | 0.264×0.106×0.100 |
+| `Front_Intake_L_Mesh` | Mesh | — | Intake_Dark | 84 | 0.264×0.105×0.100 |
 | `Front_Intake_L_Vane` | Mesh | — | Carbon_Matte | 28 | 0.020×0.012×0.094 |
 | `Front_Intake_R_Frame` | Mesh | — | Carbon_Weave | 98 | 0.300×0.125×0.132 |
-| `Front_Intake_R_Mesh` | Mesh | — | Intake_Dark | 84 | 0.264×0.105×0.100 |
+| `Front_Intake_R_Mesh` | Mesh | — | Intake_Dark | 84 | 0.264×0.106×0.100 |
 | `Front_Intake_R_Vane` | Mesh | — | Carbon_Matte | 28 | 0.020×0.012×0.094 |
 | `Front_Splitter_Canard_L` | Mesh | — | Carbon_Matte | 26 | 0.257×0.037×0.012 |
 | `Front_Splitter_Canard_R` | Mesh | — | Carbon_Matte | 26 | 0.257×0.037×0.012 |

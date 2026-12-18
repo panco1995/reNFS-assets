@@ -109,7 +109,7 @@ def _hl_patch(bvh, name, sx, cx, cy, rx, ry, off, mat, col, nu=18, nv=8):
 
 def build_headlights(M, bvh):
     col = COL["lights"]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         # dark housing
         _hl_patch(bvh, f"Headlight_{side}_Housing", sx, HL_CX, HL_CY, HL_RX, HL_RY,
                   0.004, M["Trim_Black"], col, nu=22, nv=10)["assembly"] = "lights"
@@ -145,7 +145,7 @@ def build_front(M, bvh):
     front_patch(bvh, "Front_Intake_Mesh", 0.0, 0.368, 0.440, 0.034, 0.009,
                 M["Intake_Dark"], col, nu=24, nv=6)["assembly"] = "front"
     # vertical air curtains at the bumper corners
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         front_patch(bvh, f"Front_AirCurtain_{side}_Frame", sx * 0.520, 0.455, 0.032, 0.085, 0.005,
                     M["Trim_Black"], col, nu=10, nv=8)["assembly"] = "front"
         front_patch(bvh, f"Front_AirCurtain_{side}_Mesh", sx * 0.520, 0.455, 0.019, 0.068, 0.009,
@@ -194,13 +194,13 @@ def build_side_details(M, bvh):
         pass
     import body as body_mod
     for axle, tag in ((body_mod.FRONT_AXLE, "F"), (body_mod.REAR_AXLE, "R")):
-        for sx, side in ((1, "R"), (-1, "L")):
+        for sx, side in ((1, "L"), (-1, "R")):
             ob = arch_trim(bvh, f"ArchCladding_{tag}{side}", sx, axle["cx"], axle["y"],
                            axle["z"], axle["arch"], axle["arch"] + 0.004,
                            axle["arch"] + 0.062, col_aero, M["Trim_Black"])
             ob["assembly"] = "aero"
 
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         # black lower sill cladding between the arches
         side_patch(bvh, f"SideSillCladding_{side}", sx, 0.000, 0.290, 0.930, 0.088, 0.010,
                    M["Trim_Black"], col_aero, nu=30, nv=6)["assembly"] = "aero"
@@ -229,7 +229,7 @@ def build_side_details(M, bvh):
             side_patch(bvh, f"DoorHandle_{side}_{tag}", sx, hy, 0.900, 0.085, 0.019, 0.004,
                        M["Trim_Black"], col_trim, nu=14, nv=4)["assembly"] = "trim"
 
-    # charge port flap on the left rear quarter
+    # charge port flap on the right rear quarter
     side_patch(bvh, "ChargePort_Flap", -1, 1.700, 0.900, 0.072, 0.062, 0.004,
                M["Paint_Silver"], col_trim, nu=16, nv=12)["assembly"] = "trim"
     pts = []
@@ -243,7 +243,7 @@ def build_side_details(M, bvh):
     polyline_curve("ChargePort_Seam", pts, 0.0030, col_trim, M["Door_Seam"])["assembly"] = "trim"
 
     # two wipers parked along the cowl
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         piv = body_mod.canopy_point(-1.030, sx * 0.18, 0.012)
         tip = body_mod.canopy_point(-1.002, sx * 0.66, 0.016)
         mid = (piv + tip) * 0.5 + Vector((0, -0.004, 0.006))
@@ -267,7 +267,7 @@ def build_side_details(M, bvh):
 # ----------------------------------------------------------------------------
 def build_mirrors(M):
     col = COL["mirrors"]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         base = make_box(f"Mirror_{side}_Base", (0.060, 0.100, 0.028),
                         (sx * 0.900, -0.790, 0.996), col, M["Trim_Black"], bevel=0.010, segs=2)
         base["assembly"] = "mirrors"
@@ -294,7 +294,7 @@ def build_mirrors(M):
 def build_glasshouse_trims(M):
     col = COL["trim"]
     import body as body_mod
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         for tag, yy in (("B", 0.100), ("C", 1.080)):
             pts = []
             for i in range(13):
@@ -327,7 +327,7 @@ def build_rear(M, bvh):
                M["Trim_Black"], col_l, nu=30, nv=6)["assembly"] = "lights"
     rear_patch(bvh, "TailLight_Bar_Lens", 0.0, 0.835, 0.706, 0.030, 0.008,
                M["Tail_Red"], col_l, nu=30, nv=6)["assembly"] = "lights"
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         rear_patch(bvh, f"TailLight_{side}_Reverse", sx * 0.230, 0.835, 0.055, 0.014, 0.011,
                    M["Tail_Clear"], col_l, nu=10, nv=4)["assembly"] = "lights"
         # wrap-around corner section on the rear quarter
@@ -360,7 +360,7 @@ def build_chassis(M):
     floor = make_box("Chassis_Undertray", (1.70, 4.18, 0.016), (0.0, -0.02, 0.200),
                      col, M["Carbon_Matte"], bevel=0.008, segs=2)
     floor["assembly"] = "chassis"
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         rail = make_box(f"Chassis_SideRail_{side}", (0.055, 2.60, 0.070),
                         (sx * 0.720, 0.00, 0.228), col, M["Carbon_Matte"],
                         bevel=0.010, segs=2)
@@ -371,14 +371,14 @@ def build_hood_seam(M, bvh):
     """Panel shut line around the blank frunk hood."""
     col = COL["trim"]
     pts = []
-    # left side, cowl -> front of the fender
+    # right side, cowl -> front of the fender
     for i in range(13):
         y = lerp(-0.995, -1.900, i / 12)
         x = lerp(-0.740, -0.700, i / 12)
         loc, _ = top_hit(bvh, x, y)
         z = (loc.z if loc is not None else 0.90) + 0.003
         pts.append((x, y, z))
-    # diagonal inboard of the left headlight
+    # diagonal inboard of the right headlight
     for i in range(7):
         t = i / 6
         x = lerp(-0.700, -0.430, t)
@@ -392,7 +392,7 @@ def build_hood_seam(M, bvh):
         loc, _ = top_hit(bvh, -0.430, y)
         z = (loc.z if loc is not None else 0.70) + 0.003
         pts.append((-0.430, y, z))
-    # front arc (left -> right), nose-most at centreline
+    # front arc (right -> left), nose-most at centreline
     for i in range(11):
         th = lerp(math.pi, 0.0, i / 10)
         x = 0.430 * math.cos(th)
@@ -400,7 +400,7 @@ def build_hood_seam(M, bvh):
         loc, _ = top_hit(bvh, x, y)
         z = (loc.z if loc is not None else 0.68) + 0.003
         pts.append((x, y, z))
-    # right side, front -> rear
+    # left side, front -> rear
     for i in range(8):
         y = lerp(-2.235, -2.120, i / 7)
         loc, _ = top_hit(bvh, 0.430, y)

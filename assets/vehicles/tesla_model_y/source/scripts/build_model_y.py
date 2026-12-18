@@ -231,7 +231,7 @@ def add_readme_datablock():
     txt = bpy.data.texts.new("README_MY.txt")
     txt.write("""TESLA MODEL Y (2020 crossover, logo-free) - from-scratch procedural rebuild
 ===========================================================================
-Units: metres. Axes: +X = car right, -Y = front, +Z = up. Ground plane Z = 0.
+Units: metres. Axes: +X = car left (L), -X = car right (R), -Y = front, +Z = up. Ground plane Z = 0.
 Wheelbase 2.890 m; tyres on Z = 0; overall ~1.92 x 4.75 x 1.62 m
 (published Model Y: 1.921 x 4.750 x 1.624 m; tracks 1.636 / 1.634 m).
 
@@ -308,11 +308,11 @@ def main():
 
     # metadata stored inside the .blend
     scene["my_title"] = "Tesla Model Y (2020, logo-free) - from-scratch rebuild"
-    scene["my_units"] = "metres; +X right, -Y front, +Z up; tyres on Z=0"
+    scene["my_units"] = "metres; +X left (L), -Y front, +Z up; tyres on Z=0"
     scene["my_reference_policy"] = "public Model Y dimensions (4.750x1.921x1.624 m, wheelbase 2.890 m) only; no OBJ/textures imported"
     scene["my_brand_marks"] = "none: no crest, badge, lettering, plate text or wheel cap logo"
     root["reference_used"] = "public published Model Y dimensions, wheelbase/track and tire figures only"
-    root["axis_convention"] = "+X right, -Y front, +Z up, metres"
+    root["axis_convention"] = "+X left (L), -X right (R), -Y front, +Z up, metres"
     root["brand_marks"] = "none (logo-free rebuild convention)"
     add_readme_datablock()
 

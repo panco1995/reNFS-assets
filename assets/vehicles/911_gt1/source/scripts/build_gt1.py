@@ -227,7 +227,7 @@ def add_readme_datablock():
     txt = bpy.data.texts.new("README_GT1.txt")
     txt.write("""PORSCHE 911 GT1 (Speed Yellow, NFS5 race version) - from-scratch procedural rebuild
 =============================================================================
-Units: metres. Axes: +X = car right, -Y = front, +Z = up. Ground plane Z = 0.
+Units: metres. Axes: +X = car left (L), -X = car right (R), -Y = front, +Z = up. Ground plane Z = 0.
 
 Source policy
   reference/gt1 was used for LOD1 bounding-box measurements only (wheel centres,
@@ -295,10 +295,10 @@ def main():
 
     # metadata stored inside the .blend
     scene["gt1_title"] = "Porsche 911 GT1 (Speed Yellow, NFS5 race version) - from-scratch rebuild"
-    scene["gt1_units"] = "metres; +X right, -Y front, +Z up; tyres on Z=0"
+    scene["gt1_units"] = "metres; +X left (L), -Y front, +Z up; tyres on Z=0"
     scene["gt1_reference_policy"] = "reference/gt1 LOD1 bounding-box measurements only; no OBJ/textures imported"
     root["reference_used"] = "reference/gt1 LOD1 non-damaged measurements only"
-    root["axis_convention"] = "+X right, -Y front, +Z up, metres"
+    root["axis_convention"] = "+X left (L), -X right (R), -Y front, +Z up, metres"
     add_readme_datablock()
 
     os.makedirs(PREVIEW_DIR, exist_ok=True)

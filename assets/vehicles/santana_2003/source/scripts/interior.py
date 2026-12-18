@@ -5,7 +5,7 @@ gearbox lever, handbrake, two front seats + three-seat rear bench in patterned
 grey fabric with vinyl bolsters, door cards with wind-up window cranks, floor
 carpet, parcel shelf and interior mirror.
 
-Left-hand drive (driver at -X). No lettering or brand marks anywhere.
+Left-hand drive (driver at +X). No lettering or brand marks anywhere.
 """
 import bpy
 import math
@@ -50,7 +50,7 @@ def build_front_seat(M, x, tag):
     asm(make_box(f"Interior_Seat_{tag}_Insert_Cushion", (0.220, 0.420, 0.150),
                  (x, -0.065, 0.416), col, M["Interior_Fabric"], bevel=0.028, segs=2,
                  rot=(deg(-4.0), 0, 0)))
-    for s, sd in ((-1, "L"), (1, "R")):
+    for s, sd in ((1, "L"), (-1, "R")):
         asm(make_box(f"Interior_Seat_{tag}_Bolster_Cushion_{sd}", (0.075, 0.460, 0.170),
                      (x + s * 0.215, -0.060, 0.452), col, M["Interior_Vinyl"],
                      bevel=0.030, segs=2, rot=(deg(-4.0), 0, 0)))
@@ -60,7 +60,7 @@ def build_front_seat(M, x, tag):
                  col, M["Interior_Vinyl"], bevel=0.040, segs=3, rot=(tilt, 0, 0)))
     asm(make_box(f"Interior_Seat_{tag}_Insert_Back", (0.220, 0.120, 0.440), bc,
                  col, M["Interior_Fabric"], bevel=0.028, segs=2, rot=(tilt, 0, 0)))
-    for s, sd in ((-1, "L"), (1, "R")):
+    for s, sd in ((1, "L"), (-1, "R")):
         asm(make_box(f"Interior_Seat_{tag}_Bolster_Back_{sd}", (0.075, 0.140, 0.520),
                      (x + s * 0.215, 0.205, 0.760), col, M["Interior_Vinyl"],
                      bevel=0.030, segs=2, rot=(tilt, 0, 0)))
@@ -89,7 +89,7 @@ def build_rear_seats(M):
     asm(make_box("Interior_RearSeat_Insert_Back", (1.040, 0.120, 0.420), bc,
                  col, M["Interior_Fabric"], bevel=0.028, segs=2, rot=(tilt, 0, 0)))
     hb = bc + Matrix.Rotation(tilt, 3, "X") @ Vector((0, 0, 0.330))
-    for hx, tag in ((-0.420, "L"), (0.0, "C"), (0.420, "R")):
+    for hx, tag in ((0.420, "L"), (0.0, "C"), (-0.420, "R")):
         asm(make_box(f"Interior_RearSeat_Headrest_{tag}", (0.240, 0.105, 0.140),
                      (hx, hb.y, hb.z), col, M["Interior_Vinyl"], bevel=0.036, segs=3,
                      rot=(tilt, 0, 0)))
@@ -133,31 +133,31 @@ def build_dashboard(M):
     asm(make_box("Interior_Dash_CenterStack", (0.340, 0.020, 0.230), (0.0, -0.366, 0.905),
                  col, M["Interior_Plastic"], bevel=0.012, segs=2))
     # passenger glovebox lid
-    asm(make_box("Interior_Glovebox_Lid", (0.360, 0.016, 0.115), (0.360, -0.360, 0.885),
+    asm(make_box("Interior_Glovebox_Lid", (0.360, 0.016, 0.115), (-0.360, -0.360, 0.885),
                  col, M["Interior_Plastic"], bevel=0.012, segs=2))
 
     # instrument cluster: hood, silver surround (2003 silver-faced cluster)
-    asm(make_box("Interior_Cluster_Hood", (0.420, 0.170, 0.035), (-0.370, -0.465, 1.002),
+    asm(make_box("Interior_Cluster_Hood", (0.420, 0.170, 0.035), (0.370, -0.465, 1.002),
                  col, M["Interior_Vinyl"], bevel=0.018, segs=2))
-    asm(make_box("Interior_Cluster_Bezel", (0.380, 0.020, 0.140), (-0.370, -0.365, 0.930),
+    asm(make_box("Interior_Cluster_Bezel", (0.380, 0.020, 0.140), (0.370, -0.365, 0.930),
                  col, M["Interior_Silver"], bevel=0.022, segs=2))
-    asm(make_box("Interior_Cluster_Surround", (0.340, 0.012, 0.108), (-0.370, -0.352, 0.930),
+    asm(make_box("Interior_Cluster_Surround", (0.340, 0.012, 0.108), (0.370, -0.352, 0.930),
                  col, M["Gauge_Face"], bevel=0.010, segs=2))
-    _gauge(M, col, "Interior_Gauge_Speedo", -0.462, 0.930, 0.046, -125.0)
-    _gauge(M, col, "Interior_Gauge_Tacho", -0.278, 0.930, 0.040, 150.0)
-    for k, gx in enumerate((-0.320, -0.370, -0.420)):
+    _gauge(M, col, "Interior_Gauge_Speedo", 0.462, 0.930, 0.046, 125.0)
+    _gauge(M, col, "Interior_Gauge_Tacho", 0.278, 0.930, 0.040, -150.0)
+    for k, gx in enumerate((0.320, 0.370, 0.420)):
         asm(make_box(f"Interior_Gauge_Small_{k + 1}", (0.012, 0.008, 0.012),
                      (gx, -0.345, 0.982), col, M["Gauge_Needle"], bevel=0.002, segs=1))
 
     # centre vents, radio head unit, HVAC knobs
-    for sx, tag in ((-1, "L"), (1, "R")):
+    for sx, tag in ((-1, "R"), (1, "L")):
         asm(make_box(f"Interior_CenterVent_{tag}", (0.105, 0.018, 0.050),
                      (sx * 0.082, -0.356, 0.985), col, M["Trim_Black"], bevel=0.006, segs=1))
     asm(make_box("Interior_Radio_Head", (0.210, 0.016, 0.064), (0.0, -0.354, 0.920),
                  col, M["Trim_Black"], bevel=0.008, segs=2))
     asm(make_box("Interior_Radio_Display", (0.120, 0.006, 0.026), (0.0, -0.345, 0.924),
                  col, M["Gauge_Face"], bevel=0.002, segs=1))
-    for sx, tag in ((-1, "L"), (1, "R")):
+    for sx, tag in ((-1, "R"), (1, "L")):
         asm(make_cylinder(f"Interior_Radio_Knob_{tag}", 0.012, 0.016,
                           (sx * 0.082, -0.342, 0.920), col, M["Interior_Silver"],
                           axis="Y", segments=16))
@@ -176,19 +176,19 @@ def build_steering_wheel(M):
         o["assembly"] = "interior"
         return o
 
-    wc = Vector((-0.370, -0.330, 0.965))
+    wc = Vector((0.370, -0.330, 0.965))
     nsw = Vector((0.0, 0.94, 0.34)).normalized()
     F = frame_matrix(wc, nsw, x_hint=(1, 0, 0))
     R = 0.190
     asm(make_torus("Interior_SteeringWheel_Rim", R, 0.020, F, col, M["Interior_Vinyl"]))
 
     # four spokes: two horizontal, two angled downwards
-    for sx, tag in ((-1, "L"), (1, "R")):
+    for sx, tag in ((-1, "R"), (1, "L")):
         sp = make_box(f"Interior_SteeringWheel_Spoke_{tag}", (0.150, 0.034, 0.020),
                       (0, 0, 0), col, M["Interior_Plastic"], bevel=0.008, segs=2)
         sp.matrix_world = F @ Matrix.Translation((sx * 0.100, 0.0, -0.004))
         asm(sp)
-    for sx, tag, dy in ((-1, "LowL", -0.835), (1, "LowR", -0.835)):
+    for sx, tag, dy in ((-1, "LowR", -0.835), (1, "LowL", -0.835)):
         dx = sx * 0.550
         n = math.hypot(dx, dy)
         dx, dy = dx / n, dy / n
@@ -211,7 +211,7 @@ def build_steering_wheel(M):
     asm(colm)
 
     # indicator + wiper column stalks
-    for sx, tag in ((-1, "L"), (1, "R")):
+    for sx, tag in ((-1, "R"), (1, "L")):
         st = make_box(f"Interior_Column_Stalk_{tag}", (0.016, 0.130, 0.016), (0, 0, 0), col,
                       M["Trim_Black"], bevel=0.005, segs=1)
         st.matrix_world = F @ Matrix.Translation((sx * 0.085, 0.010, -0.150)) @ \
@@ -265,7 +265,7 @@ def build_console_and_floor(M):
 
 def build_door_cards(M):
     col = COL["interior"]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         def asm(o):
             o["assembly"] = "interior"
             return o
@@ -294,7 +294,7 @@ def build_all(M):
     build_dashboard(M)
     build_steering_wheel(M)
     build_console_and_floor(M)
-    build_front_seat(M, -0.370, "L")
-    build_front_seat(M, 0.370, "R")
+    build_front_seat(M, 0.370, "L")
+    build_front_seat(M, -0.370, "R")
     build_rear_seats(M)
     build_door_cards(M)

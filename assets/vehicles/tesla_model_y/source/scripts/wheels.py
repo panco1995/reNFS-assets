@@ -14,7 +14,7 @@ def _lathe_ring_profile(u_in, u_out, r_in, r_out):
 
 
 def build_wheel(M, side, axle_tag, cx, cy, cz, R, rimR, W, col_root, col_wheel):
-    sx = 1 if side == "R" else -1
+    sx = 1 if side == "L" else -1
     name = f"Wheel_{axle_tag}{side}"
     h = W * 0.5
     center = Vector((sx * cx, cy, cz))

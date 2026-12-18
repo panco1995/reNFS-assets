@@ -35,7 +35,7 @@ def _circle_pts(radius, n=40, z=0.0):
 def build_seat(M, x, tag):
     col = COL["interior"]
     tilt = deg(-14.0)
-    rl = "L" if x < 0 else "R"
+    rl = "L" if x > 0 else "R"
     # seat rails
     rail = make_box(f"Interior_Seat_{tag}_Rail", (0.44, 0.50, 0.045), (x, -0.24, 0.212),
                     col, M["Carbon_Matte"], bevel=0.010)
@@ -49,7 +49,7 @@ def build_seat(M, x, tag):
                     col, M["Accent_Red"], bevel=0.030, segs=2, rot=(deg(-4.0), 0, 0))
     acc1["assembly"] = "interior"
     # side bolsters of the cushion
-    for s, sd in ((-1, "L"), (1, "R")):
+    for s, sd in ((1, "L"), (-1, "R")):
         bol = make_box(f"Interior_Seat_{tag}_Bolster_Cushion_{sd}", (0.060, 0.43, 0.125),
                        (x + s * 0.203, -0.24, 0.305), col, M["Alcantara_Charcoal"],
                        bevel=0.028, segs=2, rot=(deg(-4.0), 0, 0))
@@ -62,7 +62,7 @@ def build_seat(M, x, tag):
     acc2 = make_box(f"Interior_Seat_{tag}_Accent_Back", (0.145, 0.104, 0.48), (x, 0.020, 0.600),
                     col, M["Accent_Red"], bevel=0.030, segs=2, rot=(tilt, 0, 0))
     acc2["assembly"] = "interior"
-    for s, sd in ((-1, "L"), (1, "R")):
+    for s, sd in ((1, "L"), (-1, "R")):
         bol = make_box(f"Interior_Seat_{tag}_Bolster_Back_{sd}", (0.060, 0.125, 0.545),
                        (x + s * 0.203, 0.020, 0.600), col, M["Alcantara_Charcoal"],
                        bevel=0.028, segs=2, rot=(tilt, 0, 0))
@@ -74,7 +74,7 @@ def build_seat(M, x, tag):
     head["assembly"] = "interior"
     # yellow racing harness: shoulder straps + lap straps
     R = Matrix.Rotation(tilt, 4, "X")
-    for s, sd in ((-1, "L"), (1, "R")):
+    for s, sd in ((1, "L"), (-1, "R")):
         mat_b = Matrix.Translation((x, 0.020, 0.600)) @ R @ \
                 Matrix.Translation((s * 0.073, -0.0545, 0.005))
         st = make_box(f"Interior_Seat_{tag}_Harness_Shoulder_{sd}", (0.043, 0.008, 0.455),
@@ -99,12 +99,12 @@ def build_dashboard_and_wheel(M):
                           M["Alcantara_Charcoal"], segments=40, rings=16)
     cowl["assembly"] = "interior"
     pod = make_uv_sphere("Interior_Instrument_Binnacle", (0.205, 0.095, 0.078),
-                         Matrix.Translation((-0.31, -0.955, 0.715)), col,
+                         Matrix.Translation((0.31, -0.955, 0.715)), col,
                          M["Alcantara_Charcoal"], segments=36, rings=16)
     pod["assembly"] = "interior"
     # two round gauges facing the driver
     n = Vector((0.0, 0.97, 0.24)).normalized()
-    for k, (gx, rad) in enumerate(((-0.375, 0.046), (-0.245, 0.043))):
+    for k, (gx, rad) in enumerate(((0.375, 0.046), (0.245, 0.043))):
         origin = Vector((gx, -0.868, 0.716))
         F = frame_matrix(origin, n, x_hint=(1, 0, 0))
         face = make_cylinder(f"Interior_Gauge_{k + 1}_Face", rad, 0.008, (0, 0, 0), col,
@@ -116,19 +116,19 @@ def build_dashboard_and_wheel(M):
         polyline_curve(f"Interior_Gauge_{k + 1}_Bezel", ring_pts, 0.0045, col, M["Chrome"], cyclic=True)
         nd = make_box(f"Interior_Gauge_{k + 1}_Needle", (0.004, rad * 0.88, 0.002), (0, 0, 0),
                       col, M["Interior_GaugeNeedle"])
-        nd.matrix_world = F @ Matrix.Translation((0.010, rad * 0.30, 0.008)) @ Matrix.Rotation(deg(-38 + k * 62), 4, "Z")
+        nd.matrix_world = F @ Matrix.Translation((0.010, rad * 0.30, 0.008)) @ Matrix.Rotation(deg(38 - k * 62), 4, "Z")
         nd["assembly"] = "interior"
 
     # steering wheel
-    wc = Vector((-0.31, -0.64, 0.66))
+    wc = Vector((0.31, -0.64, 0.66))
     nsw = Vector((0.0, 0.86, 0.50)).normalized()
     F = frame_matrix(wc, nsw, x_hint=(1, 0, 0))
     R = 0.165
     rim = make_torus("Interior_SteeringWheel_Rim", R, 0.019, F, col, M["Leather_Black"])
     rim["assembly"] = "interior"
     # 3 spokes
-    spoke_specs = [("L", (-0.088, 0.0), 0.0, (0.125, 0.030, 0.014)),
-                   ("R", (0.088, 0.0), 0.0, (0.125, 0.030, 0.014)),
+    spoke_specs = [("L", (0.088, 0.0), 0.0, (0.125, 0.030, 0.014)),
+                   ("R", (-0.088, 0.0), 0.0, (0.125, 0.030, 0.014)),
                    ("Bottom", (0.0, 0.088), deg(90.0), (0.125, 0.030, 0.014))]
     for nm_, off, ang, size in spoke_specs:
         sp = make_box(f"Interior_SteeringWheel_Spoke_{nm_}", size, (0, 0, 0), col,
@@ -186,7 +186,7 @@ def build_cage_and_floor(M):
                          0.017, col, M["Metal_Dark"], cyclic=False, bevel_res=3)
     bar["assembly"] = "interior"
     # diagonal rear braces dropping to the rear deck area
-    for sx, sd in ((1, "R"), (-1, "L")):
+    for sx, sd in ((1, "L"), (-1, "R")):
         diag = polyline_curve(f"Interior_RollBar_Brace_{sd}",
                               [(sx * 0.50, 0.35, 0.80), (sx * 0.46, 0.62, 0.82),
                                (sx * 0.44, 0.90, 0.80)], 0.016, col, M["Metal_Dark"],
@@ -202,6 +202,6 @@ def build_cage_and_floor(M):
 
 def build_all(M):
     build_dashboard_and_wheel(M)
-    build_seat(M, -0.30, "L")
-    build_seat(M, 0.30, "R")
+    build_seat(M, 0.30, "L")
+    build_seat(M, -0.30, "R")
     build_cage_and_floor(M)

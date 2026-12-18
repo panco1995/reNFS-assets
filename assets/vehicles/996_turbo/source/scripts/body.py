@@ -8,7 +8,7 @@ from lib import (COL, deg, clamp, lerp, hermite, catmull_chain, new_mesh,
                  grid_mesh, polyline_curve, frame_matrix, extrude_polygon, make_box)
 
 # ----------------------------------------------------------------------------
-# Reference-derived hard points (metres, X right, Y length front = -Y, Z up)
+# Reference-derived hard points (metres, +X left (L) / -X right (R), Y length front = -Y, Z up)
 # 996 Turbo widebody: 1.951 x 4.436 x 1.276 m; wheelbase 2.360 m
 # ----------------------------------------------------------------------------
 Y_FRONT = -2.226
@@ -145,7 +145,7 @@ def build_body_shell(M):
 
     # dark wheel-well liners (upper partial arch shells) + inner backs
     for axle, col_name, tag in ((FRONT_AXLE, "front", "F"), (REAR_AXLE, "rear", "R")):
-        for sx, side in ((1, "R"), (-1, "L")):
+        for sx, side in ((1, "L"), (-1, "R")):
             cx = axle["cx"]
             u_in = -0.240 if tag == "F" else -0.290
             u_out = axle["W"] * 0.5 + 0.008
@@ -330,7 +330,7 @@ def build_canopy(M):
     ws["assembly"] = "glass"
 
     # side windows
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         def sw_fn(u, v, sx=sx):
             return side_win_point(sx, u, v, 0.006)
         sw = grid_mesh(f"SideWindow_{side}_Glass", sw_fn, 26, 12, col_glass,
@@ -368,7 +368,7 @@ def build_canopy(M):
                                              -rear_glass_halft(lerp(0.506, 0.886, u)) - 0.006, 0.009))
     polyline_curve("RearWindow_Trim", rpts, 0.009, col_trim, M["Rubber_Trim"], cyclic=True)
 
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         spts = []
         spts += edge_line(lambda u: side_win_point(sx, u, 0.0, 0.009))
         spts += edge_line(lambda u: side_win_point(sx, 1.0, u, 0.009))

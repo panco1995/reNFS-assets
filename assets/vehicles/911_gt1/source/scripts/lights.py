@@ -13,7 +13,7 @@ from aero import top_hit, rear_patch, front_patch
 # ----------------------------------------------------------------------------
 def build_headlights(M, bvh):
     col = COL["lights"]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         loc, _ = top_hit(bvh, sx * 0.725, -2.100)
         zc = (loc.z if loc is not None else 0.585) + 0.014
         P = Vector((sx * 0.728, -2.102, zc))
@@ -71,7 +71,7 @@ def build_headlights(M, bvh):
 # ----------------------------------------------------------------------------
 def build_taillights(M, bvh):
     col = COL["lights"]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         rear_patch(bvh, f"Taillight_{side}_Housing", sx * 0.682, 0.538, 0.160, 0.065, 0.006,
                    M["Trim_Black"], col, nu=18, nv=8)
         rear_patch(bvh, f"Taillight_{side}_RedLens", sx * 0.608, 0.538, 0.092, 0.050, 0.0115,

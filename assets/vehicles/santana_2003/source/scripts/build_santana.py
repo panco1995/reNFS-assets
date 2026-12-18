@@ -235,7 +235,7 @@ def add_readme_datablock():
     txt = bpy.data.texts.new("README_Santana.txt")
     txt.write("""VOLKSWAGEN SANTANA 2003 (classic B2-derived three-box sedan, logo-free) - from-scratch procedural rebuild
 ==========================================================================================================
-Units: metres. Axes: +X = car right, -Y = front, +Z = up. Ground plane Z = 0.
+Units: metres. Axes: +X = car left (L), -X = car right (R), -Y = front, +Z = up. Ground plane Z = 0.
 Wheelbase 2.548 m; tyres on Z = 0; overall ~1.71 x 4.55 x 1.43 m
 (published Santana 2003: 4.546 x 1.710 x 1.427 m; tracks 1.414 / 1.422 m).
 
@@ -316,11 +316,11 @@ def main():
 
     # metadata stored inside the .blend
     scene["sn_title"] = "Volkswagen Santana 2003 (classic three-box sedan, logo-free) - from-scratch rebuild"
-    scene["sn_units"] = "metres; +X right, -Y front, +Z up; tyres on Z=0"
+    scene["sn_units"] = "metres; +X left (L), -Y front, +Z up; tyres on Z=0"
     scene["sn_reference_policy"] = "public Santana 2003 dimensions (4.546x1.710x1.427 m, wheelbase 2.548 m) only; no OBJ/textures imported"
     scene["sn_brand_marks"] = "none: no crest, badge, lettering, plate text or wheel cap logo"
     root["reference_used"] = "public published Santana 2003 dimensions, wheelbase/track and 195/60 R14 tire figures only"
-    root["axis_convention"] = "+X right, -Y front, +Z up, metres"
+    root["axis_convention"] = "+X left (L), -X right (R), -Y front, +Z up, metres"
     root["brand_marks"] = "none (logo-free rebuild convention)"
     add_readme_datablock()
 

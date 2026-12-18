@@ -111,7 +111,7 @@ HEADLIGHT_OUTLINE = [
 
 def build_headlights(M, bvh):
     col = COL["lights"]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         outline = HEADLIGHT_OUTLINE
         n = len(outline)
         cx = sum(p[0] for p in outline) / n
@@ -219,7 +219,7 @@ def build_front(M, bvh):
     for k, zz in enumerate((0.282, 0.332)):
         front_patch(bvh, f"Front_Intake_Center_Slat_{k + 1}", 0.0, zz, 0.285, 0.009, 0.014,
                     M["Trim_Black"], col, nu=18, nv=4)
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         front_patch(bvh, f"Front_Intake_{side}_Frame", sx * 0.590, 0.320, 0.130, 0.080, 0.005,
                     M["Trim_Black"], col, nu=16, nv=8)
         front_patch(bvh, f"Front_Intake_{side}_Mesh", sx * 0.590, 0.320, 0.112, 0.062, 0.009,
@@ -250,7 +250,7 @@ def build_side_details(M, bvh):
     col_aero = COL["aero"]
     col_trim = COL["trim"]
 
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         # black lower side skirt
         sk = side_patch(bvh, f"SideSkirt_{side}", sx, 0.000, 0.135, 0.840, 0.045, 0.014,
                         M["Trim_Black"], col_aero, nu=26, nv=6)
@@ -292,7 +292,7 @@ def build_side_details(M, bvh):
                      col_trim, M["Trim_Black"], bevel=0.010, segs=2)
         h["assembly"] = "trim"
 
-    # fuel filler door on the left front fender
+    # fuel filler door on the right front fender
     side_patch(bvh, "FuelDoor_Cap", -1, -0.980, 0.785, 0.070, 0.070, 0.004,
                M["Paint_Blue"], col_trim, nu=14, nv=10)["assembly"] = "trim"
     pts = []
@@ -308,7 +308,7 @@ def build_side_details(M, bvh):
 
     # two windscreen wipers parked on the glass, conforming to the canopy
     import body as body_mod
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         piv = body_mod.canopy_point(-0.938, sx * 0.66, 0.009)
         tip = body_mod.canopy_point(-0.870, sx * 0.13, 0.014)
         mid = (piv + tip) * 0.5 + Vector((0, 0.004, 0.007))
@@ -332,7 +332,7 @@ def build_side_details(M, bvh):
 # ----------------------------------------------------------------------------
 def build_mirrors(M):
     col = COL["mirrors"]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         base = make_box(f"Mirror_{side}_Base", (0.060, 0.105, 0.026),
                         (sx * 0.886, -0.312, 0.846), col, M["Trim_Black"], bevel=0.010, segs=2)
         base["assembly"] = "mirrors"
@@ -380,7 +380,7 @@ def build_engine_lid_and_wing(M, bvh):
     blade["assembly"] = "rear_wing"
     end_prof = [(1.765, 0.834), (1.778, 0.874), (2.130, 0.902), (2.192, 0.876),
                 (2.165, 0.836), (1.985, 0.826)]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         ep = extrude_polygon(f"RearWing_Endplate_{side}", end_prof, -0.008, 0.008,
                              yz_frame(sx * 0.500), col_wing, M["Paint_Blue"],
                              bevel=0.004, segs=2)
@@ -404,7 +404,7 @@ def build_rear(M, bvh):
     col_d = COL["diffuser"]
     col_e = COL["exhaust"]
 
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         # wrap-around tail light: side section + three-segment rear cluster
         side_patch(bvh, f"TailLight_{side}_SideFrame", sx, 1.955, 0.705, 0.135, 0.074, 0.004,
                    M["Trim_Black"], col_l, nu=12, nv=6)["assembly"] = "lights"
@@ -436,7 +436,7 @@ def build_rear(M, bvh):
         fin["assembly"] = "rear_diffuser"
 
     # twin round exhaust tips (reference X ±0.625, Z 0.217..0.283)
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         tip = make_cylinder(f"Exhaust_{side}_Tip", 0.048, 0.120, (sx * 0.600, 2.165, 0.252),
                             col_e, M["Chrome"], axis="Y", segments=36, bevel=0.004)
         tip["assembly"] = "exhaust"
@@ -457,7 +457,7 @@ def build_chassis(M):
     floor = make_box("Chassis_Undertray", (1.72, 3.88, 0.016), (0.0, -0.02, 0.074),
                      col, M["Carbon_Matte"], bevel=0.008, segs=2)
     floor["assembly"] = "chassis"
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         rail = make_box(f"Chassis_SideRail_{side}", (0.055, 2.60, 0.070),
                         (sx * 0.700, 0.00, 0.105), col, M["Carbon_Matte"], bevel=0.010, segs=2)
         rail["assembly"] = "chassis"
@@ -467,13 +467,13 @@ def build_hood_seam(M, bvh):
     """Panel shut line around the blank hood (no panel gap geometry cut)."""
     col = COL["trim"]
     pts = []
-    # left side, rear -> front
+    # right side, rear -> front
     for i in range(15):
         y = lerp(-0.985, -1.940, i / 14)
         loc, _ = top_hit(bvh, -0.600, y)
         z = (loc.z if loc is not None else 0.78) + 0.003
         pts.append((-0.600, y, z))
-    # front arc (left -> right), nose-most at centerline
+    # front arc (right -> left), nose-most at centerline
     for i in range(11):
         th = lerp(math.pi, 0.0, i / 10)
         x = 0.600 * math.cos(th)
@@ -481,7 +481,7 @@ def build_hood_seam(M, bvh):
         loc, _ = top_hit(bvh, x, y)
         z = (loc.z if loc is not None else 0.60) + 0.003
         pts.append((x, y, z))
-    # right side, front -> rear
+    # left side, front -> rear
     for i in range(15):
         y = lerp(-1.940, -0.985, i / 14)
         loc, _ = top_hit(bvh, 0.600, y)

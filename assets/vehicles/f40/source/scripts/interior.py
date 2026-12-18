@@ -1,7 +1,7 @@
 """F40 road interior: dashboard, two-dial binnacle + triple aux gauges, steering
 wheel, two bucket seats, console, bulkhead and door cards.
 
-Left-hand drive (driver at -X). Black leather / charcoal alcantara / silver trim.
+Left-hand drive (driver at +X). Black leather / charcoal alcantara / silver trim.
 Plain steering-wheel pad and plain gauges: no crests, no lettering.
 """
 import bpy
@@ -48,7 +48,7 @@ def build_seat(M, x, tag):
     asm(make_box(f"Interior_Seat_{tag}_Insert_Cushion", (0.190, 0.400, 0.104),
                  (x, 0.012, 0.279), col, M["Alcantara_Charcoal"], bevel=0.026, segs=2,
                  rot=(deg(-5.0), 0, 0)))
-    for s, sd in ((-1, "L"), (1, "R")):
+    for s, sd in ((1, "L"), (-1, "R")):
         asm(make_box(f"Interior_Seat_{tag}_Bolster_Cushion_{sd}", (0.065, 0.430, 0.125),
                      (x + s * 0.195, 0.020, 0.308), col, M["Leather_Black"],
                      bevel=0.028, segs=2, rot=(deg(-5.0), 0, 0)))
@@ -58,7 +58,7 @@ def build_seat(M, x, tag):
                  col, M["Leather_Black"], bevel=0.038, segs=3, rot=(tilt, 0, 0)))
     asm(make_box(f"Interior_Seat_{tag}_Insert_Back", (0.190, 0.110, 0.440), bc,
                  col, M["Alcantara_Charcoal"], bevel=0.026, segs=2, rot=(tilt, 0, 0)))
-    for s, sd in ((-1, "L"), (1, "R")):
+    for s, sd in ((1, "L"), (-1, "R")):
         asm(make_box(f"Interior_Seat_{tag}_Bolster_Back_{sd}", (0.065, 0.130, 0.520),
                      (x + s * 0.195, 0.240, 0.570), col, M["Leather_Black"],
                      bevel=0.028, segs=2, rot=(tilt, 0, 0)))
@@ -135,15 +135,15 @@ def build_dashboard_and_cluster(M):
                        M["Alcantara_Charcoal"], segments=40, rings=16))
 
     # instrument binnacle with two large dials (driver side, left)
-    gx = -0.330
+    gx = 0.330
     asm(make_uv_sphere("Interior_Instrument_Binnacle", (0.250, 0.072, 0.070),
                        Matrix.Translation((gx, -0.560, 0.760)), col,
                        M["Alcantara_Charcoal"], segments=40, rings=16))
 
     n = Vector((0.0, 0.96, 0.28)).normalized()
     F = frame_matrix((gx, -0.516, 0.760), n, x_hint=(1, 0, 0))
-    for tag, lx, rad, nang in (("Speedo", -0.058, 0.050, -120.0),
-                               ("Tach", 0.058, 0.050, -40.0)):
+    for tag, lx, rad, nang in (("Speedo", 0.058, 0.050, 120.0),
+                               ("Tach", -0.058, 0.050, 40.0)):
         _gauge(tag, F, Vector((lx, 0.0, 0.0)), rad, col, M, nang)
 
     # centre stack: three auxiliary gauges, radio blank, climate knobs, vents
@@ -163,7 +163,7 @@ def build_dashboard_and_cluster(M):
         asm(make_cylinder(f"Interior_Climate_Knob_{k + 1}", 0.016, 0.020,
                           (kx, -0.478, 0.555), col, M["Interior_Silver"], axis="Y",
                           segments=24, bevel=0.003))
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         asm(make_box(f"Interior_Vent_{side}_Frame", (0.100, 0.016, 0.044),
                      (sx * 0.092, -0.478, 0.720), col, M["Trim_Black"], bevel=0.006,
                      segs=1))
@@ -183,21 +183,21 @@ def build_steering_wheel(M):
         o["assembly"] = "interior"
         return o
 
-    wc = Vector((-0.330, -0.360, 0.650))
+    wc = Vector((0.330, -0.360, 0.650))
     nsw = Vector((0.0, 0.90, 0.42)).normalized()
     F = frame_matrix(wc, nsw, x_hint=(1, 0, 0))
     R = 0.168
     asm(make_torus("Interior_SteeringWheel_Rim", R, 0.019, F, col, M["Leather_Black"]))
 
-    for tag, off, size in (("L", (-0.088, 0.0), (0.125, 0.030, 0.018)),
-                           ("R", (0.088, 0.0), (0.125, 0.030, 0.018)),
+    for tag, off, size in (("L", (0.088, 0.0), (0.125, 0.030, 0.018)),
+                           ("R", (-0.088, 0.0), (0.125, 0.030, 0.018)),
                            ("Bottom", (0.0, -0.090), (0.030, 0.115, 0.018))):
         sp = make_box(f"Interior_SteeringWheel_Spoke_{tag}", size, (0, 0, 0), col,
                       M["Interior_Plastic"], bevel=0.008, segs=2)
         sp.matrix_world = F @ Matrix.Translation((off[0], off[1], -0.004))
         asm(sp)
-    for tag, off, size in (("L", (-0.088, 0.0), (0.105, 0.013, 0.006)),
-                           ("R", (0.088, 0.0), (0.105, 0.013, 0.006)),
+    for tag, off, size in (("L", (0.088, 0.0), (0.105, 0.013, 0.006)),
+                           ("R", (-0.088, 0.0), (0.105, 0.013, 0.006)),
                            ("Bottom", (0.0, -0.090), (0.013, 0.098, 0.006))):
         ins = make_box(f"Interior_SteeringWheel_SpokeInsert_{tag}", size, (0, 0, 0), col,
                        M["Interior_Silver"], bevel=0.003, segs=1)
@@ -265,7 +265,7 @@ def build_rear_bulkhead(M):
 
 def build_door_cards(M):
     col = COL["interior"]
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         card = make_box(f"Interior_DoorCard_{side}", (0.028, 0.900, 0.460),
                         (sx * 0.622, -0.055, 0.500), col, M["Interior_Plastic"],
                         bevel=0.015, segs=2)
@@ -288,7 +288,7 @@ def build_all(M):
     build_dashboard_and_cluster(M)
     build_steering_wheel(M)
     build_console_and_floor(M)
-    build_seat(M, -0.330, "L")
-    build_seat(M, 0.330, "R")
+    build_seat(M, 0.330, "L")
+    build_seat(M, -0.330, "R")
     build_rear_bulkhead(M)
     build_door_cards(M)

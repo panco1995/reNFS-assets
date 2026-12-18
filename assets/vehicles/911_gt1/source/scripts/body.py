@@ -149,7 +149,7 @@ def build_body_shell(M):
     # never dip below the ground plane) with open outer ends, leaving spokes and brakes
     # visible from outside
     for axle, col_name, tag in ((FRONT_AXLE, "front", "F"), (REAR_AXLE, "rear", "R")):
-        for sx, side in ((1, "R"), (-1, "L")):
+        for sx, side in ((1, "L"), (-1, "R")):
             cx = axle["cx"]
             u_in = -0.300
             u_out = axle["W"] * 0.5 + (0.006 if tag == "F" else 0.010)
@@ -303,7 +303,7 @@ def build_canopy(M):
     ws["assembly"] = "glass"
 
     # --- side windows -------------------------------------------------------
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         def sw_fn(u, v, sx=sx):
             return side_win_point(sx, u, v, 0.006)
         sw = grid_mesh(f"SideWindow_{side}_Glass", sw_fn, 26, 12, col_glass,
@@ -358,7 +358,7 @@ def build_canopy(M):
     rpts += edge_line(lambda u: canopy_point(1.088, lerp(0.745, -0.745, u), 0.008))
     rpts += edge_line(lambda u: canopy_point(lerp(1.088, 0.518, u), -0.745, 0.008))
     polyline_curve("EngineCover_Trim", rpts, 0.010, col_trim, M["Rubber_Trim"], cyclic=True)
-    for sx, side in ((1, "R"), (-1, "L")):
+    for sx, side in ((1, "L"), (-1, "R")):
         spts = []
         spts += edge_line(lambda u: side_win_point(sx, u, 0.0, 0.010))
         spts += edge_line(lambda u: side_win_point(sx, 1.0, u, 0.010))
