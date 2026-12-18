@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Blender backups / caches
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+
+# Per-asset temporary previews (renders/ and exports/ stay tracked)
+preview/
