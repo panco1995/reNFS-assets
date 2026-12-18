@@ -99,21 +99,22 @@ def _gauge(M, col, name, cx, cz, r, needle_deg):
     def asm(o):
         o["assembly"] = "interior"
         return o
-    face = make_cylinder(f"{name}_Face", r, 0.008, (cx, -0.354, cz), col,
+    # dial faces sit 14 mm in front of the cluster surround panel (y -0.346)
+    face = make_cylinder(f"{name}_Face", r, 0.008, (cx, -0.340, cz), col,
                          M["Gauge_Face"], axis="Y", segments=36)
     asm(face)
     ring = make_torus(f"{name}_Ring", r + 0.001, 0.006,
-                      Matrix.Translation((cx, -0.349, cz)) @ Matrix.Rotation(deg(90.0), 4, "X"),
+                      Matrix.Translation((cx, -0.335, cz)) @ Matrix.Rotation(deg(90.0), 4, "X"),
                       col, M["Interior_Silver"], seg_major=40, seg_minor=10)
     asm(ring)
-    hub = make_cylinder(f"{name}_Hub", 0.010, 0.010, (cx, -0.346, cz), col,
+    hub = make_cylinder(f"{name}_Hub", 0.010, 0.010, (cx, -0.332, cz), col,
                         M["Interior_Silver"], axis="Y", segments=16)
     asm(hub)
     ang = deg(needle_deg)
     L = r * 0.86
     nx = cx + 0.5 * L * math.sin(ang)
     nz = cz + 0.5 * L * math.cos(ang)
-    needle = make_box(f"{name}_Needle", (0.006, 0.006, L), (nx, -0.343, nz), col,
+    needle = make_box(f"{name}_Needle", (0.006, 0.006, L), (nx, -0.329, nz), col,
                       M["Gauge_Needle"], bevel=0.0, rot=(0.0, ang, 0.0))
     asm(needle)
 
@@ -147,7 +148,7 @@ def build_dashboard(M):
     _gauge(M, col, "Interior_Gauge_Tacho", 0.278, 0.930, 0.040, -150.0)
     for k, gx in enumerate((0.320, 0.370, 0.420)):
         asm(make_box(f"Interior_Gauge_Small_{k + 1}", (0.012, 0.008, 0.012),
-                     (gx, -0.345, 0.982), col, M["Gauge_Needle"], bevel=0.002, segs=1))
+                     (gx, -0.333, 0.982), col, M["Gauge_Needle"], bevel=0.002, segs=1))
 
     # centre vents, radio head unit, HVAC knobs
     for sx, tag in ((-1, "R"), (1, "L")):
@@ -176,7 +177,9 @@ def build_steering_wheel(M):
         o["assembly"] = "interior"
         return o
 
-    wc = Vector((0.370, -0.330, 0.965))
+    # steering wheel hub sits ~45 mm below the cluster centre so the dials are
+    # seen in the upper opening instead of behind the horizontal spokes
+    wc = Vector((0.370, -0.330, 0.885))
     nsw = Vector((0.0, 0.94, 0.34)).normalized()
     F = frame_matrix(wc, nsw, x_hint=(1, 0, 0))
     R = 0.190
@@ -188,7 +191,8 @@ def build_steering_wheel(M):
                       (0, 0, 0), col, M["Interior_Plastic"], bevel=0.008, segs=2)
         sp.matrix_world = F @ Matrix.Translation((sx * 0.100, 0.0, -0.004))
         asm(sp)
-    for sx, tag, dy in ((-1, "LowR", -0.835), (1, "LowL", -0.835)):
+    # frame local +Y is down, so the two angled spokes use +0.835
+    for sx, tag, dy in ((-1, "LowR", 0.835), (1, "LowL", 0.835)):
         dx = sx * 0.550
         n = math.hypot(dx, dy)
         dx, dy = dx / n, dy / n
