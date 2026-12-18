@@ -1,6 +1,6 @@
 # reNFS-assets
 
-reNFS 系列游戏资源仓库：存放从零重建的可编辑 3D 游戏资源工程（Blender 源文件 + 脚本 + 文档 + 游戏导出产物）。当前包含两台车，目录约定按「可扩展为多车 + 地图」的方式组织。
+reNFS 系列游戏资源仓库：存放从零重建的可编辑 3D 游戏资源工程（Blender 源文件 + 脚本 + 文档 + 游戏导出产物）。当前包含三台车，目录约定按「可扩展为多车 + 地图」的方式组织。
 
 ## 目录结构
 
@@ -14,7 +14,8 @@ reNFS-assets/
 ├── assets/                   # 所有可交付的游戏资源工程
 │   ├── vehicles/             #   车辆
 │   │   ├── 911_gt1/          #     保时捷 911 GT1（白色赛车版，无品牌标识）
-│   │   └── 996_turbo/        #     保时捷 996 Turbo（银色宽体版，无品牌标识）
+│   │   ├── 996_turbo/        #     保时捷 996 Turbo（银色宽体版，无品牌标识）
+│   │   └── f40/              #     法拉利 F40（1987 红色，无品牌标识；无原模型参考套件）
 │   └── maps/                 #   地图（当前为空，规范见 assets/maps/README.md）
 └── shared/                   # 跨资产复用的脚本库、材质、贴图与约定
 ```
@@ -35,10 +36,10 @@ assets/<category>/<asset_name>/
 
 | 项目 | 约定 | 示例 |
 |---|---|---|
-| 资产目录 | 小写蛇形，车辆 `<厂商>_<型号>[_<版本>]`，地图 `<地名>_<特征>` | `911_gt1`、`996_turbo`、`alpine_pass` |
-| 源文件 | 保留可读名称 | `source/Porsche_911_GT1.blend`、`source/Porsche_996_Turbo.blend` |
-| 脚本 | 入口脚本 `build_*.py`，其余模块化 | `source/scripts/build_gt1.py`、`source/scripts/build_996.py` |
-| 导出产物 | `<asset>_game.fbx` / `<asset>_game.glb` | `exports/GT1_game.fbx`、`exports/996_game.fbx` |
+| 资产目录 | 小写蛇形，车辆 `<厂商>_<型号>[_<版本>]`（单车型无版本可省略型号前缀），地图 `<地名>_<特征>` | `911_gt1`、`996_turbo`、`f40`、`alpine_pass` |
+| 源文件 | 保留可读名称 | `source/Porsche_911_GT1.blend`、`source/Porsche_996_Turbo.blend`、`source/Ferrari_F40.blend` |
+| 脚本 | 入口脚本 `build_*.py`，其余模块化 | `source/scripts/build_gt1.py`、`source/scripts/build_996.py`、`source/scripts/build_f40.py` |
+| 导出产物 | `<asset>_game.fbx` / `<asset>_game.glb` | `exports/GT1_game.fbx`、`exports/996_game.fbx`、`exports/F40_game.fbx` |
 | 渲染图 | 两位序号 + 视角 | `renders/01_front_three_quarter.png` |
 | 对象/节点 | 英文语义前缀，轮组用 `Root` 空物体作枢轴 | `Wheel_FL_Root`、`Wheel_FL_Tire` |
 | 参考数据 | 原始目录名置于 `reference/` 下，保持只读 | `reference/gt1/geometry.obj` |
@@ -49,6 +50,7 @@ assets/<category>/<asset_name>/
 |---|---|---|---|
 | 911 GT1（NFS5 白色赛车版，无标识） | `assets/vehicles/911_gt1/` | 建模/材质/渲染/文档完成；游戏导出流程已实测 | 2.071 × 4.883 × 1.075 m，286 零件，270 Mesh，136,904 三角面（+16 曲线 ≈ 146,396） |
 | 996 Turbo（NFS5 银色宽体版，无标识） | `assets/vehicles/996_turbo/` | 建模/材质/渲染/文档完成；游戏导出流程已实测 | 1.952 × 4.467 × 1.275 m，294 零件，273 Mesh + 21 Curve，150,622 三角面（转曲线后 161,730） |
+| 法拉利 F40（1987 红色，无标识） | `assets/vehicles/f40/` | 建模/材质/渲染/文档完成；游戏导出流程已实测（按公开尺寸校准，无原模型参考套件） | 1.978 × 4.440 × 1.122 m（公开 1.972 × 4.358 × 1.124），297 零件，268 Mesh + 29 Curve，145,842 三角面（转曲线后 165,110） |
 
 ## 新增一个资源（标准流程）
 
@@ -70,5 +72,5 @@ assets/<category>/<asset_name>/
 
 - **不自动执行 git commit / git add**：改完留在工作区，由审阅后手动提交。
 - 不读取未明确指定的参考目录；每个资产只使用本任务指定的 `reference/<source>/`（如 911 GT1 只读 `reference/gt1`，996 Turbo 只读 `reference/996`）。
-- 参考目录只用于 LOD1 非 damaged 网格的轮廓/尺寸/部件位置测量，不直接导入原 OBJ/MTL/贴图作为成品。
+- 参考目录只用于 LOD1 非 damaged 网格的轮廓/尺寸/部件位置测量，不直接导入原 OBJ/MTL/贴图作为成品；无原模型参考套件的新车型（如 F40）仅按公开尺寸数据校准比例，程序化从零建模。
 - 运行环境：Blender 5.3.1（`/Applications/Blender.app/Contents/MacOS/Blender`），Cycles Metal GPU。
