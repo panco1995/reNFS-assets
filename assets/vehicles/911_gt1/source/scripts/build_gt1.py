@@ -1,4 +1,4 @@
-"""Build the from-scratch Porsche 911 GT1 (NFS5 white race version) in Blender.
+"""Build the from-scratch Porsche 911 GT1 (Speed Yellow, NFS5 race version) in Blender.
 
 Run:
   /Applications/Blender.app/Contents/MacOS/Blender -b --python scripts/build_gt1.py
@@ -147,7 +147,7 @@ def write_manifest(root, cams):
 
     # --- Markdown: summary + grouped listing --------------------------------
     lines = []
-    lines.append("# Porsche 911 GT1 (NFS5 white race version) — Parts Manifest\n")
+    lines.append("# Porsche 911 GT1 (Speed Yellow, NFS5 race version) — Parts Manifest\n")
     lines.append("Built from scratch in Blender from procedural meshes and procedural PBR materials. "
                  "`reference/gt1` was used only as a measurement reference (LOD1, non-damaged, no driver parts); "
                  "no OBJ/MTL/texture from the reference directory or `reference/996` is present in the scene.\n")
@@ -225,7 +225,7 @@ def write_manifest(root, cams):
 
 def add_readme_datablock():
     txt = bpy.data.texts.new("README_GT1.txt")
-    txt.write("""PORSCHE 911 GT1 (NFS5 white race version) - from-scratch procedural rebuild
+    txt.write("""PORSCHE 911 GT1 (Speed Yellow, NFS5 race version) - from-scratch procedural rebuild
 =============================================================================
 Units: metres. Axes: +X = car right, -Y = front, +Z = up. Ground plane Z = 0.
 
@@ -241,7 +241,7 @@ Collections (under GT1_Porsche_911)
   03_Trim_And_Seals             door seams, window trims, handles, fuel caps, antenna
   04_Aero_And_Vents             roof scoop, hood panel, fender louvres, side intakes, skirts, engine cover
   05_Lighting                   headlights (housing/lens/bezel/projectors), tail lights
-  06_Mirrors                    white housings, mirror glass, bezels, stalks
+  06_Mirrors                    body-colour housings, mirror glass, bezels, stalks
   07_Wheels/Wheel_FL|FR|RL|RR   each wheel has a Root empty + 14 mesh parts
   08_Interior                   dash, gauges, steering wheel, bucket seats, harnesses, roll cage
   09_Chassis_And_Undertray      undertray, side rails, wheel-well liners/backs
@@ -256,7 +256,7 @@ Editability tips
     blank, the windscreen sunstrip is plain black vinyl and the wing top is plain carbon.
   * Body_Shell is a watertight lofted shell with cockpit tub and four wheel arches cut
     by exact booleans, then bevelled; paint is a clear-coated procedural material.
-  * Materials live in the Materials tab: Paint_White, Carbon_Weave (checker weave bump),
+  * Materials live in the Materials tab: Paint_SpeedYellow, Carbon_Weave (checker weave bump),
     Glass_Windscreen / Glass_Tinted (alpha-tinted), Tire_Rubber, Rim_Silver, Chrome,
     Brake_Caliper_Red, Tail_Red / Tail_Amber, Banner_Black, Alcantara, etc.
   * Studio collection is separate: cyclic cyclorama, 6 softboxes, 4 named cameras.
@@ -294,7 +294,7 @@ def main():
     studio_mod.setup_cycles(samples=SAMPLES, res_scale=1.0)
 
     # metadata stored inside the .blend
-    scene["gt1_title"] = "Porsche 911 GT1 (NFS5 white race version) - from-scratch rebuild"
+    scene["gt1_title"] = "Porsche 911 GT1 (Speed Yellow, NFS5 race version) - from-scratch rebuild"
     scene["gt1_units"] = "metres; +X right, -Y front, +Z up; tyres on Z=0"
     scene["gt1_reference_policy"] = "reference/gt1 LOD1 bounding-box measurements only; no OBJ/textures imported"
     root["reference_used"] = "reference/gt1 LOD1 non-damaged measurements only"

@@ -137,7 +137,7 @@ Wiper_L_Arm, Wiper_L_Blade, Wiper_R_Arm, Wiper_R_Blade
 
 | 材质 | 被节点接管的输入 | 处理方式 |
 |---|---|---|
-| `Paint_PearlWhite` | Roughness、Normal | 断开，用标量 roughness 0.18（清漆层 Coat 1.0 保留） |
+| `Paint_MidnightSilver_Metallic` | Roughness、Normal | 断开，用标量 roughness 0.26（清漆层 Coat 1.0 保留） |
 | `Trim_Black_Plastic` | Roughness、Normal | 断开，roughness 0.54 |
 | `Brake_Disc_Steel` | Roughness、Normal | 断开，roughness 0.33 |
 | `Underbody_Plastic_Dark` | Normal | 断开 Normal，标量值本身正确 |
@@ -155,7 +155,7 @@ Blender 的 Base Color 为**线性 RGB**。28 个模型材质全部为 Principle
 
 | 材质名 | Base Color (线性 RGB) | Metallic | Roughness | 其他 |
 |---|---|---:|---:|---|
-| `Paint_PearlWhite` | (0.760, 0.770, 0.780) | 0.12 | 0.18 | Coat 1.0，Coat Rough 0.025，Specular 0.52（珍珠白金属漆） |
+| `Paint_MidnightSilver_Metallic` | (0.095, 0.100, 0.110) | 0.72 | 0.26 | Coat 1.0，Coat Rough 0.025，Specular 0.52（冷光银金属漆） |
 | `Underbody_Plastic_Dark` | (0.012, 0.013, 0.016) | 0.0 | 0.58 | 底盘护板/纵梁/扩散器嵌条/座椅导轨 |
 | `Trim_Black_Plastic` | (0.010, 0.011, 0.013) | 0.0 | 0.54 | 黑色包围/轮拱/侧裙/隐藏把手/扰流唇/灯框/雨刷 |
 | `Intake_Dark` | (0.003, 0.003, 0.004) | 0.0 | 0.78 | 进气网/导流网/轮舱衬板/杯架井 |

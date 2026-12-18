@@ -76,11 +76,11 @@ def _mat(name, base=(0.8, 0.8, 0.8), metallic=0.0, roughness=0.4, coat=0.0,
 def build_materials():
     M = {}
 
-    # --- exterior paint: metallic silver, clear coated ----------------------
-    M["Paint_Silver"] = _mat("Paint_Silver_Metallic", base=(0.56, 0.585, 0.615),
-                              metallic=0.55, roughness=0.24, coat=1.0, coat_rough=0.02,
-                              specular=0.55, noise_rough=0.015, bump_scale=380,
-                              bump_strength=0.012, viewport=(0.72, 0.74, 0.77, 1))
+    # --- exterior paint: Lapis Blue Metallic, clear coated ------------------
+    M["Paint_Blue"] = _mat("Paint_LapisBlue_Metallic", base=(0.012, 0.038, 0.145),
+                            metallic=0.80, roughness=0.24, coat=1.0, coat_rough=0.02,
+                            specular=0.55, noise_rough=0.015, bump_scale=380,
+                            bump_strength=0.012, viewport=(0.06, 0.15, 0.38, 1))
 
     # --- dark plastics / trim ------------------------------------------------
     M["Trim_Black"] = _mat("Trim_Black_Plastic", base=(0.010, 0.011, 0.013),

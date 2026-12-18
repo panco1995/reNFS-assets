@@ -263,7 +263,7 @@ def build_side_details(M, bvh):
                    M["Intake_Dark"], col_aero, nu=14, nv=8)
         for k, zz in enumerate((0.488, 0.552)):
             sl = side_patch(bvh, f"SideIntake_{side}_Vane_{k + 1}", sx, 0.705, zz, 0.090, 0.010,
-                            0.015, M["Paint_Silver"], col_aero, nu=12, nv=3)
+                            0.015, M["Paint_Blue"], col_aero, nu=12, nv=3)
             sl["assembly"] = "aero"
 
         # door shut seams (front / rear / bottom)
@@ -294,7 +294,7 @@ def build_side_details(M, bvh):
 
     # fuel filler door on the left front fender
     side_patch(bvh, "FuelDoor_Cap", -1, -0.980, 0.785, 0.070, 0.070, 0.004,
-               M["Paint_Silver"], col_trim, nu=14, nv=10)["assembly"] = "trim"
+               M["Paint_Blue"], col_trim, nu=14, nv=10)["assembly"] = "trim"
     pts = []
     for i in range(33):
         a = 2 * math.pi * i / 32
@@ -341,7 +341,7 @@ def build_mirrors(M):
         arm["assembly"] = "mirrors"
         housing = make_uv_sphere(f"Mirror_{side}_Housing", (0.046, 0.095, 0.060),
                                  Matrix.Translation((sx * 0.930, -0.336, 0.905)),
-                                 col, M["Paint_Silver"], segments=36, rings=18)
+                                 col, M["Paint_Blue"], segments=36, rings=18)
         housing["assembly"] = "mirrors"
         bezel = make_uv_sphere(f"Mirror_{side}_Bezel", (0.037, 0.006, 0.047),
                                Matrix.Translation((sx * 0.930, -0.242, 0.905)),
@@ -376,18 +376,18 @@ def build_engine_lid_and_wing(M, bvh):
     blade_prof = [(1.735, 0.842), (1.800, 0.872), (1.980, 0.890), (2.140, 0.894),
                   (2.195, 0.878), (2.170, 0.862), (2.020, 0.852), (1.810, 0.842)]
     blade = extrude_polygon("RearWing_Blade", blade_prof, -0.502, 0.502, yz_frame(0.0),
-                            col_wing, M["Paint_Silver"], bevel=0.008, segs=2)
+                            col_wing, M["Paint_Blue"], bevel=0.008, segs=2)
     blade["assembly"] = "rear_wing"
     end_prof = [(1.765, 0.834), (1.778, 0.874), (2.130, 0.902), (2.192, 0.876),
                 (2.165, 0.836), (1.985, 0.826)]
     for sx, side in ((1, "R"), (-1, "L")):
         ep = extrude_polygon(f"RearWing_Endplate_{side}", end_prof, -0.008, 0.008,
-                             yz_frame(sx * 0.500), col_wing, M["Paint_Silver"],
+                             yz_frame(sx * 0.500), col_wing, M["Paint_Blue"],
                              bevel=0.004, segs=2)
         ep["assembly"] = "rear_wing"
         up_prof = [(1.805, 0.828), (1.995, 0.832), (1.965, 0.874), (1.870, 0.866)]
         up = extrude_polygon(f"RearWing_Upright_{side}", up_prof, -0.020, 0.020,
-                             yz_frame(sx * 0.330), col_wing, M["Paint_Silver"],
+                             yz_frame(sx * 0.330), col_wing, M["Paint_Blue"],
                              bevel=0.007, segs=2)
         up["assembly"] = "rear_wing"
         foot = make_box(f"RearWing_Foot_{side}", (0.080, 0.150, 0.016),

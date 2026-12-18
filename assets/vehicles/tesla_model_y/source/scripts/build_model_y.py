@@ -267,8 +267,8 @@ Collections (under Tesla_Model_Y)
 Editability tips
   * Each wheel can be moved/rotated as a unit through Wheel_xx_Root (origin at hub centre).
   * Body_Shell is a watertight lofted shell with cockpit/cargo tubs and four wheel arches cut
-    by exact booleans, then bevelled; paint is a clear-coated procedural pearl white.
-  * Materials live in the Materials tab: Paint_PearlWhite, Glass_Windscreen /
+    by exact booleans, then bevelled; paint is a clear-coated procedural Midnight Silver metallic.
+  * Materials live in the Materials tab: Paint_MidnightSilver_Metallic, Glass_Windscreen /
     Glass_Tinted_Auto, Headlight_ClearLens, DRL_Led_White, TailLight_Red/Clear,
     Tire_Rubber, Rim_Silver, Chrome_Polished, Brake_Caliper_Red, Screen_Glass,
     Interior_Leather_Black, Interior_Alcantara_Charcoal, etc.

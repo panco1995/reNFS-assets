@@ -1,4 +1,4 @@
-# Porsche 911 GT1 (NFS5 white race version) — Parts Manifest
+# Porsche 911 GT1 (Speed Yellow, NFS5 race version) — Parts Manifest
 
 Built from scratch in Blender from procedural meshes and procedural PBR materials. `reference/gt1` was used only as a measurement reference (LOD1, non-damaged, no driver parts); no OBJ/MTL/texture from the reference directory or `reference/996` is present in the scene.
 
@@ -38,8 +38,8 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 
 | Object | Type | Parent | Material(s) | Polys | Size X×Y×Z (m) |
 |---|---|---|---|---:|---|
-| `Body_Shell` | Mesh | — | Paint_White | 7814 | 2.064×4.850×0.756 |
-| `Canopy_RoofAndPillars` | Mesh | — | Paint_White | 2074 | 1.268×2.640×0.364 |
+| `Body_Shell` | Mesh | — | Paint_SpeedYellow | 7814 | 2.064×4.850×0.756 |
+| `Canopy_RoofAndPillars` | Mesh | — | Paint_SpeedYellow | 2074 | 1.268×2.640×0.364 |
 
 ### 02_Glazing
 
@@ -161,12 +161,12 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 |---|---|---|---|---:|---|
 | `Mirror_L_Bezel` | Mesh | — | Trim_Black_Plastic | 182 | 0.146×0.084×0.005 |
 | `Mirror_L_Glass` | Mesh | — | Mirror_Glass | 110 | 0.130×0.072×0.003 |
-| `Mirror_L_Housing` | Mesh | — | Paint_White | 800 | 0.158×0.116×0.094 |
-| `Mirror_L_Stalk` | Mesh | — | Paint_White | 117 | 0.156×0.126×0.102 |
+| `Mirror_L_Housing` | Mesh | — | Paint_SpeedYellow | 800 | 0.158×0.116×0.094 |
+| `Mirror_L_Stalk` | Mesh | — | Paint_SpeedYellow | 117 | 0.156×0.126×0.102 |
 | `Mirror_R_Bezel` | Mesh | — | Trim_Black_Plastic | 182 | 0.146×0.084×0.005 |
 | `Mirror_R_Glass` | Mesh | — | Mirror_Glass | 110 | 0.130×0.072×0.003 |
-| `Mirror_R_Housing` | Mesh | — | Paint_White | 800 | 0.158×0.116×0.094 |
-| `Mirror_R_Stalk` | Mesh | — | Paint_White | 117 | 0.156×0.126×0.102 |
+| `Mirror_R_Housing` | Mesh | — | Paint_SpeedYellow | 800 | 0.158×0.116×0.094 |
+| `Mirror_R_Stalk` | Mesh | — | Paint_SpeedYellow | 117 | 0.156×0.126×0.102 |
 
 ### 07_Wheels
 

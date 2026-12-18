@@ -1,4 +1,4 @@
-"""Build the from-scratch Porsche 996 Turbo (NFS5 silver widebody) in Blender.
+"""Build the from-scratch Porsche 996 Turbo (NFS5 widebody, Lapis Blue) in Blender.
 
 Run from the asset directory:
   /Applications/Blender.app/Contents/MacOS/Blender -b --python source/scripts/build_996.py
@@ -150,7 +150,7 @@ def write_manifest(root, cams):
 
     # --- Markdown: summary + grouped listing --------------------------------
     lines = []
-    lines.append("# Porsche 996 Turbo (NFS5 silver widebody) — Parts Manifest\n")
+    lines.append("# Porsche 996 Turbo (NFS5 widebody, Lapis Blue) — Parts Manifest\n")
     lines.append("Built from scratch in Blender from procedural meshes and procedural PBR materials. "
                  "`reference/996` was used only as a measurement reference (LOD1, non-damaged Turbo "
                  "widebody shell); no OBJ/MTL/texture from the reference directory is present in the scene. "
@@ -229,7 +229,7 @@ def write_manifest(root, cams):
 
 def add_readme_datablock():
     txt = bpy.data.texts.new("README_996.txt")
-    txt.write("""PORSCHE 996 TURBO (NFS5 silver widebody) - from-scratch procedural rebuild
+    txt.write("""PORSCHE 996 TURBO (NFS5 widebody, Lapis Blue) - from-scratch procedural rebuild
 ===========================================================================
 Units: metres. Axes: +X = car right, -Y = front, +Z = up. Ground plane Z = 0.
 Wheelbase 2.360 m; tyres on Z = 0; overall ~1.95 x 4.44 x 1.28 m.
@@ -263,8 +263,8 @@ Collections (under Porsche_996_Turbo)
 Editability tips
   * Each wheel can be moved/rotated as a unit through Wheel_xx_Root (origin at hub centre).
   * Body_Shell is a watertight lofted shell with cockpit tub and four wheel arches cut
-    by exact booleans, then bevelled; paint is a clear-coated procedural silver metallic.
-  * Materials live in the Materials tab: Paint_Silver_Metallic, Glass_Windscreen /
+    by exact booleans, then bevelled; paint is a clear-coated procedural Lapis Blue metallic.
+  * Materials live in the Materials tab: Paint_LapisBlue_Metallic, Glass_Windscreen /
     Glass_Tinted_Auto, Headlight_ClearLens, TailLight_Red/Amber/Clear, Tire_Rubber,
     Rim_Silver, Chrome_Polished, Brake_Caliper_Red, Interior_Leather_Black,
     Interior_Alcantara_Charcoal, Interior_GaugeFace, etc.
@@ -303,7 +303,7 @@ def main():
     scene.render.resolution_y = cams["front34"]["res_y"]
 
     # metadata stored inside the .blend
-    scene["nfs996_title"] = "Porsche 996 Turbo (NFS5 silver widebody) - from-scratch rebuild"
+    scene["nfs996_title"] = "Porsche 996 Turbo (NFS5 widebody, Lapis Blue) - from-scratch rebuild"
     scene["nfs996_units"] = "metres; +X right, -Y front, +Z up; tyres on Z=0"
     scene["nfs996_reference_policy"] = "reference/996 LOD1 non-damaged measurements only; no OBJ/textures imported"
     scene["nfs996_brand_marks"] = "none: no crest, badge, lettering, plate text or wheel cap logo"

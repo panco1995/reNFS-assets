@@ -36,8 +36,8 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 
 | Object | Type | Parent | Material(s) | Polys | Size X×Y×Z (m) |
 |---|---|---|---|---:|---|
-| `Body_Shell` | Mesh | — | Paint_PearlWhite | 8587 | 1.921×4.750×0.836 |
-| `Canopy_RoofAndPillars` | Mesh | — | Paint_PearlWhite | 948 | 1.696×3.210×0.679 |
+| `Body_Shell` | Mesh | — | Paint_MidnightSilver_Metallic | 8587 | 1.921×4.750×0.836 |
+| `Canopy_RoofAndPillars` | Mesh | — | Paint_MidnightSilver_Metallic | 948 | 1.696×3.210×0.679 |
 
 ### 02_Glazing
 
@@ -53,7 +53,7 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 
 | Object | Type | Parent | Material(s) | Polys | Size X×Y×Z (m) |
 |---|---|---|---|---:|---|
-| `ChargePort_Flap` | Mesh | — | Paint_PearlWhite | 192 | 0.005×0.144×0.124 |
+| `ChargePort_Flap` | Mesh | — | Paint_MidnightSilver_Metallic | 192 | 0.005×0.144×0.124 |
 | `ChargePort_Seam` | Curve | — | Door_Seam | — | — |
 | `DoorHandle_L_Front` | Mesh | — | Trim_Black_Plastic | 56 | 0.001×0.170×0.038 |
 | `DoorHandle_L_Rear` | Mesh | — | Trim_Black_Plastic | 56 | 0.001×0.170×0.038 |
@@ -125,12 +125,12 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Mirror_L_Base` | Mesh | — | Trim_Black_Plastic | 54 | 0.060×0.100×0.028 |
 | `Mirror_L_Bezel` | Mesh | — | Trim_Black_Plastic | 54 | 0.070×0.014×0.076 |
 | `Mirror_L_Glass` | Mesh | — | Mirror_Glass | 26 | 0.058×0.006×0.064 |
-| `Mirror_L_Housing` | Mesh | — | Paint_PearlWhite | 98 | 0.082×0.130×0.090 |
+| `Mirror_L_Housing` | Mesh | — | Paint_MidnightSilver_Metallic | 98 | 0.082×0.130×0.090 |
 | `Mirror_L_Stalk` | Mesh | — | Trim_Black_Plastic | 20 | 0.030×0.030×0.069 |
 | `Mirror_R_Base` | Mesh | — | Trim_Black_Plastic | 54 | 0.060×0.100×0.028 |
 | `Mirror_R_Bezel` | Mesh | — | Trim_Black_Plastic | 54 | 0.070×0.014×0.076 |
 | `Mirror_R_Glass` | Mesh | — | Mirror_Glass | 26 | 0.058×0.006×0.064 |
-| `Mirror_R_Housing` | Mesh | — | Paint_PearlWhite | 98 | 0.082×0.130×0.090 |
+| `Mirror_R_Housing` | Mesh | — | Paint_MidnightSilver_Metallic | 98 | 0.082×0.130×0.090 |
 | `Mirror_R_Stalk` | Mesh | — | Trim_Black_Plastic | 20 | 0.030×0.030×0.069 |
 
 ### 07_Wheels

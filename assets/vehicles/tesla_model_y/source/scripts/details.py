@@ -231,7 +231,7 @@ def build_side_details(M, bvh):
 
     # charge port flap on the left rear quarter
     side_patch(bvh, "ChargePort_Flap", -1, 1.700, 0.900, 0.072, 0.062, 0.004,
-               M["Paint_White"], col_trim, nu=16, nv=12)["assembly"] = "trim"
+               M["Paint_Silver"], col_trim, nu=16, nv=12)["assembly"] = "trim"
     pts = []
     for i in range(33):
         a = 2 * math.pi * i / 32
@@ -275,7 +275,7 @@ def build_mirrors(M):
                           (sx * 0.962, -0.806, 1.036), 0.015, col, M["Trim_Black"], segments=18)
         arm["assembly"] = "mirrors"
         housing = make_box(f"Mirror_{side}_Housing", (0.082, 0.130, 0.090),
-                           (sx * 0.998, -0.812, 1.052), col, M["Paint_White"],
+                           (sx * 0.998, -0.812, 1.052), col, M["Paint_Silver"],
                            bevel=0.028, segs=3)
         housing["assembly"] = "mirrors"
         bezel = make_box(f"Mirror_{side}_Bezel", (0.070, 0.014, 0.076),

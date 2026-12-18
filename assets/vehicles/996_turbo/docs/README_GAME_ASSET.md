@@ -57,7 +57,7 @@
 | `03_Trim_And_Seals` | 21 | 风挡/侧窗/后窗胶条、门缝、门把手、油箱盖、机盖缝、双雨刷（5 Mesh + 16 Curve） |
 | `04_Aero_And_Vents` | 19 | 侧裙、Turbo 侧进气口、引擎盖格栅（框/网/7 片百叶） |
 | `05_Lighting` | 36 | 水滴形大灯（透明灯罩/黑底壳/双圆灯+镀铬圈/琥珀条）、侧转向灯、尾灯（侧包围+红/琥珀/倒车分段）、后反光条 |
-| `06_Mirrors` | 10 | 银色水滴形镜壳、黑色边框、镜片、支臂、底座 |
+| `06_Mirrors` | 10 | 青金石蓝水滴形镜壳、黑色边框、镜片、支臂、底座 |
 | `07_Wheels` | 60 | 集合本身 0 对象，含 4 个子集合 `Wheel_FL/FR/RL/RR`（各 14 件 + 1 Empty 父级） |
 | `08_Interior` | 98 | 仪表台、五连表（表盘/镀铬圈/刻度/指针/中心盖）、三辐方向盘、两张运动座椅、后排 2+2、中央通道/挡把/手刹、门板、车顶内衬（93 Mesh + 5 Curve） |
 | `09_Chassis_And_Undertray` | 11 | 底盘护板、侧纵梁、轮舱衬板/背板 |
@@ -138,7 +138,7 @@ Wiper_L_Arm, Wiper_L_Blade, Wiper_R_Arm, Wiper_R_Blade
 
 | 材质 | 被节点接管的输入 | 处理方式 |
 |---|---|---|
-| `Paint_Silver_Metallic` | Roughness、Normal | 断开，用标量 roughness 0.24（清漆层 Coat 1.0 保留） |
+| `Paint_LapisBlue_Metallic` | Roughness、Normal | 断开，用标量 roughness 0.24（清漆层 Coat 1.0 保留） |
 | `Trim_Black_Plastic` | Roughness、Normal | 断开，roughness 0.54 |
 | `Underbody_Plastic_Dark` | Normal | 断开 Normal，标量值本身正确 |
 | `Brake_Disc_Steel` | Roughness、Normal | 断开，roughness 0.33 |
@@ -156,7 +156,7 @@ Blender 的 Base Color 为**线性 RGB**。33 个模型材质全部为 Principle
 
 | 材质名 | Base Color (线性 RGB) | Metallic | Roughness | 其他 |
 |---|---|---:|---:|---|
-| `Paint_Silver_Metallic` | (0.560, 0.585, 0.615) | 0.55 | 0.24 | Coat 1.0，Coat Rough 0.02（银色金属漆清漆） |
+| `Paint_LapisBlue_Metallic` | (0.012, 0.038, 0.145) | 0.80 | 0.24 | Coat 1.0，Coat Rough 0.02（青金石蓝金属漆清漆） |
 | `Underbody_Plastic_Dark` | (0.012, 0.013, 0.016) | 0.0 | 0.58 | 底盘/扩散器塑料 |
 | `Trim_Black_Plastic` | (0.010, 0.011, 0.013) | 0.0 | 0.54 | 黑塑料饰条 |
 | `Intake_Dark` | (0.003, 0.003, 0.004) | 0.0 | 0.78 | 进气格栅内部/刹车孔点 |

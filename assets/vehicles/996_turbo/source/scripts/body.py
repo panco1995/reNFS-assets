@@ -119,7 +119,7 @@ def build_body_shell(M):
     faces.append(tuple(reversed(range(nr))))
     last = (nst - 1) * nr
     faces.append(tuple(range(last, last + nr)))
-    body = new_mesh("Body_Shell", verts, faces, col, M["Paint_Silver"], smooth=True,
+    body = new_mesh("Body_Shell", verts, faces, col, M["Paint_Blue"], smooth=True,
                     sharp_angle=None, recalc=True)
 
     # cockpit opening under the greenhouse so the interior is real
@@ -137,7 +137,7 @@ def build_body_shell(M):
     add_bevel(body, width=0.012, segments=3, angle=28.0, apply=True)
     shade(body, 44.0)
     body.data.materials.clear()
-    body.data.materials.append(M["Paint_Silver"])
+    body.data.materials.append(M["Paint_Blue"])
     for p in body.data.polygons:
         p.material_index = 0
     body.name = "Body_Shell"
@@ -296,7 +296,7 @@ def build_canopy(M):
             a, b = vidx[(j, i)], vidx[(j, i + 1)]
             c, d = vidx[(j + 1, i + 1)], vidx[(j + 1, i)]
             faces.append((a, b, c, d))
-    frame = new_mesh("Canopy_RoofAndPillars", verts, faces, col_body, M["Paint_Silver"],
+    frame = new_mesh("Canopy_RoofAndPillars", verts, faces, col_body, M["Paint_Blue"],
                      smooth=True, outward_hint=lambda c: Vector((c.x, 0.0, c.z - 0.70)))
 
     # dark headliner just inside the painted roof / pillars (hides the silver inner face)

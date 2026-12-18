@@ -1,4 +1,4 @@
-# Porsche 996 Turbo (NFS5 silver widebody) — Parts Manifest
+# Porsche 996 Turbo (NFS5 widebody, Lapis Blue) — Parts Manifest
 
 Built from scratch in Blender from procedural meshes and procedural PBR materials. `reference/996` was used only as a measurement reference (LOD1, non-damaged Turbo widebody shell); no OBJ/MTL/texture from the reference directory is present in the scene. **No brand logo, crest, badge or lettering is modelled anywhere** (blank hood, blank wheels, plain centre caps, no plate text).
 
@@ -38,8 +38,8 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 
 | Object | Type | Parent | Material(s) | Polys | Size X×Y×Z (m) |
 |---|---|---|---|---:|---|
-| `Body_Shell` | Mesh | — | Paint_Silver_Metallic | 8735 | 1.868×4.436×0.766 |
-| `Canopy_RoofAndPillars` | Mesh | — | Paint_Silver_Metallic | 1566 | 1.580×1.950×0.485 |
+| `Body_Shell` | Mesh | — | Paint_LapisBlue_Metallic | 8735 | 1.868×4.436×0.766 |
+| `Canopy_RoofAndPillars` | Mesh | — | Paint_LapisBlue_Metallic | 1566 | 1.580×1.950×0.485 |
 
 ### 02_Glazing
 
@@ -62,7 +62,7 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `DoorSeam_R_Bottom` | Curve | — | Door_Seam | — | — |
 | `DoorSeam_R_Front` | Curve | — | Door_Seam | — | — |
 | `DoorSeam_R_Rear` | Curve | — | Door_Seam | — | — |
-| `FuelDoor_Cap` | Mesh | — | Paint_Silver_Metallic | 140 | 0.021×0.140×0.140 |
+| `FuelDoor_Cap` | Mesh | — | Paint_LapisBlue_Metallic | 140 | 0.021×0.140×0.140 |
 | `FuelDoor_Seam` | Curve | — | Door_Seam | — | — |
 | `Hood_Seam` | Curve | — | Door_Seam | — | — |
 | `RearWindow_Trim` | Curve | — | Rubber_Trim | — | — |
@@ -91,12 +91,12 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `EngineLid_Grille_Slat_7` | Mesh | — | Trim_Black_Plastic | 60 | 0.729×0.026×0.004 |
 | `SideIntake_L_Frame` | Mesh | — | Trim_Black_Plastic | 112 | 0.018×0.230×0.190 |
 | `SideIntake_L_Mesh` | Mesh | — | Intake_Dark | 112 | 0.014×0.190×0.150 |
-| `SideIntake_L_Vane_1` | Mesh | — | Paint_Silver_Metallic | 36 | 0.007×0.180×0.020 |
-| `SideIntake_L_Vane_2` | Mesh | — | Paint_Silver_Metallic | 36 | 0.006×0.180×0.020 |
+| `SideIntake_L_Vane_1` | Mesh | — | Paint_LapisBlue_Metallic | 36 | 0.007×0.180×0.020 |
+| `SideIntake_L_Vane_2` | Mesh | — | Paint_LapisBlue_Metallic | 36 | 0.006×0.180×0.020 |
 | `SideIntake_R_Frame` | Mesh | — | Trim_Black_Plastic | 112 | 0.018×0.230×0.190 |
 | `SideIntake_R_Mesh` | Mesh | — | Intake_Dark | 112 | 0.014×0.190×0.150 |
-| `SideIntake_R_Vane_1` | Mesh | — | Paint_Silver_Metallic | 36 | 0.007×0.180×0.020 |
-| `SideIntake_R_Vane_2` | Mesh | — | Paint_Silver_Metallic | 36 | 0.006×0.180×0.020 |
+| `SideIntake_R_Vane_1` | Mesh | — | Paint_LapisBlue_Metallic | 36 | 0.007×0.180×0.020 |
+| `SideIntake_R_Vane_2` | Mesh | — | Paint_LapisBlue_Metallic | 36 | 0.006×0.180×0.020 |
 | `SideSkirt_L` | Mesh | — | Trim_Black_Plastic | 156 | 0.215×1.680×0.090 |
 | `SideSkirt_R` | Mesh | — | Trim_Black_Plastic | 156 | 0.215×1.680×0.090 |
 
@@ -148,12 +148,12 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Mirror_L_Base` | Mesh | — | Trim_Black_Plastic | 54 | 0.060×0.105×0.026 |
 | `Mirror_L_Bezel` | Mesh | — | Trim_Black_Plastic | 336 | 0.074×0.012×0.094 |
 | `Mirror_L_Glass` | Mesh | — | Mirror_Glass | 336 | 0.062×0.008×0.080 |
-| `Mirror_L_Housing` | Mesh | — | Paint_Silver_Metallic | 648 | 0.092×0.190×0.120 |
+| `Mirror_L_Housing` | Mesh | — | Paint_LapisBlue_Metallic | 648 | 0.092×0.190×0.120 |
 | `Mirror_L_Stalk` | Mesh | — | Trim_Black_Plastic | 20 | 0.030×0.030×0.056 |
 | `Mirror_R_Base` | Mesh | — | Trim_Black_Plastic | 54 | 0.060×0.105×0.026 |
 | `Mirror_R_Bezel` | Mesh | — | Trim_Black_Plastic | 336 | 0.074×0.012×0.094 |
 | `Mirror_R_Glass` | Mesh | — | Mirror_Glass | 336 | 0.062×0.008×0.080 |
-| `Mirror_R_Housing` | Mesh | — | Paint_Silver_Metallic | 648 | 0.092×0.190×0.120 |
+| `Mirror_R_Housing` | Mesh | — | Paint_LapisBlue_Metallic | 648 | 0.092×0.190×0.120 |
 | `Mirror_R_Stalk` | Mesh | — | Trim_Black_Plastic | 20 | 0.030×0.030×0.056 |
 
 ### 07_Wheels
@@ -357,13 +357,13 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 
 | Object | Type | Parent | Material(s) | Polys | Size X×Y×Z (m) |
 |---|---|---|---|---:|---|
-| `RearWing_Blade` | Mesh | — | Paint_Silver_Metallic | 58 | 0.452×0.052×1.004 |
-| `RearWing_Endplate_L` | Mesh | — | Paint_Silver_Metallic | 64 | 0.424×0.076×0.016 |
-| `RearWing_Endplate_R` | Mesh | — | Paint_Silver_Metallic | 64 | 0.424×0.076×0.016 |
+| `RearWing_Blade` | Mesh | — | Paint_LapisBlue_Metallic | 58 | 0.452×0.052×1.004 |
+| `RearWing_Endplate_L` | Mesh | — | Paint_LapisBlue_Metallic | 64 | 0.424×0.076×0.016 |
+| `RearWing_Endplate_R` | Mesh | — | Paint_LapisBlue_Metallic | 64 | 0.424×0.076×0.016 |
 | `RearWing_Foot_L` | Mesh | — | Trim_Black_Plastic | 54 | 0.080×0.150×0.016 |
 | `RearWing_Foot_R` | Mesh | — | Trim_Black_Plastic | 54 | 0.080×0.150×0.016 |
-| `RearWing_Upright_L` | Mesh | — | Paint_Silver_Metallic | 46 | 0.183×0.045×0.040 |
-| `RearWing_Upright_R` | Mesh | — | Paint_Silver_Metallic | 46 | 0.183×0.045×0.040 |
+| `RearWing_Upright_L` | Mesh | — | Paint_LapisBlue_Metallic | 46 | 0.183×0.045×0.040 |
+| `RearWing_Upright_R` | Mesh | — | Paint_LapisBlue_Metallic | 46 | 0.183×0.045×0.040 |
 
 ### 12_Front_Bumper_And_Lip
 

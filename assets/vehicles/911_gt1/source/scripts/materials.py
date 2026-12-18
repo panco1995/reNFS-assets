@@ -118,12 +118,11 @@ def _anodized_red(name="Anodized_Red"):
 
 def build_materials():
     M = {}
-    M["Paint_White"] = _mat("Paint_White", base=(0.80, 0.81, 0.825), metallic=0.05,
-                            roughness=0.20, coat=1.0, coat_rough=0.02, specular=0.55,
-                            noise_rough=0.015, bump_scale=380, bump_strength=0.015,
-                            viewport=(0.92, 0.93, 0.94, 1))
-    M["Paint_White_Matte"] = _mat("Paint_White_Matte", base=(0.74, 0.75, 0.76),
-                                  metallic=0.0, roughness=0.42, coat=0.25)
+    # --- exterior paint: Porsche Speed Yellow, clear coated ------------------
+    M["Paint_Yellow"] = _mat("Paint_SpeedYellow", base=(0.66, 0.38, 0.004), metallic=0.06,
+                             roughness=0.20, coat=1.0, coat_rough=0.02, specular=0.55,
+                             noise_rough=0.015, bump_scale=380, bump_strength=0.015,
+                             viewport=(0.95, 0.72, 0.06, 1))
     M["Carbon_Weave"] = _carbon("Carbon_Weave")
     M["Carbon_Matte"] = _mat("Carbon_Matte", base=(0.012, 0.013, 0.016), metallic=0.0,
                              roughness=0.58, coat=0.0, specular=0.12, bump_scale=150, bump_strength=0.08,

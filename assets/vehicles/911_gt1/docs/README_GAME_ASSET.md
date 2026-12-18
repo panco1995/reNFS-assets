@@ -57,7 +57,7 @@
 | `03_Trim_And_Seals` | 14 | 窗框/机盖饰条、门缝、门把手、油箱盖、天线 |
 | `04_Aero_And_Vents` | 44 | 车顶进气罩、引擎盖散热板、翼子板百叶、侧进气、侧裙、引擎盖百叶 |
 | `05_Lighting` | 32 | 圆形大灯组、尾灯组（红/琥珀灯罩、LED 条、中央雨灯） |
-| `06_Mirrors` | 8 | 白色后视镜壳、镜片、边框、支臂 |
+| `06_Mirrors` | 8 | 速度黄后视镜壳、镜片、边框、支臂 |
 | `07_Wheels` | 60 | 集合本身 0 对象，含 4 个子集合 `Wheel_FL/FR/RL/RR`（各 14 件 + 1 Empty 父级） |
 | `08_Interior` | 58 | 仪表台、双圆表、方向盘、桶椅、红色饰条、黄色安全带、防滚架、踏板、中央通道、地板 |
 | `09_Chassis_And_Undertray` | 11 | 底盘护板、侧纵梁、轮舱衬板/背板 |
@@ -130,7 +130,7 @@ Interior_RollBar_HarnessBar, Interior_RollBar_Brace_L/R
 | 材质 | 被节点接管的输入 | 处理方式 |
 |---|---|---|
 | `Carbon_Weave` | Base Color、Normal | **必须**断开并写入深色底值；最好烘焙碳纤维斜纹 |
-| `Paint_White` | Roughness、Normal | 断开，用标量 roughness 0.20 |
+| `Paint_SpeedYellow` | Roughness、Normal | 断开，用标量 roughness 0.20 |
 | `Trim_Black_Plastic` | Roughness、Normal | 断开，roughness 0.54 |
 | `Brake_Disc_Steel` | Roughness、Normal | 断开，roughness 0.33 |
 | `Carbon_Matte`、`Tire_Rubber`、`Metal_Dark`、`Interior_Leather_Black`、`Interior_Alcantara_Charcoal` | Normal（噪声凹凸） | 断开 Normal 即可，标量值本身正确 |
@@ -147,7 +147,7 @@ Blender 的 Base Color 为**线性 RGB**。本表覆盖 21 个主要外观材质
 
 | 材质名 | Base Color (线性 RGB) | Metallic | Roughness | 其他 |
 |---|---|---:|---:|---|
-| `Paint_White` | (0.80, 0.81, 0.825) | 0.05 | 0.20 | Coat 1.0，Coat Rough 0.02（清漆亮白） |
+| `Paint_SpeedYellow` | (0.66, 0.38, 0.004) | 0.06 | 0.20 | Coat 1.0，Coat Rough 0.02（速度黄清漆） |
 | `Carbon_Weave` | 棋盘 #0B0C0F ↔ #1A1B1F 平均≈(0.010, 0.011, 0.014) | 0.0 | 0.62 | 原为 45° 斜纹棋盘（scale 95），Specular 0.105 |
 | `Carbon_Matte` | (0.012, 0.013, 0.016) | 0.0 | 0.58 | |
 | `Trim_Black_Plastic` | (0.010, 0.011, 0.013) | 0.0 | 0.54 | |

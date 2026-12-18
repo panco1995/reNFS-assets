@@ -222,7 +222,7 @@ def build_mirrors(M):
         # white teardrop shell
         mtx = Matrix.Translation(hc) @ Matrix.Rotation(deg(-sx * 7.0), 4, "Z") @ \
               Matrix.Diagonal((0.079, 0.058, 0.047, 1.0))
-        hs = make_uv_sphere(f"Mirror_{side}_Housing", (1, 1, 1), mtx, col, M["Paint_White"],
+        hs = make_uv_sphere(f"Mirror_{side}_Housing", (1, 1, 1), mtx, col, M["Paint_Yellow"],
                             segments=40, rings=20)
         hs["assembly"] = "mirrors"
         # mirror glass (faces rearwards, tilted slightly outward)
@@ -259,7 +259,7 @@ def build_mirrors(M):
         faces.append(tuple(range(ns)))
         last = (len(stations) - 1) * ns
         faces.append(tuple(reversed(range(last, last + ns))))
-        st = new_mesh(f"Mirror_{side}_Stalk", verts, faces, col, M["Paint_White"],
+        st = new_mesh(f"Mirror_{side}_Stalk", verts, faces, col, M["Paint_Yellow"],
                       smooth=True, recalc=True)
         add_bevel(st, width=0.006, segments=2, angle=35.0)
         shade(st, 48.0)
