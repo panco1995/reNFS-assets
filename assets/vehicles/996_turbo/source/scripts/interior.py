@@ -78,7 +78,7 @@ def _gauge_ticks(F, rad, col, mat, n=10):
         base = len(verts)
         for rr, ww in ((r0, -w), (r0, w), (r1, w), (r1, -w)):
             p = er * rr + et * ww
-            verts.append(F @ Vector((p.x, p.y, 0.010)))
+            verts.append(Vector((p.x, p.y, 0.010)))
         faces.append((base, base + 1, base + 2, base + 3))
     return new_mesh("_ticks", verts, faces, col, mat, smooth=False)
 
@@ -101,14 +101,16 @@ def build_dashboard_and_cluster(M):
                               Matrix.Translation((0.0, -0.735, 0.772)), col,
                               M["Alcantara_Charcoal"], segments=40, rings=16))
 
-    # instrument binnacle (driver side, left)
+    # instrument binnacle (driver side, left) — hood shell behind the dials:
+    # its front surface stays behind the gauge planes and it sits low enough
+    # for the cluster to be visible above/through the steering-wheel opening.
     gx = 0.365
     asm(make_uv_sphere("Interior_Instrument_Binnacle", (0.275, 0.080, 0.082),
-                       Matrix.Translation((gx, -0.575, 0.795)), col,
+                       Matrix.Translation((gx, -0.585, 0.720)), col,
                        M["Alcantara_Charcoal"], segments=40, rings=16))
 
     n = Vector((0.0, 0.96, 0.28)).normalized()
-    F = frame_matrix((gx, -0.532, 0.795), n, x_hint=(1, 0, 0))
+    F = frame_matrix((gx, -0.495, 0.720), n, x_hint=(1, 0, 0))
     dials = [("Tach", 0.000, 0.047, 40.0), ("Speedo", 0.101, 0.042, 120.0),
              ("OilPressure", -0.101, 0.042, -60.0), ("Temp", 0.176, 0.033, 150.0),
              ("Fuel", -0.176, 0.033, -30.0)]
@@ -175,16 +177,17 @@ def build_steering_wheel(M):
     R = 0.172
     asm(make_torus("Interior_SteeringWheel_Rim", R, 0.019, F, col, M["Leather_Black"]))
 
+    # frame local +Y is down, so the bottom spoke uses +0.092 (6 o'clock)
     for tag, off, size in (("L", (0.090, 0.0), (0.130, 0.032, 0.020)),
                            ("R", (-0.090, 0.0), (0.130, 0.032, 0.020)),
-                           ("Bottom", (0.0, -0.092), (0.032, 0.120, 0.020))):
+                           ("Bottom", (0.0, 0.092), (0.032, 0.120, 0.020))):
         sp = make_box(f"Interior_SteeringWheel_Spoke_{tag}", size, (0, 0, 0), col,
                       M["Interior_Plastic"], bevel=0.008, segs=2)
         sp.matrix_world = F @ Matrix.Translation((off[0], off[1], -0.004))
         asm(sp)
     for tag, off, size in (("L", (0.090, 0.0), (0.110, 0.014, 0.007)),
                            ("R", (-0.090, 0.0), (0.110, 0.014, 0.007)),
-                           ("Bottom", (0.0, -0.092), (0.014, 0.100, 0.007))):
+                           ("Bottom", (0.0, 0.092), (0.014, 0.100, 0.007))):
         ins = make_box(f"Interior_SteeringWheel_SpokeInsert_{tag}", size, (0, 0, 0), col,
                        M["Interior_Silver"], bevel=0.003, segs=1)
         ins.matrix_world = F @ Matrix.Translation((off[0], off[1], 0.007))

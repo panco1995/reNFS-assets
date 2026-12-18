@@ -15,7 +15,7 @@
 | `README.md` | 资产目录总览（一页索引） |
 | `source/Porsche_996_Turbo.blend` | 主工程（Blender 5.3 制作）。含完整模型、程序化 PBR 材质、影棚 `STUDIO`、4 个相机 |
 | `source/scripts/` | 全部建模脚本（可重新生成整个工程，见第 11 节） |
-| `renders/01_front_three_quarter.png` … `04_top_plan.png` | 4 张验证渲染（Cycles，96 samples） |
+| `renders/01_front_three_quarter.png` … `05_interior_driver_view.png` | 5 张验证渲染（4 张外观 + 1 张驾驶员视角，Cycles，96 samples，1600×1000） |
 | `renders/00_contact_sheet.jpg` | 四视图联系表（3200×1676） |
 | `docs/PARTS_MANIFEST.md` / `docs/parts_manifest.csv` | 逐对象零件清单（名称、类型、父级、材质、面数、尺寸） |
 | `docs/README_GAME_ASSET.md` | 本文件（游戏导出/入引擎说明） |
