@@ -447,12 +447,15 @@ def build_rear(M, bvh):
 
 def build_chassis(M):
     col = COL["chassis"]
-    floor = make_box("Chassis_Undertray", (1.74, 3.92, 0.016), (0.0, -0.02, 0.090),
+    # The undertray sits 20 mm lower than before: with the cabin floor pan
+    # raised (see interior.py FLOOR_DZ) the panel would otherwise cut through
+    # the carpet and the seat rails.
+    floor = make_box("Chassis_Undertray", (1.74, 3.92, 0.016), (0.0, -0.02, 0.070),
                      col, M["Carbon_Matte"], bevel=0.008, segs=2)
     floor["assembly"] = "chassis"
     for sx, side in ((1, "L"), (-1, "R")):
         rail = make_box(f"Chassis_SideRail_{side}", (0.055, 2.66, 0.070),
-                        (sx * 0.715, 0.00, 0.122), col, M["Carbon_Matte"],
+                        (sx * 0.715, 0.00, 0.102), col, M["Carbon_Matte"],
                         bevel=0.010, segs=2)
         rail["assembly"] = "chassis"
 

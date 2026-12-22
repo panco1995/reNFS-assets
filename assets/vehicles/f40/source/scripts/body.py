@@ -47,19 +47,27 @@ _BZF = [r[4] for r in BODY_TABLE]
 _BZB = [r[5] for r in BODY_TABLE]
 
 # (y, half-width, base z, roof/top z)
+#
+# The roof line is raised 105 mm at the crown (tapered to nothing at the
+# windscreen base and at the tail): the reference driver (Dr_170) only fits
+# under the original 1.124 m roof with the seat on the floor pan, and that
+# puts the cabin floor *below* the chassis undertray - the underbody panel
+# then cuts through the carpet.  Raising the greenhouse lets the seat, the
+# floor pan and the console go back up to a sane height (see interior.py
+# SEAT_DZ / FLOOR_DZ), exactly like the GT1 greenhouse raise.
 CANOPY_TABLE = [
     (-0.760, 0.540, 0.778, 0.790),
     (-0.680, 0.590, 0.790, 0.815),
-    (-0.560, 0.632, 0.802, 0.862),
-    (-0.400, 0.672, 0.814, 0.938),
-    (-0.240, 0.698, 0.824, 1.005),
-    (-0.060, 0.712, 0.832, 1.065),
-    (0.120, 0.714, 0.838, 1.104),
-    (0.280, 0.706, 0.844, 1.122),
-    (0.440, 0.692, 0.848, 1.116),
-    (0.600, 0.668, 0.850, 1.086),
-    (0.760, 0.635, 0.850, 1.030),
-    (0.900, 0.598, 0.848, 0.955),
+    (-0.560, 0.632, 0.802, 0.894),
+    (-0.400, 0.672, 0.814, 0.990),
+    (-0.240, 0.698, 0.824, 1.076),
+    (-0.060, 0.712, 0.832, 1.150),
+    (0.120, 0.714, 0.838, 1.202),
+    (0.280, 0.706, 0.844, 1.227),
+    (0.440, 0.692, 0.848, 1.216),
+    (0.600, 0.668, 0.850, 1.176),
+    (0.760, 0.635, 0.850, 1.104),
+    (0.900, 0.598, 0.848, 1.000),
     (0.990, 0.570, 0.846, 0.905),
 ]
 _CY = [r[0] for r in CANOPY_TABLE]

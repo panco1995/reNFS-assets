@@ -4,8 +4,8 @@ Built from scratch in Blender from procedural meshes and procedural PBR material
 
 ## Overall check
 
-- Overall bounding box (model only, including mirrors and wing): **1.978 m (W) × 4.440 m (L) × 1.122 m (H)** (published F40 1.972 × 4.358 × 1.124 m)
-- X range: -0.9892 … 0.9892 m; Y range: -2.2200 … 2.2200 m (front = −Y); Z range: 0.0000 … 1.1220 m (tyres on Z = 0)
+- Overall bounding box (model only, including mirrors and wing): **1.978 m (W) × 4.440 m (L) × 1.227 m (H)** (published F40 1.972 × 4.358 × 1.124 m)
+- X range: -0.9892 … 0.9892 m; Y range: -2.2200 … 2.2200 m (front = −Y); Z range: 0.0000 … 1.2270 m (tyres on Z = 0)
 - Wheelbase: 2.450 m (front axle Y = −1.230 m, rear axle Y = +1.220 m); tyre R = 0.322 m front / 0.333 m rear; front 235 mm / rear 335 mm wide; wheel centres X = ±0.7955 m (front, track 1.591 m) and ±0.8030 m (rear, track 1.606 m).
 - Object totals in `Ferrari_F40`: **297 parts** (29 CURVE, 4 EMPTY, 268 MESH), **145,666 triangles** after modifiers.
 
@@ -39,16 +39,16 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | Object | Type | Parent | Material(s) | Polys | Size X×Y×Z (m) |
 |---|---|---|---|---:|---|
 | `Body_Shell` | Mesh | — | Paint_RossoCorsa | 8461 | 1.972×4.358×0.777 |
-| `Canopy_RoofAndPillars` | Mesh | — | Paint_RossoCorsa | 1508 | 1.428×1.750×0.344 |
+| `Canopy_RoofAndPillars` | Mesh | — | Paint_RossoCorsa | 1508 | 1.428×1.750×0.449 |
 
 ### 02_Glazing
 
 | Object | Type | Parent | Material(s) | Polys | Size X×Y×Z (m) |
 |---|---|---|---|---:|---|
-| `RearWindow_Glass` | Mesh | — | Glass_Tinted_Auto | 572 | 1.162×0.406×0.181 |
-| `SideWindow_L_Glass` | Mesh | — | Glass_Tinted_Auto | 312 | 0.226×1.083×0.266 |
-| `SideWindow_R_Glass` | Mesh | — | Glass_Tinted_Auto | 312 | 0.226×1.083×0.266 |
-| `Windshield_Glass` | Mesh | — | Glass_Windscreen | 832 | 1.148×0.652×0.270 |
+| `RearWindow_Glass` | Mesh | — | Glass_Tinted_Auto | 572 | 1.163×0.406×0.245 |
+| `SideWindow_L_Glass` | Mesh | — | Glass_Tinted_Auto | 312 | 0.226×1.083×0.348 |
+| `SideWindow_R_Glass` | Mesh | — | Glass_Tinted_Auto | 312 | 0.226×1.083×0.348 |
+| `Windshield_Glass` | Mesh | — | Glass_Windscreen | 832 | 1.148×0.652×0.352 |
 
 ### 03_Trim_And_Seals
 
@@ -235,7 +235,7 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 
 | Object | Type | Parent | Material(s) | Polys | Size X×Y×Z (m) |
 |---|---|---|---|---:|---|
-| `Canopy_Headliner` | Mesh | — | Interior_Alcantara_Charcoal | 1508 | 1.404×1.750×0.344 |
+| `Canopy_Headliner` | Mesh | — | Interior_Alcantara_Charcoal | 1508 | 1.404×1.750×0.449 |
 | `Interior_AuxGauge_Boost_Bezel` | Curve | — | Chrome_Polished | — | — |
 | `Interior_AuxGauge_Boost_Face` | Mesh | — | Interior_GaugeFace | 202 | 0.060×0.060×0.008 |
 | `Interior_AuxGauge_Boost_Hub` | Mesh | — | Chrome_Polished | 18 | 0.013×0.013×0.010 |
@@ -251,7 +251,7 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Interior_AuxGauge_Temp_Hub` | Mesh | — | Chrome_Polished | 18 | 0.013×0.013×0.010 |
 | `Interior_AuxGauge_Temp_Needle` | Mesh | — | Interior_GaugeNeedle | 6 | 0.004×0.025×0.002 |
 | `Interior_AuxGauge_Temp_Ticks` | Mesh | — | Interior_Trim_Silver | 10 | 0.056×0.048×0.000 |
-| `Interior_Bulkhead_Trim` | Mesh | — | Interior_Alcantara_Charcoal | 26 | 1.180×0.030×0.721 |
+| `Interior_Bulkhead_Trim` | Mesh | — | Interior_Alcantara_Charcoal | 26 | 1.180×0.030×0.640 |
 | `Interior_CenterConsole` | Mesh | — | Interior_Plastic_Dark | 54 | 0.180×0.560×0.190 |
 | `Interior_CenterStack` | Mesh | — | Interior_Plastic_Dark | 54 | 0.240×0.075×0.300 |
 | `Interior_Climate_Knob_1` | Mesh | — | Interior_Trim_Silver | 122 | 0.032×0.020×0.032 |
@@ -288,7 +288,7 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Interior_Handbrake_Button` | Mesh | — | Chrome_Polished | 16 | 0.016×0.020×0.016 |
 | `Interior_HeadUnit` | Mesh | — | Underbody_Plastic_Dark | 26 | 0.170×0.018×0.070 |
 | `Interior_Instrument_Binnacle` | Mesh | — | Interior_Alcantara_Charcoal | 640 | 0.500×0.144×0.140 |
-| `Interior_Rear_Bulkhead` | Mesh | — | Interior_Carpet | 26 | 1.260×0.050×0.816 |
+| `Interior_Rear_Bulkhead` | Mesh | — | Interior_Carpet | 26 | 1.260×0.050×0.735 |
 | `Interior_Seat_L_Backrest` | Mesh | — | Interior_Leather_Black | 98 | 0.420×0.105×0.741 |
 | `Interior_Seat_L_Bolster_Back_L` | Mesh | — | Interior_Leather_Black | 54 | 0.065×0.130×0.642 |
 | `Interior_Seat_L_Bolster_Back_R` | Mesh | — | Interior_Leather_Black | 54 | 0.065×0.130×0.642 |

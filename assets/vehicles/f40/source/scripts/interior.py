@@ -15,10 +15,18 @@ from lib import (COL, deg, clamp, lerp, new_mesh, add_bevel, shade, make_box,
 # until the reference driver (shared/scripts/ergonomics.py, Dr_170 with a
 # low-profile helmet) reaches the 9:30 / 2:30 rim grips with 4 cm of arm
 # margin and keeps 3 cm of headroom.
+#
+# The greenhouse is raised 105 mm (see body.py CANOPY_TABLE) so the seat can
+# sit higher: with the original roof the seat had to go all the way down to
+# the floor pan, which put the cabin floor *below* the chassis undertray -
+# the underbody panel then cut through the carpet and the rails.  With the
+# raised roof the floor pan is back above the undertray, the seat carries the
+# driver at a sane height, and the steering wheel moves back towards the
+# driver so the arm reach stays the same.
 # Values solved with shared/scripts/solve_cockpit_fit.py against this .blend.
-SEAT_DY = -0.218
-SEAT_DZ = -0.184
-FLOOR_DZ = -0.165
+SEAT_DY = -0.093
+SEAT_DZ = -0.070
+FLOOR_DZ = -0.084
 FLOOR_TOP = 0.199 + FLOOR_DZ   # carpet top surface after the shift
 
 # Seat frame, solved with shared/scripts/solve_seat_frame.py against this .blend.
@@ -204,7 +212,10 @@ def build_steering_wheel(M):
         o["assembly"] = "interior"
         return o
 
-    wc = Vector((0.330, -0.360, 0.650))
+    # Steering wheel hub: moved 125 mm back towards the driver, because the
+    # seat sits 125 mm higher and the arm reach would otherwise grow by the
+    # same amount (the column is longer in exchange).
+    wc = Vector((0.330, -0.235, 0.650))
     nsw = Vector((0.0, 0.90, 0.42)).normalized()
     F = frame_matrix(wc, nsw, x_hint=(1, 0, 0))
     R = 0.168
