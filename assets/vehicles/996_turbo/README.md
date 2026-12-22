@@ -30,6 +30,27 @@
 | `docs/PARTS_MANIFEST.md` / `docs/parts_manifest.csv` | 逐对象零件清单 |
 | `exports/` | 游戏导出产物（FBX / GLB / 贴图），初始为空，可随时重新生成 |
 
+## 座舱人体工学（P0 修正 · 2026-12-22）
+
+驾驶位按参考驾驶者（`shared/scripts/ergonomics.py` 的 Dr_170 + 低矮车用短盔）解算后调整：
+
+| 项 | 值 |
+|---|---|
+| 座椅偏移 | `SEAT_DY = -0.203` / `SEAT_DZ = -0.027`（定义在 `source/scripts/interior.py`） |
+| 连带改动 | 无（仅座椅总成位移） |
+| 修正后肩→腕 | 0.567 m（臂长硬上限 0.60，设计目标 ≤ 0.58） |
+| 修正后头盔净空 | 0.030 m（要求 ≥ 0.03，F40 取物理极限 0.015） |
+| 座椅框架 | 靠背高 0.610 → 0.741 m，靠背上沿高出参考驾驶者肩线 0.100 m，头枕中心落在头心下方 0.020 m（`SEAT_BACK_CZ / SEAT_BACK_H / SEAT_HEAD_OFFSET`） |
+| 座舱视角渲染 | `shared/scripts/render_cockpit.py`（相机按驾驶者眼位自动定位，俯角 12°、水平 FOV 90°） |
+
+改动只影响车内：整车尺寸、三角面数、导出规格均未变；`renders/05_interior_driver_view.png` 已用上述脚本重渲。
+
+```bash
+# 座舱驾驶者视角渲染
+/Applications/Blender.app/Contents/MacOS/Blender -b --python ../../../shared/scripts/render_cockpit.py -- --car 996_turbo
+```
+
+
 ## 常用命令
 
 完整重建（约 52 s，含 4 张渲染）：

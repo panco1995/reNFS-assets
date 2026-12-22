@@ -29,15 +29,15 @@
 |---|---|
 | 单位 | 1 Blender unit = 1 米（场景已设 Metric / Scale 1.0） |
 | 朝向 | **+X = 车左（L），−X = 车右（R），−Y = 车头，+Z = 上**（Blender 标准正面朝 −Y） |
-| 总尺寸（宽 × 长 × 高） | **2.071 × 4.883 × 1.074 m**（含后视镜/天线；车体本身宽约 2.06 m；参考包围盒 2.071 × 4.883 × 1.075 m，高度差 1 mm） |
-| 包围盒 | X −1.0355 … +1.0355；Y −2.4410 … +2.4415；Z 0.0000 … +1.0740 |
+| 总尺寸（宽 × 长 × 高） | **2.071 × 4.883 × 1.271 m**（含后视镜/天线；车体本身宽约 2.06 m；**温室已抬高 0.25 m 以容纳驾驶员**，比 NFS5 参考包围盒高 0.196 m） |
+| 包围盒 | X −1.0355 … +1.0355；Y −2.4410 … +2.4415；Z 0.0000 … +1.2714 |
 | 原点 | 世界 (0, 0, 0)，位于车长中部、**地面 Z = 0**；四轮已落地 |
 | 轴距 | 2.625 m（前轴 Y = −1.280，后轴 Y = +1.345） |
 | 轮心坐标（世界系） | `Wheel_FL_Root (+0.845, −1.280, 0.331)`、`Wheel_FR_Root (−0.845, −1.280, 0.331)`、`Wheel_RL_Root (+0.848, +1.345, 0.340)`、`Wheel_RR_Root (−0.848, +1.345, 0.340)` |
 | 轮胎 | 前：R 0.331 m，宽 0.275 m；后：R 0.340 m，宽 0.315 m（光头赛胎） |
 | 轮距 | 轮心距 前 1.690 / 后 1.696 m；胎壁外缘 前 1.965 / 后 2.011 m |
-| 网格对象 | 270 个 MESH（72,490 顶点 / 66,813 面 / **136,728 三角面**） |
-| 曲线对象 | 16 个 CURVE（饰条、门缝、灯圈、防滚架等），转网格后合计 **146,396 三角面** |
+| 网格对象 | 270 个 MESH（**136,760 三角面**） |
+| 曲线对象 | 16 个 CURVE（饰条、门缝、灯圈、防滚架等），转网格后合计 **146,428 三角面** |
 | 空物体 | 4 个（`Wheel_xx_Root`，轮组枢轴） |
 | 材质 | 35 个模型材质（全部 Principled BSDF，无外部贴图/无图片依赖；另 1 个 `Studio_Cyclorama` 属于影棚） |
 | 修改器 | 0（布尔/倒角均已应用，导出无需再应用修改器） |
@@ -175,9 +175,9 @@ Blender 的 Base Color 为**线性 RGB**。本表覆盖 21 个主要外观材质
 
 ## 7. 导出步骤（已实测）
 
-环境：Blender 5.3.1 / macOS Apple M4。实测 FBX 4.22 MB（脚本用 `FBX_SCALE_ALL`，入引擎后若尺寸差 100 倍改用 `FBX_SCALE_UNITS`）、GLB 4.68 MB，全程约 1.2 s。
+环境：Blender 5.3.1 / macOS Apple M4。实测 FBX 4.03 MB（脚本用 `FBX_SCALE_ALL`，入引擎后若尺寸差 100 倍改用 `FBX_SCALE_UNITS`）、GLB 4.46 MB，全程约 2.1 s。
 
-导出后实测统计：286 个网格、**146,396 三角面**（Blender 侧与 GLB 三角化后一致）、35 个材质、290 个 GLB 节点、4 个 `Wheel_xx_Root` 层级保留、4 个 BLEND 透明材质（`Indicator_Amber`、`Headlight_ClearLens`、`Glass_Tinted_Auto`、`Glass_Windscreen`），glTF 导出 0 警告。
+导出后实测统计：286 个网格、**146,428 三角面**（Blender 侧与 GLB 三角化后一致）、35 个材质、290 个 GLB 节点、4 个 `Wheel_xx_Root` 层级保留、4 个 BLEND 透明材质（`Indicator_Amber`、`Headlight_ClearLens`、`Glass_Tinted_Auto`、`Glass_Windscreen`），glTF 导出 0 警告。
 
 > 轮舱背板 `WheelWell_Back_*` 为单面三角扇（材质默认双面渲染 `use_backface_culling = False`），不再生成反向重复三角形——重复面曾导致 glTF 导出报 "Mesh WheelWell_Back_* is not valid"（每轮多 44 个三角面，四轮共 176 个）。
 
@@ -186,7 +186,7 @@ Blender 的 Base Color 为**线性 RGB**。本表覆盖 21 个主要外观材质
 2. 删除 `STUDIO` 集合全部对象；把 16 个 Curve 转 Mesh；全选模型对象 `Ctrl+A ▸ Rotation & Scale`。
 3. 需要贴图则先展 UV（5.4）；处理程序化材质（5.5）。
 4. 导出 FBX：`Selected Objects`，Forward `−Z`、Up `Y`，`Apply Scalings: FBX Units Scale`，`Object Types: Empty + Mesh`，`Path Mode: Auto`。这样 Blender 的 **−Y 车头**对应 FBX 的 +Z（Unity 前向），到引擎里核对一次朝向即可。若引擎导入后尺寸差 100 倍或朝向不对，改 `Apply Scalings` 为 `FBX All` / 检查导入器的单位换算与轴向设置。
-5. 导出 glTF：`Format: glTF Binary (.glb)`，勾选 `+Y Up`，材质 `Export`。GLB 下透明材质自动为 BLEND，四个 `Wheel_xx_Root` 层级保留（已实测 290 节点 / 286 网格 / 146,396 三角面 / 35 材质 / 0 警告）。
+5. 导出 glTF：`Format: glTF Binary (.glb)`，勾选 `+Y Up`，材质 `Export`。GLB 下透明材质自动为 BLEND，四个 `Wheel_xx_Root` 层级保留（已实测 290 节点 / 286 网格 / 146,428 三角面 / 35 材质 / 0 警告）。
 
 ### 7.2 可直接复用的脚本（写入 `scripts/export_game_asset.py` 后运行）
 
@@ -269,8 +269,8 @@ print("exported to", OUT)
 
 | 引擎 | 推荐格式 | 尺寸与朝向 | 材质注意 | 轮组 |
 |---|---|---|---|---|
-| **Unity** | FBX | 1 unit = 1 m，Scale 1。FBX 按 −Z Forward / Y Up 导出时车头对应 +Z；若导入后车头不在 +Z，在 Model Inspector 里调 Rotation 或用 `Bake Axis Conversion`。Target 约 2.07 × 4.88 × 1.08 m | 从 FBX 提取材质后改 URP/HDRP Lit：车漆开 Clear Coat，玻璃改 Transparent（alpha 0.64/0.72），尾灯/大灯用 Emission | 4 个 `Wheel_xx_Root` 作为子 Transform 保留；碰撞用 WheelCollider + 半径 0.331/0.340 |
-| **Unreal 5** | FBX | 导入时开 `Convert Scene`，米→厘米，模型约 **207 × 488 × 108 cm**；车头方向以导入结果为准，需要时绕 Z 旋转对齐 +X（或勾 `Force Front XAxis`） | 玻璃改 Translucent + 高 Specular；车漆用 Clear Coat 着色模型；尾灯/大灯 Emissive 接灯光函数 | 静态网格可拆成车身 + 4 轮；蓝图里用轮心位置驱动 |
+| **Unity** | FBX | 1 unit = 1 m，Scale 1。FBX 按 −Z Forward / Y Up 导出时车头对应 +Z；若导入后车头不在 +Z，在 Model Inspector 里调 Rotation 或用 `Bake Axis Conversion`。Target 约 2.07 × 4.88 × 1.27 m | 从 FBX 提取材质后改 URP/HDRP Lit：车漆开 Clear Coat，玻璃改 Transparent（alpha 0.64/0.72），尾灯/大灯用 Emission | 4 个 `Wheel_xx_Root` 作为子 Transform 保留；碰撞用 WheelCollider + 半径 0.331/0.340 |
+| **Unreal 5** | FBX | 导入时开 `Convert Scene`，米→厘米，模型约 **207 × 488 × 127 cm**；车头方向以导入结果为准，需要时绕 Z 旋转对齐 +X（或勾 `Force Front XAxis`） | 玻璃改 Translucent + 高 Specular；车漆用 Clear Coat 着色模型；尾灯/大灯 Emissive 接灯光函数 | 静态网格可拆成车身 + 4 轮；蓝图里用轮心位置驱动 |
 | **Godot 4** | **GLB 优先** | glTF 1 unit = 1 m，+Y Up；Blender 的 −Y 车头在 glTF 中为 **+Z**，Godot 车辆脚本常用 −Z 为前，可给模型根节点加 Y 轴 180° 旋转 | StandardMaterial3D：透明材质自动为 Alpha 混合；清漆可用 Clearcoat；Emissive 直接可用 | 节点名 `Wheel_xx_Root` 保留，可直接 `get_node` 取用 |
 
 通用建议：无论哪个引擎，导入后先核对三个数——总长约 4.88 m、车高约 1.07 m、轮心高度约 0.33–0.34 m；不对就检查导入缩放/单位换算，而不是改模型本身。
@@ -285,14 +285,14 @@ print("exported to", OUT)
    - `Interior`：`08_Interior`（座舱视角/破坏时可单独控制）
    - `Glass`：`02_Glazing`（可单独控制透明度/破碎）
    - `Lights`：`05_Lighting` 里的灯罩与发光件（刹车灯、转向灯需独立材质槽）
-2. **LOD 建议**（当前 146k 三角面适合英雄车/展厅）：
-   - LOD0：146k（现状）
+2. **LOD 建议**（当前 146.4k 三角面适合英雄车/展厅）：
+   - LOD0：146.4k（现状）
    - LOD1 ≈ 40–60k：四轮先在 Wheel 资产层减面（每轮 16k → 3–4k），`Body_Shell`（16.7k）保持，内饰减半
    - LOD2 ≈ 12–20k：去掉内饰与看不见的底盘/刹车内件（刹车盘、钻孔点、卡钳内侧、轮辋内筒）
    - LOD3 ≈ 3–5k：仅外观轮廓 + 烘焙法线；远景用公告板
    - **隐藏面优先删**：轮毂轴内侧、轮辋内筒 `RimBarrel_Back`、刹车盘背侧、内饰地毯下表面
 3. **材质合并**：35 个材质对单台英雄车没问题；同屏多车时建议合并为 6–8 个共享组（车漆 / 碳纤维 / 黑塑料 / 金属 / 玻璃 / 灯 / 内饰 / 轮组）。
-4. **碰撞体**：不要用 270 个零件直接做碰撞。建议车身一个凸包或盒体（约 2.0 × 4.86 × 1.0 m，略收窄），四轮用圆柱/胶囊（前 R 0.331 × W 0.275，后 R 0.340 × W 0.315），其余忽略。
+4. **碰撞体**：不要用 270 个零件直接做碰撞。建议车身一个凸包或盒体（约 2.0 × 4.86 × 1.25 m，略收窄），四轮用圆柱/胶囊（前 R 0.331 × W 0.275，后 R 0.340 × W 0.315），其余忽略。
 5. **可动件接口**：
    - 车轮：`Wheel_xx_Root` 绕局部 X 自转；前轮转向另建 Steering 节点绕 Z。
    - 卡钳：先按第 4 节从轮组子树拆到车身/悬架节点，再启用车轮自转。
@@ -316,7 +316,7 @@ print("exported to", OUT)
 - [ ] 所有对象 Rotation & Scale 已应用（Location 保留，轮心不偏移）
 - [ ] 需要贴图时已生成 UV（当前 0 层）
 - [ ] `Carbon_Weave` 等 9 个材质已断开程序化连线或已烘焙
-- [ ] 导入后核对：长 ≈ 4.88、宽 ≈ 2.07、高 ≈ 1.08（或 UE 的 cm 值）；轮心高 ≈ 0.331 / 0.340；轮距 1.690 / 1.696
+- [ ] 导入后核对：长 ≈ 4.88、宽 ≈ 2.07、高 ≈ 1.27（或 UE 的 cm 值）；轮心高 ≈ 0.331 / 0.340；轮距 1.690 / 1.696
 - [ ] 玻璃/灯罩材质在引擎中设为透明模式
 - [ ] 若启用轮子自转，`BrakeCaliper` 已从旋转子树移出
 
@@ -336,3 +336,26 @@ GT1_STAGE=full GT1_RENDER=1 GT1_SAMPLES=96 \
 产物落点：`.blend` → `source/`；渲染 → `renders/`；清单 → `docs/`；调试预览 → `preview/`（不进仓库）。只用 `GT1_STAGE=full`（不设 `GT1_RENDER=1`）可在约 1 s 内只重建 `.blend` 与清单。
 
 参考使用边界：建模阶段曾用 `reference/gt1` 做 LOD1 非 damaged 网格的轮廓/比例/轮心尺寸测量，未导入参考 OBJ/MTL/贴图；未读取 `reference/996`。参考数据已移出仓库（重建不依赖它），`.blend` 无外部链接依赖，可直接拷贝到其他机器打开。
+
+---
+
+## 12. 驾驶位（车内驾驶员）几何基准（2026-12-22 更新）
+
+GT1 原本是 NFS5 风格化赛车（整车高 1.074 m、温室净高 0.33 m），坐垫面到顶棚只有 0.629 m，戴盔驾驶者需要 0.90 m —— 任何成人驾驶者都坐不进去。**已决定抬高温室，GT1 同样放驾驶员。**
+
+驾驶位按参考驾驶者（`shared/scripts/ergonomics.py` 的 Dr_170 + 低矮车用短盔）解算后调整，装车放角色时以此为准：
+
+| 项 | 值 |
+|---|---|
+| 温室改造 | `body.py` 的 `CANOPY_TABLE` 顶棚整体抬高 0.25 m（冠线峰值 0.996 → 1.246）；挡风玻璃根部与车尾不变 |
+| 顶置风道 | `build_roof_scoop` 改为相对顶棚构建（`canopy_params()` 冠线高度 + 偏移），温室再改高度也不会脱座；进气口与两片导流片按开口尺寸重做 |
+| 座椅偏移 | `SEAT_DY = −0.257` / `SEAT_DZ = −0.077`（`source/scripts/interior.py`）；地板托盘 `FLOOR_DZ = −0.040` |
+| 连带改动 | 防滚架主环与安全带横杆按参考驾驶者肩线重定位；安全带肩带改从横杆过肩接到腰带扣 |
+| 驾驶位 H 点（坐垫面上方 0.08 m） | 车辆世界坐标，见 `shared/scripts/dump_cockpit_table.py` 输出 |
+| 肩→腕（轮缘 9:30 / 2:30 握点） | 0.539 / 0.540 m（上限 0.60，目标 ≤ 0.58） |
+| 头盔顶→顶棚净空 | **0.036 m**（要求 ≥ 0.03） |
+| 座椅框架 | 靠背高 0.620 → 0.742 m，靠背上沿高出参考驾驶者肩线 0.100 m，头枕中心落在头心下方 0.020 m |
+| 整车高 | 1.074 → **1.271 m**（比 NFS5 参考 1.075 高 0.196 m，比真实 911 GT1 的 1.16 m 高 0.111 m） |
+| 座舱相机（驾驶者眼位） | `shared/scripts/render_cockpit.py`：俯角 12°、水平 FOV 90°、1600×1000 |
+
+1.271 m 是当前车身比例下的物理下限：坐垫面离地板托盘只剩 0.157 m，再低就贴地，而驾驶者头顶需要坐垫面上方 0.93 m。

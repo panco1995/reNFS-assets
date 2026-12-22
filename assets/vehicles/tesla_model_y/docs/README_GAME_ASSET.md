@@ -350,3 +350,20 @@ MY_STAGE=full MY_RENDER=1 MY_SAMPLES=96 \
 产物落点：`.blend` → `source/`；渲染 → `renders/`；清单 → `docs/`；调试预览 → `preview/`（不进仓库）。只用 `MY_STAGE=full`（不设 `MY_RENDER=1`）可在约 1.5 s 内只重建 `.blend` 与清单。
 
 参考使用边界：本车没有原模型参考套件，仅用公开 Model Y 尺寸/轴距/轮距/轮胎规格校准比例，未导入任何参考 OBJ/MTL/贴图。`.blend` 无外部链接依赖，可直接拷贝到其他机器打开。
+
+## 12. 驾驶位（车内驾驶员）几何基准（2026-12-22 更新）
+
+驾驶位按参考驾驶者（`shared/scripts/ergonomics.py` 的 Dr_170 + 低矮车用短盔）解算后调整，装车放角色时以此为准：
+
+| 项 | 值 |
+|---|---|
+| 座椅偏移 | `SEAT_DY = −0.200` / `SEAT_DZ = 0.000`（`source/scripts/interior.py`） |
+| 连带改动 | 轭式方向盘后移 0.183 m、转向柱加长 |
+| 驾驶位 H 点（坐垫面上方 0.08 m） | 车辆世界坐标，见 `shared/scripts/dump_cockpit_table.py` 输出 |
+| 肩→腕（轮缘 9:30 / 2:30 握点） | 0.566 m（上限 0.60，目标 ≤ 0.58） |
+| 头盔顶→顶棚净空 | 0.106 m（F40 取物理极限 0.015） |
+| 座椅框架 | 靠背高 0.620 → 0.737 m，靠背上沿高出参考驾驶者肩线 0.100 m，头枕中心落在头心下方 0.020 m（`SEAT_BACK_CZ / SEAT_BACK_H / SEAT_HEAD_OFFSET`） |
+| 座舱相机（驾驶者眼位） | `shared/scripts/render_cockpit.py`：俯角 12°、水平 FOV 90°、1600×1000 |
+
+整车尺寸、三角面数与导出规格未受此次调整影响。
+
