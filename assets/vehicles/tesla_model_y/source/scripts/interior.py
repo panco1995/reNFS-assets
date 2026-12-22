@@ -11,6 +11,23 @@ from mathutils import Vector, Matrix
 from lib import (COL, deg, clamp, lerp, new_mesh, add_bevel, shade, make_box,
                  make_cylinder, make_uv_sphere, polyline_curve, frame_matrix)
 
+# Driver ergonomics: the front seats are shifted forward and the yoke is moved
+# back toward the driver so that the reference driver
+# (shared/scripts/ergonomics.py, Dr_170 with a low-profile helmet) reaches the
+# 9:30 / 2:30 rim grips with 4 cm of arm margin and keeps 3 cm of headroom.
+# Values solved with shared/scripts/solve_cockpit_fit.py against this .blend.
+SEAT_DY = -0.200
+SEAT_DZ = 0.000
+WHEEL_DY = 0.183          # yoke moved rearward; the column grows with it
+
+# Seat frame, solved with shared/scripts/solve_seat_frame.py against this .blend.
+# Cushion surface 0.542 -> shoulder 1.144 -> head centre 1.364 (build frame).
+# The backrest reaches 0.10 above the shoulder girdle, the headrest centre sits
+# 0.02 below the head centre.
+SEAT_BACK_CZ = 0.873       # backrest centre, build frame
+SEAT_BACK_H = 0.737        # backrest box height (tilt included)
+SEAT_HEAD_OFFSET = 0.508   # headrest offset along the tilted backrest axis
+
 
 def make_torus(name, R, r, matrix, col, mat, seg_major=56, seg_minor=14):
     verts, faces = [], []
@@ -53,17 +70,17 @@ def build_seat(M, x, tag):
                      (x + s * 0.200, 0.000, 0.492), col, M["Leather_Black"],
                      bevel=0.030, segs=2, rot=(deg(-4.0), 0, 0)))
 
-    bc = Vector((x, 0.235, 0.800))
-    asm(make_box(f"Interior_Seat_{tag}_Backrest", (0.440, 0.115, 0.620), bc,
+    bc = Vector((x, 0.235, SEAT_BACK_CZ))
+    asm(make_box(f"Interior_Seat_{tag}_Backrest", (0.440, 0.115, SEAT_BACK_H), bc,
                  col, M["Leather_Black"], bevel=0.040, segs=3, rot=(tilt, 0, 0)))
-    asm(make_box(f"Interior_Seat_{tag}_Insert_Back", (0.200, 0.120, 0.460), bc,
+    asm(make_box(f"Interior_Seat_{tag}_Insert_Back", (0.200, 0.120, 0.547), bc,
                  col, M["Alcantara_Charcoal"], bevel=0.028, segs=2, rot=(tilt, 0, 0)))
     for s, sd in ((1, "L"), (-1, "R")):
-        asm(make_box(f"Interior_Seat_{tag}_Bolster_Back_{sd}", (0.070, 0.140, 0.540),
-                     (x + s * 0.200, 0.235, 0.800), col, M["Leather_Black"],
+        asm(make_box(f"Interior_Seat_{tag}_Bolster_Back_{sd}", (0.070, 0.140, 0.642),
+                     (x + s * 0.200, 0.235, SEAT_BACK_CZ), col, M["Leather_Black"],
                      bevel=0.030, segs=2, rot=(tilt, 0, 0)))
 
-    hb = bc + Matrix.Rotation(tilt, 3, "X") @ Vector((0, 0, 0.335))
+    hb = bc + Matrix.Rotation(tilt, 3, "X") @ Vector((0, 0, SEAT_HEAD_OFFSET))
     asm(make_box(f"Interior_Seat_{tag}_Headrest", (0.260, 0.120, 0.160),
                  (x, hb.y, hb.z), col, M["Leather_Black"], bevel=0.040, segs=3,
                  rot=(tilt, 0, 0)))
@@ -136,7 +153,7 @@ def build_steering_wheel(M):
         o["assembly"] = "interior"
         return o
 
-    wc = Vector((0.370, -0.560, 1.000))
+    wc = Vector((0.370, -0.560 + WHEEL_DY, 1.000))
     nsw = Vector((0.0, 0.94, 0.34)).normalized()
     F = frame_matrix(wc, nsw, x_hint=(1, 0, 0))
     R = 0.185
@@ -166,9 +183,10 @@ def build_steering_wheel(M):
                        (0, 0, 0), col, M["Interior_Plastic"], bevel=0.006, segs=2)
         btn.matrix_world = F @ Matrix.Translation((sx * 0.092, 0.0, 0.006))
         asm(btn)
-    colm = make_cylinder("Interior_Steering_Column", 0.028, 0.260, (0, 0, 0), col,
+    col_len = 0.260 + WHEEL_DY
+    colm = make_cylinder("Interior_Steering_Column", 0.028, col_len, (0, 0, 0), col,
                          M["Interior_Plastic"], axis="Z", segments=20)
-    colm.matrix_world = F @ Matrix.Translation((0, 0, -0.145))
+    colm.matrix_world = F @ Matrix.Translation((0, 0, -(col_len * 0.5 + 0.015)))
     asm(colm)
     # left / right column stalks (gear + indicator)
     for sx, tag in ((-1, "R"), (1, "L")):
@@ -243,12 +261,22 @@ def build_door_cards(M):
         pull["assembly"] = "interior"
 
 
+def build_shifted_seat(M, x, tag):
+    """Build a front seat and move it to the ergonomically solved position."""
+    before = set(bpy.data.objects)
+    build_seat(M, x, tag)
+    T = Matrix.Translation((0.0, SEAT_DY, SEAT_DZ))
+    for o in bpy.data.objects:
+        if o not in before:
+            o.matrix_world = T @ o.matrix_world
+
+
 def build_all(M):
     build_dashboard_and_screen(M)
     build_steering_wheel(M)
     build_console_and_floor(M)
-    build_seat(M, 0.370, "L")
-    build_seat(M, -0.370, "R")
+    build_shifted_seat(M, 0.370, "L")
+    build_shifted_seat(M, -0.370, "R")
     build_rear_seats(M)
     build_cargo(M)
     build_door_cards(M)

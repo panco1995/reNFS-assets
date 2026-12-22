@@ -5,6 +5,24 @@ from mathutils import Vector, Matrix
 from lib import (COL, deg, clamp, lerp, new_mesh, add_bevel, shade, make_box, make_cylinder,
                  make_uv_sphere, polyline_curve, frame_matrix, add_bevel)
 
+# Driver ergonomics: the GT1 greenhouse is raised (see body.py CANOPY_TABLE) and
+# the front seats are moved forward / down so that the reference driver
+# (shared/scripts/ergonomics.py, Dr_170 with a low-profile helmet) reaches the
+# 9:30 / 2:30 rim grips and keeps headroom under the new roof.
+# Values solved with shared/scripts/solve_cockpit_fit.py against this .blend.
+SEAT_DY = -0.257
+SEAT_DZ = -0.077
+FLOOR_DZ = -0.040
+
+# Seat frame, solved with shared/scripts/solve_seat_frame.py against this .blend.
+# Cushion surface 0.347 -> shoulder 0.951 -> head centre 1.171 (build frame).
+# The backrest reaches 0.10 above the shoulder girdle, the headrest centre sits
+# 0.02 below the head centre.
+SEAT_BACK_CZ = 0.679       # backrest centre, build frame
+SEAT_BACK_H = 0.742        # backrest box height (tilt included)
+SEAT_HEAD_OFFSET = 0.507   # headrest offset along the tilted backrest axis
+HARNESS_BAR_Z = 0.951      # shoulder height: the shoulder straps land here
+
 
 def make_torus(name, R, r, matrix, col, mat, seg_major=56, seg_minor=14):
     verts, faces = [], []
@@ -54,30 +72,35 @@ def build_seat(M, x, tag):
                        (x + s * 0.203, -0.24, 0.305), col, M["Alcantara_Charcoal"],
                        bevel=0.028, segs=2, rot=(deg(-4.0), 0, 0))
         bol["assembly"] = "interior"
-    # backrest + headrest
-    bc = Vector((x, 0.020, 0.600))
-    back = make_box(f"Interior_Seat_{tag}_Backrest", (0.42, 0.100, 0.620), (x, 0.020, 0.600),
+    # backrest + headrest (sized from the reference driver, see SEAT_BACK_*)
+    bc = Vector((x, 0.020, SEAT_BACK_CZ))
+    back = make_box(f"Interior_Seat_{tag}_Backrest", (0.42, 0.100, SEAT_BACK_H), (x, 0.020, SEAT_BACK_CZ),
                     col, M["Alcantara_Charcoal"], bevel=0.038, segs=3, rot=(tilt, 0, 0))
     back["assembly"] = "interior"
-    acc2 = make_box(f"Interior_Seat_{tag}_Accent_Back", (0.145, 0.104, 0.48), (x, 0.020, 0.600),
+    acc2 = make_box(f"Interior_Seat_{tag}_Accent_Back", (0.145, 0.104, 0.574), (x, 0.020, SEAT_BACK_CZ),
                     col, M["Accent_Red"], bevel=0.030, segs=2, rot=(tilt, 0, 0))
     acc2["assembly"] = "interior"
     for s, sd in ((1, "L"), (-1, "R")):
-        bol = make_box(f"Interior_Seat_{tag}_Bolster_Back_{sd}", (0.060, 0.125, 0.545),
-                       (x + s * 0.203, 0.020, 0.600), col, M["Alcantara_Charcoal"],
+        bol = make_box(f"Interior_Seat_{tag}_Bolster_Back_{sd}", (0.060, 0.125, 0.652),
+                       (x + s * 0.203, 0.020, SEAT_BACK_CZ), col, M["Alcantara_Charcoal"],
                        bevel=0.028, segs=2, rot=(tilt, 0, 0))
         bol["assembly"] = "interior"
-    hb = bc + Matrix.Rotation(tilt, 3, "X") @ Vector((0, 0, 0.345))
+    hb = bc + Matrix.Rotation(tilt, 3, "X") @ Vector((0, 0, SEAT_HEAD_OFFSET))
     head = make_box(f"Interior_Seat_{tag}_Headrest", (0.255, 0.092, 0.135),
                     (x, hb.y, hb.z), col, M["Alcantara_Charcoal"], bevel=0.034, segs=3,
                     rot=(tilt, 0, 0))
     head["assembly"] = "interior"
-    # yellow racing harness: shoulder straps + lap straps
-    R = Matrix.Rotation(tilt, 4, "X")
+    # yellow racing harness: shoulder straps + lap straps.  The shoulder
+    # straps run from the harness bar (shoulder height) over the shoulder and
+    # down to the lap anchor, so they are aimed at both ends.
     for s, sd in ((1, "L"), (-1, "R")):
-        mat_b = Matrix.Translation((x, 0.020, 0.600)) @ R @ \
-                Matrix.Translation((s * 0.073, -0.0545, 0.005))
-        st = make_box(f"Interior_Seat_{tag}_Harness_Shoulder_{sd}", (0.043, 0.008, 0.455),
+        top = Vector((s * 0.073, 0.075, HARNESS_BAR_Z))          # harness bar
+        bot = Vector((s * 0.073, -0.236, 0.336))                 # lap anchor
+        mid = (top + bot) * 0.5
+        d = top - bot
+        pitch = math.atan2(d.y, d.z)
+        mat_b = Matrix.Translation((x, mid.y, mid.z)) @ Matrix.Rotation(pitch, 4, "X")
+        st = make_box(f"Interior_Seat_{tag}_Harness_Shoulder_{sd}", (0.043, 0.008, d.length),
                       (0, 0, 0), col, M["Harness_Yellow"], bevel=0.003, segs=1)
         st.matrix_world = mat_b
         st["assembly"] = "interior"
@@ -176,23 +199,25 @@ def build_dashboard_and_wheel(M):
 
 def build_cage_and_floor(M):
     col = COL["interior"]
-    hoop = [(-0.56, 0.33, 0.15), (-0.56, 0.33, 0.56), (-0.515, 0.33, 0.76),
-            (-0.36, 0.33, 0.895), (0.0, 0.33, 0.925), (0.36, 0.33, 0.895),
-            (0.515, 0.33, 0.76), (0.56, 0.33, 0.56), (0.56, 0.33, 0.15)]
+    hoop = [(-0.56, 0.06, 0.14), (-0.56, 0.06, 0.62), (-0.515, 0.06, 0.92),
+            (-0.36, 0.06, 1.065), (0.0, 0.06, 1.09), (0.36, 0.06, 1.065),
+            (0.515, 0.06, 0.92), (0.56, 0.06, 0.62), (0.56, 0.06, 0.14)]
     b1 = polyline_curve("Interior_RollBar_MainHoop", hoop, 0.019, col, M["Metal_Dark"],
                         cyclic=False, bevel_res=3)
     b1["assembly"] = "interior"
-    bar = polyline_curve("Interior_RollBar_HarnessBar", [(-0.55, 0.345, 0.70), (0.55, 0.345, 0.70)],
+    bar = polyline_curve("Interior_RollBar_HarnessBar",
+                         [(-0.55, 0.075, HARNESS_BAR_Z), (0.55, 0.075, HARNESS_BAR_Z)],
                          0.017, col, M["Metal_Dark"], cyclic=False, bevel_res=3)
     bar["assembly"] = "interior"
     # diagonal rear braces dropping to the rear deck area
     for sx, sd in ((1, "L"), (-1, "R")):
         diag = polyline_curve(f"Interior_RollBar_Brace_{sd}",
-                              [(sx * 0.50, 0.35, 0.80), (sx * 0.46, 0.62, 0.82),
+                              [(sx * 0.50, 0.08, 0.95), (sx * 0.46, 0.62, 0.90),
                                (sx * 0.44, 0.90, 0.80)], 0.016, col, M["Metal_Dark"],
                               cyclic=False, bevel_res=3)
         diag["assembly"] = "interior"
-    tray = make_box("Interior_Floor_Tray", (1.24, 1.72, 0.030), (0.0, -0.30, 0.150),
+    tray = make_box("Interior_Floor_Tray", (1.24, 1.72, 0.030),
+                    (0.0, -0.30, 0.150 + FLOOR_DZ),
                     col, M["Carbon_Matte"], bevel=0.012, segs=1)
     tray["assembly"] = "interior"
     tunnel = make_box("Interior_Transmission_Tunnel", (0.24, 1.35, 0.14), (0.0, -0.25, 0.220),
@@ -200,8 +225,18 @@ def build_cage_and_floor(M):
     tunnel["assembly"] = "interior"
 
 
+def build_shifted_seat(M, x, tag):
+    """Build a front seat and move it to the ergonomically solved position."""
+    before = set(bpy.data.objects)
+    build_seat(M, x, tag)
+    T = Matrix.Translation((0.0, SEAT_DY, SEAT_DZ))
+    for o in bpy.data.objects:
+        if o not in before:
+            o.matrix_world = T @ o.matrix_world
+
+
 def build_all(M):
     build_dashboard_and_wheel(M)
-    build_seat(M, 0.30, "L")
-    build_seat(M, -0.30, "R")
+    build_shifted_seat(M, 0.30, "L")
+    build_shifted_seat(M, -0.30, "R")
     build_cage_and_floor(M)

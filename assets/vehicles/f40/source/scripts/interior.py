@@ -10,6 +10,25 @@ from mathutils import Vector, Matrix
 from lib import (COL, deg, clamp, lerp, new_mesh, add_bevel, shade, make_box,
                  make_cylinder, make_uv_sphere, polyline_curve, frame_matrix)
 
+# Driver ergonomics: the F40 cockpit is the tightest of the five cars, so the
+# floor pan, the console and the front seats are all lowered / moved forward
+# until the reference driver (shared/scripts/ergonomics.py, Dr_170 with a
+# low-profile helmet) reaches the 9:30 / 2:30 rim grips with 4 cm of arm
+# margin and keeps 3 cm of headroom.
+# Values solved with shared/scripts/solve_cockpit_fit.py against this .blend.
+SEAT_DY = -0.218
+SEAT_DZ = -0.184
+FLOOR_DZ = -0.165
+FLOOR_TOP = 0.199 + FLOOR_DZ   # carpet top surface after the shift
+
+# Seat frame, solved with shared/scripts/solve_seat_frame.py against this .blend.
+# Cushion surface 0.349 -> shoulder 0.955 -> head centre 1.175 (build frame).
+# The backrest reaches 0.10 above the shoulder girdle, the headrest centre sits
+# 0.02 below the head centre.
+SEAT_BACK_CZ = 0.682       # backrest centre, build frame
+SEAT_BACK_H = 0.741        # backrest box height (tilt included)
+SEAT_HEAD_OFFSET = 0.506   # headrest offset along the tilted backrest axis
+
 
 def make_torus(name, R, r, matrix, col, mat, seg_major=56, seg_minor=14):
     verts, faces = [], []
@@ -53,17 +72,17 @@ def build_seat(M, x, tag):
                      (x + s * 0.195, 0.020, 0.308), col, M["Leather_Black"],
                      bevel=0.028, segs=2, rot=(deg(-5.0), 0, 0)))
 
-    bc = Vector((x, 0.240, 0.570))
-    asm(make_box(f"Interior_Seat_{tag}_Backrest", (0.420, 0.105, 0.600), bc,
+    bc = Vector((x, 0.240, SEAT_BACK_CZ))
+    asm(make_box(f"Interior_Seat_{tag}_Backrest", (0.420, 0.105, SEAT_BACK_H), bc,
                  col, M["Leather_Black"], bevel=0.038, segs=3, rot=(tilt, 0, 0)))
-    asm(make_box(f"Interior_Seat_{tag}_Insert_Back", (0.190, 0.110, 0.440), bc,
+    asm(make_box(f"Interior_Seat_{tag}_Insert_Back", (0.190, 0.110, 0.544), bc,
                  col, M["Alcantara_Charcoal"], bevel=0.026, segs=2, rot=(tilt, 0, 0)))
     for s, sd in ((1, "L"), (-1, "R")):
-        asm(make_box(f"Interior_Seat_{tag}_Bolster_Back_{sd}", (0.065, 0.130, 0.520),
-                     (x + s * 0.195, 0.240, 0.570), col, M["Leather_Black"],
+        asm(make_box(f"Interior_Seat_{tag}_Bolster_Back_{sd}", (0.065, 0.130, 0.642),
+                     (x + s * 0.195, 0.240, SEAT_BACK_CZ), col, M["Leather_Black"],
                      bevel=0.028, segs=2, rot=(tilt, 0, 0)))
 
-    hb = bc + Matrix.Rotation(tilt, 3, "X") @ Vector((0, 0, 0.300))
+    hb = bc + Matrix.Rotation(tilt, 3, "X") @ Vector((0, 0, SEAT_HEAD_OFFSET))
     asm(make_box(f"Interior_Seat_{tag}_Headrest", (0.250, 0.110, 0.130),
                  (x, hb.y, hb.z), col, M["Leather_Black"], bevel=0.036, segs=3,
                  rot=(tilt, 0, 0)))
@@ -260,38 +279,63 @@ def build_rear_bulkhead(M):
         return o
 
     # fixed firewall / bulkhead behind the two seats (engine bay beyond)
-    asm(make_box("Interior_Rear_Bulkhead", (1.260, 0.050, 0.700), (0.0, 0.645, 0.500),
+    bh_h = 0.850 - FLOOR_TOP
+    asm(make_box("Interior_Rear_Bulkhead", (1.260, 0.050, bh_h),
+                 (0.0, 0.645, (0.850 + FLOOR_TOP) * 0.5),
                  col, M["Interior_Carpet"], bevel=0.012, segs=1))
-    asm(make_box("Interior_Bulkhead_Trim", (1.180, 0.030, 0.400), (0.0, 0.616, 0.555),
+    tr_h = 0.755 - FLOOR_TOP
+    asm(make_box("Interior_Bulkhead_Trim", (1.180, 0.030, tr_h),
+                 (0.0, 0.616, (0.755 + FLOOR_TOP) * 0.5),
                  col, M["Alcantara_Charcoal"], bevel=0.012, segs=1))
 
 
 def build_door_cards(M):
     col = COL["interior"]
     for sx, side in ((1, "L"), (-1, "R")):
-        card = make_box(f"Interior_DoorCard_{side}", (0.028, 0.900, 0.460),
-                        (sx * 0.622, -0.055, 0.500), col, M["Interior_Plastic"],
-                        bevel=0.015, segs=2)
+        card_h = (0.730 + FLOOR_DZ) - FLOOR_TOP
+        card = make_box(f"Interior_DoorCard_{side}", (0.028, 0.900, card_h),
+                        (sx * 0.622, -0.055, ((0.730 + FLOOR_DZ) + FLOOR_TOP) * 0.5),
+                        col, M["Interior_Plastic"], bevel=0.015, segs=2)
         card["assembly"] = "interior"
         arm = make_box(f"Interior_DoorArmrest_{side}", (0.060, 0.360, 0.050),
-                       (sx * 0.590, -0.020, 0.590), col, M["Leather_Black"],
+                       (sx * 0.590, -0.020, 0.590 + FLOOR_DZ), col, M["Leather_Black"],
                        bevel=0.018, segs=2)
         arm["assembly"] = "interior"
         pull = make_box(f"Interior_DoorPull_{side}", (0.020, 0.110, 0.022),
-                        (sx * 0.582, -0.220, 0.672), col, M["Interior_Silver"],
+                        (sx * 0.582, -0.220, 0.672 + FLOOR_DZ), col, M["Interior_Silver"],
                         bevel=0.006, segs=1)
         pull["assembly"] = "interior"
         cap = make_box(f"Interior_DoorCap_{side}", (0.030, 0.900, 0.045),
-                       (sx * 0.622, -0.055, 0.752), col, M["Alcantara_Charcoal"],
+                       (sx * 0.622, -0.055, 0.752 + FLOOR_DZ), col, M["Alcantara_Charcoal"],
                        bevel=0.012, segs=1)
         cap["assembly"] = "interior"
+
+
+def build_shifted_seat(M, x, tag):
+    """Build a front seat and move it to the ergonomically solved position."""
+    before = set(bpy.data.objects)
+    build_seat(M, x, tag)
+    T = Matrix.Translation((0.0, SEAT_DY, SEAT_DZ))
+    for o in bpy.data.objects:
+        if o not in before:
+            o.matrix_world = T @ o.matrix_world
+
+
+def build_lowered_floor(M):
+    """Build the floor pan, tunnel and console at the solved (lower) level."""
+    before = set(bpy.data.objects)
+    build_console_and_floor(M)
+    T = Matrix.Translation((0.0, 0.0, FLOOR_DZ))
+    for o in bpy.data.objects:
+        if o not in before:
+            o.matrix_world = T @ o.matrix_world
 
 
 def build_all(M):
     build_dashboard_and_cluster(M)
     build_steering_wheel(M)
-    build_console_and_floor(M)
-    build_seat(M, 0.330, "L")
-    build_seat(M, -0.330, "R")
+    build_lowered_floor(M)
+    build_shifted_seat(M, 0.330, "L")
+    build_shifted_seat(M, -0.330, "R")
     build_rear_bulkhead(M)
     build_door_cards(M)

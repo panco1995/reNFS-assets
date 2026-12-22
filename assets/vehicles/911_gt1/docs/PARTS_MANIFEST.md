@@ -4,10 +4,10 @@ Built from scratch in Blender from procedural meshes and procedural PBR material
 
 ## Overall check
 
-- Overall bounding box (model only, including mirrors and antenna): **2.071 m (W) × 4.883 m (L) × 1.074 m (H)** (target 2.07 × 4.86 × 1.07 m)
-- X range: -1.0355 … 1.0355 m; Y range: -2.4410 … 2.4415 m (front = −Y); Z range: 0.0000 … 1.0740 m (tyres on Z = 0)
+- Overall bounding box (model only, including mirrors and antenna): **2.071 m (W) × 4.883 m (L) × 1.271 m (H)** (target 2.07 × 4.86 × 1.07 m)
+- X range: -1.0355 … 1.0355 m; Y range: -2.4410 … 2.4415 m (front = −Y); Z range: 0.0000 … 1.2714 m (tyres on Z = 0)
 - Wheelbase: 2.625 m (front axle Y = −1.280 m, rear axle Y = +1.345 m); front tyre R = 0.331 m / 275 mm wide, rear tyre R = 0.340 m / 315 mm wide; outer sidewall track: front 1.965 m, rear 2.011 m.
-- Object totals in `GT1_Porsche_911`: **286 parts** (16 CURVE, 4 EMPTY, 270 MESH), **136,728 triangles** after modifiers.
+- Object totals in `GT1_Porsche_911`: **286 parts** (16 CURVE, 4 EMPTY, 270 MESH), **136,760 triangles** after modifiers.
 
 ## Collections
 
@@ -16,7 +16,7 @@ Built from scratch in Blender from procedural meshes and procedural PBR material
 | 01_Body_Shell | 2 | 2 | 0 | 0 | 0 | 20,864 |
 | 02_Glazing | 4 | 4 | 0 | 0 | 0 | 3,240 |
 | 03_Trim_And_Seals | 14 | 8 | 6 | 0 | 0 | 1,032 |
-| 04_Aero_And_Vents | 44 | 44 | 0 | 0 | 0 | 7,052 |
+| 04_Aero_And_Vents | 44 | 44 | 0 | 0 | 0 | 7,084 |
 | 05_Lighting | 32 | 28 | 4 | 0 | 0 | 13,144 |
 | 06_Mirrors | 8 | 8 | 0 | 0 | 0 | 4,956 |
 | 07_Wheels | 60 | 56 | 0 | 0 | 4 | 65,360 |
@@ -26,7 +26,7 @@ Built from scratch in Blender from procedural meshes and procedural PBR material
 | 11_Rear_Wing | 15 | 15 | 0 | 0 | 0 | 2,196 |
 | 12_Front_Splitter_And_Intakes | 19 | 19 | 0 | 0 | 0 | 2,960 |
 | 13_Rear_Diffuser | 13 | 13 | 0 | 0 | 0 | 1,208 |
-| **Total** | **290** | **270** | **16** | **0** | **4** | **136,728** |
+| **Total** | **290** | **270** | **16** | **0** | **4** | **136,760** |
 
 ### Wheel assemblies (independent, parented to `Wheel_xx_Root` empties)
 
@@ -39,16 +39,16 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | Object | Type | Parent | Material(s) | Polys | Size X×Y×Z (m) |
 |---|---|---|---|---:|---|
 | `Body_Shell` | Mesh | — | Paint_SpeedYellow | 7814 | 2.064×4.850×0.756 |
-| `Canopy_RoofAndPillars` | Mesh | — | Paint_SpeedYellow | 2074 | 1.268×2.640×0.364 |
+| `Canopy_RoofAndPillars` | Mesh | — | Paint_SpeedYellow | 2074 | 1.268×2.640×0.614 |
 
 ### 02_Glazing
 
 | Object | Type | Parent | Material(s) | Polys | Size X×Y×Z (m) |
 |---|---|---|---|---:|---|
-| `SideWindow_L_Glass` | Mesh | — | Glass_Tinted_Auto | 312 | 0.146×1.014×0.214 |
-| `SideWindow_R_Glass` | Mesh | — | Glass_Tinted_Auto | 312 | 0.146×1.014×0.214 |
-| `Windshield_Glass` | Mesh | — | Glass_Windscreen | 900 | 1.080×0.888×0.294 |
-| `Windshield_Sunstrip` | Mesh | — | Banner_Black_Vinyl | 96 | 1.089×0.201×0.153 |
+| `SideWindow_L_Glass` | Mesh | — | Glass_Tinted_Auto | 312 | 0.145×1.014×0.369 |
+| `SideWindow_R_Glass` | Mesh | — | Glass_Tinted_Auto | 312 | 0.145×1.014×0.369 |
+| `Windshield_Glass` | Mesh | — | Glass_Windscreen | 900 | 1.082×0.888×0.550 |
+| `Windshield_Sunstrip` | Mesh | — | Banner_Black_Vinyl | 96 | 1.092×0.206×0.294 |
 
 ### 03_Trim_And_Seals
 
@@ -73,14 +73,14 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 
 | Object | Type | Parent | Material(s) | Polys | Size X×Y×Z (m) |
 |---|---|---|---|---:|---|
-| `EngineCover_LouverPanel` | Mesh | — | Carbon_Weave | 528 | 0.898×0.571×0.134 |
-| `EngineCover_Louver_01` | Mesh | — | Carbon_Matte | 32 | 0.768×0.048×0.056 |
-| `EngineCover_Louver_02` | Mesh | — | Carbon_Matte | 32 | 0.750×0.048×0.053 |
-| `EngineCover_Louver_03` | Mesh | — | Carbon_Matte | 32 | 0.729×0.048×0.049 |
-| `EngineCover_Louver_04` | Mesh | — | Carbon_Matte | 32 | 0.704×0.048×0.045 |
-| `EngineCover_Louver_05` | Mesh | — | Carbon_Matte | 32 | 0.676×0.048×0.041 |
-| `EngineCover_Louver_06` | Mesh | — | Carbon_Matte | 32 | 0.641×0.048×0.037 |
-| `EngineCover_Louver_07` | Mesh | — | Carbon_Matte | 32 | 0.604×0.048×0.035 |
+| `EngineCover_LouverPanel` | Mesh | — | Carbon_Weave | 528 | 0.900×0.570×0.363 |
+| `EngineCover_Louver_01` | Mesh | — | Carbon_Matte | 32 | 0.777×0.048×0.093 |
+| `EngineCover_Louver_02` | Mesh | — | Carbon_Matte | 32 | 0.757×0.048×0.086 |
+| `EngineCover_Louver_03` | Mesh | — | Carbon_Matte | 32 | 0.734×0.048×0.079 |
+| `EngineCover_Louver_04` | Mesh | — | Carbon_Matte | 32 | 0.707×0.048×0.066 |
+| `EngineCover_Louver_05` | Mesh | — | Carbon_Matte | 32 | 0.676×0.048×0.055 |
+| `EngineCover_Louver_06` | Mesh | — | Carbon_Matte | 32 | 0.641×0.048×0.046 |
+| `EngineCover_Louver_07` | Mesh | — | Carbon_Matte | 32 | 0.604×0.047×0.038 |
 | `Fender_Louver_L_1` | Mesh | — | Carbon_Matte | 30 | 0.166×0.027×0.030 |
 | `Fender_Louver_L_2` | Mesh | — | Carbon_Matte | 30 | 0.166×0.027×0.027 |
 | `Fender_Louver_L_3` | Mesh | — | Carbon_Matte | 30 | 0.166×0.027×0.023 |
@@ -95,10 +95,10 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Hood_Vent_Slat_3` | Mesh | — | Carbon_Matte | 48 | 0.376×0.021×0.022 |
 | `Hood_Vent_Slat_4` | Mesh | — | Carbon_Matte | 48 | 0.376×0.021×0.022 |
 | `Hood_Vent_Slat_5` | Mesh | — | Carbon_Matte | 48 | 0.376×0.021×0.022 |
-| `RoofScoop_Carbon` | Mesh | — | Carbon_Weave | 240 | 0.324×0.830×0.110 |
-| `RoofScoop_IntakeMouth` | Mesh | — | Intake_Dark | 42 | 0.244×0.068×0.006 |
-| `RoofScoop_Vane_1` | Mesh | — | Carbon_Matte | 6 | 0.020×0.112×0.020 |
-| `RoofScoop_Vane_2` | Mesh | — | Carbon_Matte | 6 | 0.020×0.112×0.020 |
+| `RoofScoop_Carbon` | Mesh | — | Carbon_Weave | 256 | 0.323×0.830×0.106 |
+| `RoofScoop_IntakeMouth` | Mesh | — | Intake_Dark | 42 | 0.210×0.030×0.006 |
+| `RoofScoop_Vane_1` | Mesh | — | Carbon_Matte | 6 | 0.016×0.027×0.008 |
+| `RoofScoop_Vane_2` | Mesh | — | Carbon_Matte | 6 | 0.016×0.027×0.008 |
 | `SideIntake_Front_L_Duct` | Mesh | — | Intake_Dark | 140 | 0.041×0.280×0.224 |
 | `SideIntake_Front_L_Frame` | Mesh | — | Carbon_Weave | 168 | 0.047×0.316×0.260 |
 | `SideIntake_Front_L_Vane_1` | Mesh | — | Carbon_Matte | 40 | 0.022×0.026×0.204 |
@@ -255,32 +255,32 @@ Each of the four wheel collections contains 14 mesh parts: `Tire`, two `Sidewall
 | `Interior_RollBar_Brace_R` | Curve | — | Metal_Dark | — | — |
 | `Interior_RollBar_HarnessBar` | Curve | — | Metal_Dark | — | — |
 | `Interior_RollBar_MainHoop` | Curve | — | Metal_Dark | — | — |
-| `Interior_Seat_L_Accent_Back` | Mesh | — | Interior_Accent_Red | 54 | 0.145×0.104×0.480 |
+| `Interior_Seat_L_Accent_Back` | Mesh | — | Interior_Accent_Red | 54 | 0.145×0.104×0.574 |
 | `Interior_Seat_L_Accent_Cushion` | Mesh | — | Interior_Accent_Red | 54 | 0.145×0.420×0.111 |
-| `Interior_Seat_L_Backrest` | Mesh | — | Interior_Alcantara_Charcoal | 98 | 0.420×0.100×0.620 |
-| `Interior_Seat_L_Bolster_Back_L` | Mesh | — | Interior_Alcantara_Charcoal | 54 | 0.060×0.125×0.545 |
-| `Interior_Seat_L_Bolster_Back_R` | Mesh | — | Interior_Alcantara_Charcoal | 54 | 0.060×0.125×0.545 |
+| `Interior_Seat_L_Backrest` | Mesh | — | Interior_Alcantara_Charcoal | 98 | 0.420×0.100×0.742 |
+| `Interior_Seat_L_Bolster_Back_L` | Mesh | — | Interior_Alcantara_Charcoal | 54 | 0.060×0.125×0.652 |
+| `Interior_Seat_L_Bolster_Back_R` | Mesh | — | Interior_Alcantara_Charcoal | 54 | 0.060×0.125×0.652 |
 | `Interior_Seat_L_Bolster_Cushion_L` | Mesh | — | Interior_Alcantara_Charcoal | 54 | 0.060×0.430×0.125 |
 | `Interior_Seat_L_Bolster_Cushion_R` | Mesh | — | Interior_Alcantara_Charcoal | 54 | 0.060×0.430×0.125 |
 | `Interior_Seat_L_Cushion` | Mesh | — | Interior_Alcantara_Charcoal | 98 | 0.420×0.480×0.105 |
 | `Interior_Seat_L_Harness_Lap_L` | Mesh | — | Interior_Harness_Yellow | 26 | 0.043×0.300×0.008 |
 | `Interior_Seat_L_Harness_Lap_R` | Mesh | — | Interior_Harness_Yellow | 26 | 0.043×0.300×0.008 |
-| `Interior_Seat_L_Harness_Shoulder_L` | Mesh | — | Interior_Harness_Yellow | 26 | 0.043×0.008×0.455 |
-| `Interior_Seat_L_Harness_Shoulder_R` | Mesh | — | Interior_Harness_Yellow | 26 | 0.043×0.008×0.455 |
+| `Interior_Seat_L_Harness_Shoulder_L` | Mesh | — | Interior_Harness_Yellow | 26 | 0.043×0.008×0.689 |
+| `Interior_Seat_L_Harness_Shoulder_R` | Mesh | — | Interior_Harness_Yellow | 26 | 0.043×0.008×0.689 |
 | `Interior_Seat_L_Headrest` | Mesh | — | Interior_Alcantara_Charcoal | 98 | 0.255×0.092×0.135 |
 | `Interior_Seat_L_Rail` | Mesh | — | Carbon_Matte | 54 | 0.440×0.500×0.045 |
-| `Interior_Seat_R_Accent_Back` | Mesh | — | Interior_Accent_Red | 54 | 0.145×0.104×0.480 |
+| `Interior_Seat_R_Accent_Back` | Mesh | — | Interior_Accent_Red | 54 | 0.145×0.104×0.574 |
 | `Interior_Seat_R_Accent_Cushion` | Mesh | — | Interior_Accent_Red | 54 | 0.145×0.420×0.111 |
-| `Interior_Seat_R_Backrest` | Mesh | — | Interior_Alcantara_Charcoal | 98 | 0.420×0.100×0.620 |
-| `Interior_Seat_R_Bolster_Back_L` | Mesh | — | Interior_Alcantara_Charcoal | 54 | 0.060×0.125×0.545 |
-| `Interior_Seat_R_Bolster_Back_R` | Mesh | — | Interior_Alcantara_Charcoal | 54 | 0.060×0.125×0.545 |
+| `Interior_Seat_R_Backrest` | Mesh | — | Interior_Alcantara_Charcoal | 98 | 0.420×0.100×0.742 |
+| `Interior_Seat_R_Bolster_Back_L` | Mesh | — | Interior_Alcantara_Charcoal | 54 | 0.060×0.125×0.652 |
+| `Interior_Seat_R_Bolster_Back_R` | Mesh | — | Interior_Alcantara_Charcoal | 54 | 0.060×0.125×0.652 |
 | `Interior_Seat_R_Bolster_Cushion_L` | Mesh | — | Interior_Alcantara_Charcoal | 54 | 0.060×0.430×0.125 |
 | `Interior_Seat_R_Bolster_Cushion_R` | Mesh | — | Interior_Alcantara_Charcoal | 54 | 0.060×0.430×0.125 |
 | `Interior_Seat_R_Cushion` | Mesh | — | Interior_Alcantara_Charcoal | 98 | 0.420×0.480×0.105 |
 | `Interior_Seat_R_Harness_Lap_L` | Mesh | — | Interior_Harness_Yellow | 26 | 0.043×0.300×0.008 |
 | `Interior_Seat_R_Harness_Lap_R` | Mesh | — | Interior_Harness_Yellow | 26 | 0.043×0.300×0.008 |
-| `Interior_Seat_R_Harness_Shoulder_L` | Mesh | — | Interior_Harness_Yellow | 26 | 0.043×0.008×0.455 |
-| `Interior_Seat_R_Harness_Shoulder_R` | Mesh | — | Interior_Harness_Yellow | 26 | 0.043×0.008×0.455 |
+| `Interior_Seat_R_Harness_Shoulder_L` | Mesh | — | Interior_Harness_Yellow | 26 | 0.043×0.008×0.689 |
+| `Interior_Seat_R_Harness_Shoulder_R` | Mesh | — | Interior_Harness_Yellow | 26 | 0.043×0.008×0.689 |
 | `Interior_Seat_R_Headrest` | Mesh | — | Interior_Alcantara_Charcoal | 98 | 0.255×0.092×0.135 |
 | `Interior_Seat_R_Rail` | Mesh | — | Carbon_Matte | 54 | 0.440×0.500×0.045 |
 | `Interior_SteeringWheel_Hub` | Mesh | — | Carbon_Matte | 162 | 0.100×0.100×0.036 |

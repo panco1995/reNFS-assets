@@ -50,15 +50,15 @@ _BZB = [r[5] for r in BODY_TABLE]
 CANOPY_TABLE = [
     (-1.440, 0.560, 0.632, 0.648),
     (-1.300, 0.578, 0.640, 0.744),
-    (-1.050, 0.600, 0.648, 0.848),
-    (-0.800, 0.615, 0.652, 0.922),
-    (-0.550, 0.625, 0.655, 0.966),
-    (-0.300, 0.632, 0.660, 0.987),
-    (-0.050, 0.634, 0.665, 0.996),
-    (0.200, 0.630, 0.678, 0.990),
-    (0.420, 0.612, 0.700, 0.962),
-    (0.640, 0.582, 0.730, 0.922),
-    (0.850, 0.532, 0.758, 0.875),
+    (-1.050, 0.600, 0.648, 0.888),
+    (-0.800, 0.615, 0.652, 1.032),
+    (-0.550, 0.625, 0.655, 1.216),
+    (-0.300, 0.632, 0.660, 1.237),
+    (-0.050, 0.634, 0.665, 1.246),
+    (0.200, 0.630, 0.678, 1.240),
+    (0.420, 0.612, 0.700, 1.212),
+    (0.640, 0.582, 0.730, 1.102),
+    (0.850, 0.532, 0.758, 0.945),
     (1.040, 0.455, 0.778, 0.835),
     (1.200, 0.360, 0.780, 0.790),
 ]
@@ -379,18 +379,27 @@ def build_canopy(M):
 
 
 def build_roof_scoop(M):
+    """Roof intake blister.
+
+    The blister is authored relative to the canopy crown (offsets in metres from
+    the roof surface) so that it stays seated on the roof whatever the
+    greenhouse height is - the GT1 roof is raised to fit the reference driver.
+    Station offsets: (y, half-width, below roof, above roof).
+    """
     col = COL["aero"]
     stations = [
-        (-0.360, 0.150, 0.952, 1.012),
-        (-0.220, 0.162, 0.956, 1.040),
-        (0.000, 0.155, 0.960, 1.056),
-        (0.220, 0.138, 0.958, 1.046),
-        (0.400, 0.105, 0.950, 1.012),
-        (0.470, 0.058, 0.946, 0.984),
+        (-0.360, 0.150, -0.030, 0.036),
+        (-0.220, 0.162, -0.030, 0.030),
+        (0.000, 0.155, -0.030, 0.024),
+        (0.220, 0.138, -0.030, 0.021),
+        (0.400, 0.105, -0.030, 0.017),
+        (0.470, 0.058, -0.030, 0.004),
     ]
     nseg = 20
     verts, faces = [], []
-    for y, w, zb, zt in stations:
+    for y, w, dlo, dhi in stations:
+        crown = canopy_params(y)[2]
+        zb, zt = crown + dlo, crown + dhi
         zm = 0.5 * (zb + zt)
         hh = 0.5 * (zt - zb)
         for i in range(nseg):
@@ -415,10 +424,15 @@ def build_roof_scoop(M):
     shade(scoop, 48.0)
     scoop["assembly"] = "aero"
 
-    # black intake mouth at the front of the scoop
+    # black intake mouth at the front of the scoop, centred on the exposed
+    # nose band (roof surface -> scoop lip) so the opening stays fully visible
+    y_mouth = -0.366
+    crown = canopy_params(y_mouth)[2]
+    nose_top = crown + stations[0][3]
+    mz = 0.5 * (crown + nose_top)
     n = Vector((0, -0.97, 0.24)).normalized()
-    fr = frame_matrix((0, -0.366, 0.983), n, x_hint=(1, 0, 0))
-    rx, rz = 0.122, 0.034
+    fr = frame_matrix((0, y_mouth, mz), n, x_hint=(1, 0, 0))
+    rx, rz = 0.105, 0.015
     pts = []
     for i in range(40):
         a = 2 * math.pi * i / 40
@@ -426,9 +440,9 @@ def build_roof_scoop(M):
     mouth = extrude_polygon("RoofScoop_IntakeMouth", pts, 0.0, 0.006, fr, col,
                             M["Intake_Dark"], bevel=0.0)
     mouth["assembly"] = "aero"
-    # two small vanes in the mouth
-    for k, xo in enumerate((-0.042, 0.042)):
-        vm = fr @ Matrix.Translation((xo, 0.0, 0.009)) @ Matrix.Diagonal((0.010, 2 * rz * 0.82, 0.010, 1.0))
+    # two slim vertical strakes across the intake mouth
+    for k, xo in enumerate((-0.040, 0.040)):
+        vm = fr @ Matrix.Translation((xo, 0.0, 0.005)) @ Matrix.Diagonal((0.008, 0.0135, 0.004, 1.0))
         v = new_mesh(f"RoofScoop_Vane_{k + 1}", [(-1, -1, -1), (1, -1, -1), (1, 1, -1), (-1, 1, -1),
                                                 (-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1)],
                      [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)],
@@ -436,11 +450,12 @@ def build_roof_scoop(M):
         v.matrix_world = vm
         v["assembly"] = "aero"
 
-    # roof antenna
-    ant = make_cylinder("Roof_Antenna", 0.0045, 0.142, (0, 0.520, 1.003), COL["trim"],
+    # roof antenna (short whip on the rear deck)
+    crown = canopy_params(0.520)[2]
+    ant = make_cylinder("Roof_Antenna", 0.0045, 0.142, (0, 0.520, crown - 0.014), COL["trim"],
                         M["Trim_Black"], axis="Z", segments=12)
     ant["assembly"] = "trim"
-    make_cylinder("Roof_Antenna_Base", 0.017, 0.020, (0, 0.520, 0.938), COL["trim"],
+    make_cylinder("Roof_Antenna_Base", 0.017, 0.020, (0, 0.520, crown - 0.005), COL["trim"],
                   M["Carbon_Matte"], axis="Z", segments=24)
 
 
